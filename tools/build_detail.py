@@ -262,7 +262,7 @@ def write(fname, title, desc, main, kind='lib', css=(), js=(), extra_body=''):
     if re.search(r'class="(ig |dx-promo|dx-vid|dx-cta dx-cta-in|ig-ck|dx-shot)', main):
         css = list(css) + ['assets/infographics.css?v=5']
     if 'class="lcv lcv--' in main:
-        css = list(css) + ['assets/covers.css?v=5']
+        css = list(css) + ['assets/covers.css?v=7']
         if 'id="lcv-mark"' not in main: main = CV.sprite(ROOT) + main
     if 'class="dx-promo-cv"' in main and not any('books3.css' in c for c in css):
         css = list(css) + ['assets/books3.css?v=4']

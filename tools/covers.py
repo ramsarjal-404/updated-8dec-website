@@ -1,22 +1,23 @@
 """Blog, Cyber Learning and News cover art, drawn in code (styles in assets/covers.css, scenes in tools/cover_art.py).
 
-The live site's title-card covers (a title on a blue banner with a "Read blog" button) are redrawn. Every cover is its
-own drawing in one of two visual languages:
-  Radar      threat posts (attacks, ransomware, breaches, detection, monitoring): midnight scopes, networks and signals
-  Blueprint  everything else: grid-paper technical drawings with dimension lines and annotations
-tools/cover-plan.json gives each post a scene that fits its title, spread so the scenes vary; the scene's details
-(layout, counts, labels such as acronyms, event IDs or the "X vs Y" terms) come from the post itself.
-tools/cover-sources.json lists the live cover images that were title cards; photo covers stay as they are.
+The live site's title-card covers (a title on a blue banner with a "Read blog" button) are redrawn in the look of the rendered
+covers in assets/covers/ (tools/cover_iso.py): a dark lit stage, one object on a pedestal, glass tiles linked to it.
+tools/cover-plan.json gives each post a scene that fits its title, spread so the scenes vary; the scene picks the object, and
+the tiles carry a real term from the post (an acronym, an event ID) or icons for its topic. The older Radar and Blueprint
+drawings (tools/cover_art.py) still provide the scene list. tools/cover-sources.json lists the live cover images that were
+title cards; photo covers stay as they are, and the posts in RENDERS keep their rendered cover everywhere.
 
-Article leads show the title; listing and related-post cards show only the art, because the card's title is below it.
+Covers are art only: the post's title is always printed next to them.
 
     python3 tools/covers.py plan <project dir>    plans a scene for every post that has a drawn cover
     python3 tools/covers.py patch <project dir>   adds the covers to blog.html, cyber-learning.html and news.html
+    python3 tools/covers.py redraw <project dir>  draws every cover already on the site again with the current drawing
 """
 import hashlib, html, json, math, random, re, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cover_art as A
+import cover_iso as ISO
 
 HERE = Path(__file__).resolve().parent
 SOURCES = set(json.loads((HERE / 'cover-sources.json').read_text()))
@@ -168,17 +169,71 @@ def _copy(title, tp, meta, with_title):
     m = f'<p class="lcv-m">{e(meta)}</p>' if with_title and meta else ''
     return f'<div class="lcv-copy">{mark}{chip}{t}{m}</div>'
 
+# posts with a rendered cover keep it everywhere they appear
+RENDERS = {'blog-what-is-shadow-ai.html': 'assets/covers/what-is-shadow-ai.webp',
+           'blog-how-to-detect-shadow-ai-across-your-organization.html': 'assets/covers/shadow-ai.webp',
+           'blog-monitor-what-users-are-accessing-through-copilot.html': 'assets/covers/monitor-copilot-access.webp'}
+
 def cover(title, key, meta='', with_title=True):
-    """Cover markup for a post. key: the post's file name."""
+    """Cover markup for a post. key: the post's file name. Art only: the post's title is always printed next to it."""
+    if key in RENDERS:
+        return f'<img src="{RENDERS[key]}" alt="" loading="lazy" decoding="async">'
     p = PLAN.get(key)
     if p and p['scene'] in SCENES: name, v, m = p['scene'], p.get('v', 0), p.get('m', 0)
     else: (name, _fam, v), m = _plan_pick(title, key, {}, {}), 0
-    fam, _rx, fn = SCENES[name]
-    art = fn(Ctx(title, key, name, fam, v))
-    if m >= 3:   # isometric
-        art = f'<g transform="translate(240 150) matrix(.866 .5 -.866 .5 0 0) scale(.62) translate(-240 -150)">{art}</g>'
-    return (f'<div class="lcv lcv--{fam}{"" if with_title else " lcv--art"}" data-scene="{name}-{v}" aria-hidden="true"><div class="lcv-bg"></div>'
-            f'<svg class="lcv-art m{min(m, 3)}" viewBox="0 0 480 300" aria-hidden="true" focusable="false">{art}</svg>{_copy(title, topic(title), meta, with_title)}</div>')
+    fam, _rx, _fn = SCENES[name]
+    art = ISO.art(Ctx(title, key, name, fam, v), name, v, m)
+    return f'<div class="lcv lcv--iso" data-scene="{name}-{v}" aria-hidden="true">{art}</div>'
+
+LCV_OPEN = re.compile(r'<div (?=[^>]*class="lcv lcv--)[^>]*>')
+def blocks(s):
+    """(start, end, data-src) of every drawn cover in a page."""
+    out = []; i = 0
+    while True:
+        m = LCV_OPEN.search(s, i)
+        if not m: return out
+        depth, j = 1, m.end()
+        while depth:
+            a, b = s.find('<div', j), s.find('</div>', j)
+            if a != -1 and a < b: depth += 1; j = a + 4
+            else: depth -= 1; j = b + 6
+        src = re.search(r'data-src="([^"]+)"', m.group(0))
+        out.append((m.start(), j, src.group(1) if src else None)); i = j
+
+def redraw(root):
+    """Draw every cover on every page again with the current drawing (article leads, listings and related-post cards)."""
+    root = Path(root); titles = {}
+    for f in root.glob('*.html'):
+        if f.name.startswith(('blog-', 'cyber-learning-', 'news-')):
+            h1 = re.search(r'<h1[^>]*>(.*?)</h1>', f.read_text(encoding='utf-8'), re.S)
+            if h1: titles[f.name] = html.unescape(re.sub('<[^>]+>', '', h1.group(1))).strip()
+    pages = n = 0
+    for f in sorted(root.glob('*.html')):
+        s = f.read_text(encoding='utf-8')
+        bl = blocks(s)
+        if not bl: continue
+        parts, last = [], 0
+        for a, b, src in bl:
+            before = s[max(0, a - 1500):a]
+            if before.rstrip().endswith('dx-lead-img dx-cover">'):
+                key = f.name
+            else:
+                hrefs = re.findall(r'<a [^>]*href="([^"#]+)"', before)
+                key = hrefs[-1] if hrefs else f.name
+            title = titles.get(key)
+            if not title:
+                h = re.search(r'<h[23][^>]*>(.*?)</h[23]>', s[b:b + 3000], re.S)
+                title = html.unescape(re.sub('<[^>]+>', '', h.group(1))).strip() if h else key
+            new = cover(title, key)
+            if src and new.startswith('<div'):
+                new = new.replace(' aria-hidden="true">', f' aria-hidden="true" data-src="{e(src)}">', 1)
+            parts += [s[last:a], new]; last = b; n += 1
+        parts.append(s[last:])
+        out = ''.join(parts)
+        out = re.sub(r'assets/covers\.css\?v=\d+', 'assets/covers.css?v=7', out)
+        if out != s:
+            tmp = f.with_suffix('.html.tmp'); tmp.write_text(out, encoding='utf-8'); tmp.replace(f); pages += 1
+    print(pages, 'pages,', n, 'covers')
 
 # ---------------------------------------------------------------- listing pages
 def patch(root):
@@ -188,8 +243,8 @@ def patch(root):
     for lf in ('blog.html', 'cyber-learning.html', 'news.html'):
         f = root / lf; s = f.read_text(encoding='utf-8')
         # covers drawn by an earlier run go back to their source image first, then are drawn again
-        s = re.sub(r'<div class="lcv [^"]*"[^>]*?data-src="([^"]+)"[^>]*>.*?<div class="lcv-copy">.*?</div></div>',
-                   lambda m: f'<img src="{m.group(1)}" alt="" loading="lazy" decoding="async">', s, flags=re.S)
+        for a, b, src in reversed(blocks(s)):
+            if src: s = s[:a] + f'<img src="{src}" alt="" loading="lazy" decoding="async">' + s[b:]
         soup = BeautifulSoup(s, 'html.parser'); n = 0
         for a in soup.select('a'):
             img = a.select_one('.ar-img img')
@@ -198,12 +253,12 @@ def patch(root):
             title = h.get_text(' ', strip=True) if h else ''
             if not title: continue
             src = img['src']
-            new = cover(title, a.get('href', title), with_title=False).replace(' aria-hidden="true"><div class="lcv-bg">', f' aria-hidden="true" data-src="{e(src)}"><div class="lcv-bg">', 1)
+            new = cover(title, a.get('href', title), with_title=False).replace(' aria-hidden="true">', f' aria-hidden="true" data-src="{e(src)}">', 1)
             s, k = re.subn(r'<img src="' + re.escape(src) + r'"[^>]*>', lambda m: new, s, count=1)
             n += k
         if 'assets/covers.css' not in s:
-            s = s.replace('</head>', '<link rel="stylesheet" href="assets/covers.css?v=5">\n</head>', 1)
-        s = re.sub(r'assets/covers\.css\?v=\d+', 'assets/covers.css?v=5', s)
+            s = s.replace('</head>', '<link rel="stylesheet" href="assets/covers.css?v=7">\n</head>', 1)
+        s = re.sub(r'assets/covers\.css\?v=\d+', 'assets/covers.css?v=7', s)
         if 'id="lcv-mark"' not in s:
             s = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + spr, s, count=1)
         f.write_text(s, encoding='utf-8')
@@ -212,3 +267,4 @@ def patch(root):
 if __name__ == '__main__':
     if len(sys.argv) > 2 and sys.argv[1] == 'patch': patch(sys.argv[2])
     elif len(sys.argv) > 2 and sys.argv[1] == 'plan': plan(sys.argv[2])
+    elif len(sys.argv) > 2 and sys.argv[1] == 'redraw': redraw(sys.argv[2])
