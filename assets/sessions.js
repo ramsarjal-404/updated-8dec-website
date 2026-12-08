@@ -3,8 +3,10 @@
 (function(){
   var cds = [].slice.call(document.querySelectorAll('.ls-cd'));
   function tick(){
+    cds = cds.filter(function(c){ return c.isConnected; });
     cds.forEach(function(c){
       var ms = new Date(c.dataset.at) - Date.now();
+      if (ms <= -3600000){ c.remove(); return; }   // the hour-long session is over: no countdown, no "Live now"
       if (ms <= 0){ c.classList.add('is-live'); c.innerHTML = '<span class="ls-now"><i></i>Live now</span>'; return; }
       var s = Math.floor(ms / 1000), v = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60];
       c.querySelectorAll('b').forEach(function(b, i){ var t = String(v[i]).padStart(2, '0'); if (b.textContent !== t) b.textContent = t; });
