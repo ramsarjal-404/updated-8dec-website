@@ -1,0 +1,39 @@
+/* Scroll steps (the "How Lepide helps" pattern from the solutions pages), used on the auditing pages for
+   "What we audit" (tools/audit_steps.py). Same rules as assets/solutions.css, kept here so those pages
+   don't load the whole solutions stylesheet. */
+.st{display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:clamp(28px,4vw,64px); margin-top:48px; align-items:start}
+.st-items{position:relative; display:grid; gap:8px; padding-left:28px}
+.st-items::before{content:""; position:absolute; left:6px; top:12px; bottom:12px; width:2px; border-radius:2px; background:var(--line)}
+.st-items::after{content:""; position:absolute; left:6px; top:12px; width:2px; height:var(--fill,0%); max-height:calc(100% - 24px); border-radius:2px; background:#1C4599; transition:height 500ms var(--ease-out)}
+.st-i{position:relative; padding:26px 26px 28px; border-radius:22px; border:1px solid transparent; transition:background 400ms, border-color 400ms, opacity 400ms}
+.st-i::before{content:""; box-sizing:border-box; position:absolute; left:-27px; top:34px; width:12px; height:12px; border-radius:50%; background:var(--bg); border:2px solid var(--line-strong); transition:background 300ms, border-color 300ms, transform 300ms var(--ease-out)}
+.st-i.on::before{background:#1C4599; border-color:#1C4599; transform:scale(1.15)}
+.st-h{display:flex; align-items:center; gap:12px; margin-bottom:14px}
+.st-ic{width:40px; height:40px; display:grid; place-items:center; border-radius:12px; background:#EEF5FC; color:#1C4599; font-size:19px; transition:background 300ms, color 300ms}
+.st-n{font:700 13px var(--mono); color:#1C4599} .st-n small{font-size:inherit; color:var(--muted)}
+.st-i h3{font-size:var(--fs-h3); font-weight:700; line-height:var(--lh-h3)}
+.st-i > p{margin-top:16px; font-size:var(--fs-body); line-height:var(--lh-body)}   /* same size as the bullets below it */
+.st-i .wa-pts{margin-top:16px; gap:12px}
+.st-i .arrow-link{margin-top:24px}
+.st-scene{margin-top:22px}
+.st-stage{display:none}
+/* wide screens: the console sticks beside the steps and follows the one in view */
+@media (min-width:1001px){
+  .st-js .st-scene{display:none}
+  .st-js .st-stage{display:block; position:sticky; top:calc(var(--header-h) + 28px)}
+  .st-js .st-i{opacity:.5}
+  .st-js .st-i.on{opacity:1; background:#fff; border-color:var(--line); box-shadow:0 24px 44px -32px rgba(16,36,71,.45)}
+  .st-js .st-i.on .st-ic{background:#1C4599; color:#fff}
+  .st-js .st-i:not(.on){cursor:pointer}
+  .st-js .st-i:not(.on):hover{opacity:.8}
+}
+.st-count{display:flex; gap:4px; align-items:baseline; padding:2px 6px 12px; font:700 12px var(--mono); color:#1C4599}
+.st-count b{font-size:15px}
+.motion-on .st-view.in{animation:cbIn 450ms var(--ease-out)}
+.st-scene .au-shot, .st-view .au-shot{margin:0}
+@media (max-width:1000px){
+  .st{grid-template-columns:minmax(0,1fr); margin-top:32px}
+  .st-items{padding-left:22px}
+  .st-i{padding:18px 0 22px 8px}
+  .st-i::before{left:-21px; top:26px}
+}
