@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="assets/articles.css?v=20261201g">
 <link rel="stylesheet" href="assets/demo.css?v=20261201g">
 <link rel="stylesheet" href="assets/company.css?v=20261201g">
-<link rel="stylesheet" href="assets/detail.css?v=20261208e">
+<link rel="stylesheet" href="assets/detail.css?v=20261208f">
 <link rel="stylesheet" href="assets/covers.css?v=20261201g">
 <script type="application/ld+json" data-faq>{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which file events should I log to balance visibility and cost?", "acceptedAnswer": {"@type": "Answer", "text": "Start with writes, deletes, renames, and permission changes. Those actions usually matter most for investigations and compliance. Log reads only if a specific use case needs it, because read logging multiplies event volume quickly."}}, {"@type": "Question", "name": "Agent vs agentless. Which deployment model should I choose?", "acceptedAnswer": {"@type": "Answer", "text": "Use collectors or agentless methods for easier rollouts and smaller server footprints. Choose agents when you need deeper endpoint visibility or file integrity checks that require local monitoring. Hybrid deployments are common."}}, {"@type": "Question", "name": "How long should I keep file audit logs for?", "acceptedAnswer": {"@type": "Answer", "text": "Retention depends on the regulation and your investigation needs. For basic incident response, 90 days is common. For compliance like SOX, HIPAA or PCI, retention can be one year or more. Check your industry rules and plan storage accordingly."}}, {"@type": "Question", "name": "How do I run a proof of concept for a file auditing tool?", "acceptedAnswer": {"@type": "Answer", "text": "Pick two representative servers. Enable the events you plan to keep. Measure event volume, check alerts for false positives, and test sample questions like who deleted or moved a file. Evaluate how easy it is to produce audit reports and how quickly your team can find answers."}}]}</script></head>
 <body>
@@ -308,7 +308,7 @@
         <aside class="dx-cta" aria-label="See Lepide in action">
           <h2>See how Lepide can help.</h2>
           <p>Lepide gives you visibility into who has access to your sensitive data, what they are doing with it, and alerts you to threats in real time.</p>
-          <div class="btns"><a class="btn btn-primary" href="lepide-demo.html">Book a demo</a></div>
+          <div class="btns"><a class="btn btn-primary" href="lepide-demo.html">Book a demo</a><a class="dx-cta-live" href="in-browser-demo.html">Try the live demo</a></div>
         </aside>
         
       </article>
@@ -369,7 +369,7 @@
 <script src="assets/fx-mark.js?v=20261201g"></script>
 <script src="assets/countries.js?v=20261201g"></script>
 <script src="assets/company.js?v=20261201g"></script>
-<script src="assets/detail.js?v=20261201g"></script>
+<script src="assets/detail.js?v=20261208a"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <script src="assets/smooth-scroll.js?v=20261201g" defer></script>
 <script src="assets/band-shape.js?v=20261201g" defer></script>

@@ -19,8 +19,8 @@
 <link rel="stylesheet" href="assets/articles.css?v=20261201g">
 <link rel="stylesheet" href="assets/demo.css?v=20261201g">
 <link rel="stylesheet" href="assets/company.css?v=20261201g">
-<link rel="stylesheet" href="assets/detail.css?v=20261208e">
-<link rel="stylesheet" href="assets/infographics.css?v=20261201g">
+<link rel="stylesheet" href="assets/detail.css?v=20261208f">
+<link rel="stylesheet" href="assets/infographics.css?v=20261208c">
 <link rel="stylesheet" href="assets/covers.css?v=20261201g">
 <link rel="stylesheet" href="assets/books3.css?v=20261201g">
 <script type="application/ld+json" data-faq>{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the most dangerous Active Directory attack?", "acceptedAnswer": {"@type": "Answer", "text": "NTDS.dit extraction is often considered the most dangerous Active Directory attack because it gives adversaries access to the entire domain database, including all user credentials and configuration data. However, pass-the-hash and Kerberoasting attacks are more commonly observed and can lead to complete domain compromise if privileged accounts are targeted."}}, {"@type": "Question", "name": "How do I detect Active Directory attacks?", "acceptedAnswer": {"@type": "Answer", "text": "Detecting Active Directory attacks requires monitoring for anomalous behaviors such as unusual failed logon attempts, unexpected changes to service account SPNs, abnormal LDAP query patterns, and unauthorized access to domain controllers. Implementing a security information and event management (SIEM) solution combined with Active Directory auditing tools can help identify these indicators of compromise."}}, {"@type": "Question", "name": "What is the difference between Kerberoasting and pass-the-hash?", "acceptedAnswer": {"@type": "Answer", "text": "Kerberoasting targets service accounts by requesting Kerberos service tickets and cracking them offline to obtain passwords, while pass-the-hash steals NTLM password hashes from memory and uses them directly for authentication without needing to crack them. Both are credential theft techniques but exploit different authentication protocols."}}, {"@type": "Question", "name": "How can I protect privileged accounts in Active Directory?", "acceptedAnswer": {"@type": "Answer", "text": "Protect privileged accounts by implementing the principle of least privilege, using privileged access workstations (PAWs), enabling multi-factor authentication, monitoring all privileged account activity, and ensuring privileged credentials are not stored where they can be easily extracted from memory."}}]}</script></head>
@@ -239,7 +239,7 @@
         <aside class="dx-cta" aria-label="See Lepide in action">
           <h2>See how Lepide can help.</h2>
           <p>Lepide gives you visibility into who has access to your sensitive data, what they are doing with it, and alerts you to threats in real time.</p>
-          <div class="btns"><a class="btn btn-primary" href="lepide-demo.html">Book a demo</a></div>
+          <div class="btns"><a class="btn btn-primary" href="lepide-demo.html">Book a demo</a><a class="dx-cta-live" href="in-browser-demo.html">Try the live demo</a></div>
         </aside>
         
       </article>
@@ -300,7 +300,7 @@
 <script src="assets/fx-mark.js?v=20261201g"></script>
 <script src="assets/countries.js?v=20261201g"></script>
 <script src="assets/company.js?v=20261201g"></script>
-<script src="assets/detail.js?v=20261201g"></script>
+<script src="assets/detail.js?v=20261208a"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <script src="assets/smooth-scroll.js?v=20261201g" defer></script>
 <script src="assets/band-shape.js?v=20261201g" defer></script>

@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="assets/articles.css?v=20261201g">
 <link rel="stylesheet" href="assets/demo.css?v=20261201g">
 <link rel="stylesheet" href="assets/company.css?v=20261201g">
-<link rel="stylesheet" href="assets/detail.css?v=20261208e">
+<link rel="stylesheet" href="assets/detail.css?v=20261208f">
 <script type="application/ld+json" data-faq>{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What Event ID shows who read a file on Windows Server?", "acceptedAnswer": {"@type": "Answer", "text": "Event ID 4663 records audited file access operations. To identify file reads, check the Accesses field for ReadData . The Account Name field identifies the user account associated with the activity, while Object Name shows the file path. Event ID 4656 provides additional information about requested access."}}, {"@type": "Question", "name": "How long does it take for audit policy changes to apply?", "acceptedAnswer": {"@type": "Answer", "text": "Group Policy changes generally take effect after the target file server receives and processes the updated policy. You can run gpupdate /force to trigger a policy refresh and verify the effective configuration using auditpol /get /subcategory:\"File System\" . Domain replication delays may affect when updated GPO settings become available."}}, {"@type": "Question", "name": "Why are my audit events not appearing in Event Viewer?", "acceptedAnswer": {"@type": "Answer", "text": "Common causes include the Audit File System policy not being enabled, missing file or folder auditing entries (SACLs), or Security log retention settings. Verify the effective policy using auditpol /get /subcategory:\"File System\" and ensure the relevant files or folders have auditing entries configured for the required access operations."}}, {"@type": "Question", "name": "Can I audit file access on multiple servers simultaneously?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can use Group Policy to enable Audit File System across multiple file servers by targeting the appropriate Organizational Units (OUs). However, you must also configure auditing entries on the relevant files or folders on each server. For centralized monitoring, Windows Event Forwarding or an auditing solution can collect events from multiple servers."}}]}</script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -218,7 +218,7 @@
         <aside class="dx-cta" aria-label="See Lepide in action">
           <h2>See how Lepide can help.</h2>
           <p>Lepide gives you visibility into who has access to your sensitive data, what they are doing with it, and alerts you to threats in real time.</p>
-          <div class="btns"><a class="btn btn-primary" href="lepide-demo.html">Book a demo</a></div>
+          <div class="btns"><a class="btn btn-primary" href="lepide-demo.html">Book a demo</a><a class="dx-cta-live" href="in-browser-demo.html">Try the live demo</a></div>
         </aside>
         
       </article>
@@ -279,7 +279,7 @@
 <script src="assets/fx-mark.js?v=20261201g"></script>
 <script src="assets/countries.js?v=20261201g"></script>
 <script src="assets/company.js?v=20261201g"></script>
-<script src="assets/detail.js?v=20261201g"></script>
+<script src="assets/detail.js?v=20261208a"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <script src="assets/smooth-scroll.js?v=20261201g" defer></script>
 <script src="assets/band-shape.js?v=20261201g" defer></script>

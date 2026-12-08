@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="assets/articles.css?v=20261201g">
 <link rel="stylesheet" href="assets/demo.css?v=20261201g">
 <link rel="stylesheet" href="assets/company.css?v=20261201g">
-<link rel="stylesheet" href="assets/detail.css?v=20261208e">
+<link rel="stylesheet" href="assets/detail.css?v=20261208f">
 <script type="application/ld+json" data-faq>{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What module is required for Get-ADUser?", "acceptedAnswer": {"@type": "Answer", "text": "The ActiveDirectory module, included with RSAT, is required. Import it using Import-Module ActiveDirectory."}}, {"@type": "Question", "name": "How do I export AD users to CSV?", "acceptedAnswer": {"@type": "Answer", "text": "Pipe Get-ADUser -Filter * \\| Select-Object Name,SamAccountName,UserPrincipalName \\| Export-Csv -Path “C:\\users.csv” -NoTypeInformation"}}, {"@type": "Question", "name": "What permissions are needed to run Get-ADUser?", "acceptedAnswer": {"@type": "Answer", "text": "Standard domain user accounts can run Get-ADUser for basic queries; elevated permissions may be needed for certain attributes."}}, {"@type": "Question", "name": "Which Windows Server versions support Get-ADUser?", "acceptedAnswer": {"@type": "Answer", "text": "Get-ADUser is supported on Windows Server 2008 R2 and later, and Windows 7/8/10/11 with RSAT installed."}}]}</script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -192,7 +192,7 @@ Get-ADUser -Filter * |
         <aside class="dx-cta" aria-label="See Lepide in action">
           <h2>See how Lepide can help.</h2>
           <p>Lepide gives you visibility into who has access to your sensitive data, what they are doing with it, and alerts you to threats in real time.</p>
-          <div class="btns"><a class="btn btn-primary" href="lepide-demo.html">Book a demo</a></div>
+          <div class="btns"><a class="btn btn-primary" href="lepide-demo.html">Book a demo</a><a class="dx-cta-live" href="in-browser-demo.html">Try the live demo</a></div>
         </aside>
         
       </article>
@@ -253,7 +253,7 @@ Get-ADUser -Filter * |
 <script src="assets/fx-mark.js?v=20261201g"></script>
 <script src="assets/countries.js?v=20261201g"></script>
 <script src="assets/company.js?v=20261201g"></script>
-<script src="assets/detail.js?v=20261201g"></script>
+<script src="assets/detail.js?v=20261208a"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <script src="assets/smooth-scroll.js?v=20261201g" defer></script>
 <script src="assets/band-shape.js?v=20261201g" defer></script>

@@ -75,3 +75,33 @@ document.querySelectorAll('[data-assess]').forEach(box => {
     out.innerHTML = `Your score <strong>${score}/${qs.length}</strong> <span>${answered} of ${qs.length} answered</span>`;
   });
 });
+
+// ---------- infographic hubs (assets/infographics.css .ig-hub): a curved line runs from every card to the ring,
+// whatever the card's height, and a small pulse travels along it toward the centre ----------
+document.querySelectorAll('.ig-hub').forEach(hub => {
+  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'ig-wires'); svg.setAttribute('aria-hidden', 'true'); hub.prepend(svg);
+  const ring = hub.querySelector('.ig-orbit'), sats = [...hub.querySelectorAll('.ig-sat')];
+  const f = n => n.toFixed(1);
+  const draw = () => {
+    const wide = getComputedStyle(hub).gridTemplateColumns.split(' ').length > 1;
+    hub.classList.toggle('ig-wired', wide); svg.innerHTML = '';
+    if (!wide || !ring) return;
+    const h = hub.getBoundingClientRect(), o = ring.getBoundingClientRect();
+    svg.setAttribute('viewBox', `0 0 ${f(h.width)} ${f(h.height)}`);
+    const cx = o.left + o.width / 2 - h.left, cy = o.top + o.height / 2 - h.top, r = o.width / 2;
+    let base = '', flow = '', dots = '';
+    sats.forEach((s, i) => {
+      const b = s.getBoundingClientRect(), left = b.left + b.width / 2 - h.left < cx;
+      const x1 = (left ? b.right : b.left) - h.left, y1 = b.top + b.height / 2 - h.top;
+      const dx = cx - x1, dy = cy - y1, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+      const x2 = cx - ux * r, y2 = cy - uy * r, k = Math.abs(x2 - x1) * .55;
+      const d = `M${f(x1)} ${f(y1)}C${f(x1 + (left ? k : -k))} ${f(y1)} ${f(x2 - ux * k)} ${f(y2 - uy * k)} ${f(x2)} ${f(y2)}`;
+      base += d;
+      flow += `<path class="fl" pathLength="100" style="animation-delay:${(-i * .7).toFixed(1)}s" d="${d}"/>`;
+      dots += `<circle cx="${f(x2)}" cy="${f(y2)}" r="3"/><circle class="end" cx="${f(x1)}" cy="${f(y1)}" r="2.5"/>`;
+    });
+    svg.innerHTML = `<path d="${base}"/>${flow}${dots}`;
+  };
+  draw(); new ResizeObserver(draw).observe(hub); document.fonts?.ready?.then(draw);
+});

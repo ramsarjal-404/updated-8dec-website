@@ -68,8 +68,21 @@ a.dx-chip:hover{box-shadow:0 0 0 1.5px var(--brand)}
 .dx-faq .a p:last-child{margin-bottom:0}
 
 /* in-article call to action */
-.dx-cta{position:relative; margin:44px 0 0; padding:28px; border-radius:22px; background:linear-gradient(150deg,#1C4599,#102447); color:#fff; overflow:hidden}
-.dx-cta::after{content:""; position:absolute; right:-60px; top:-60px; width:220px; height:220px; border-radius:50%; background:radial-gradient(circle,rgba(46,152,212,.45),transparent 70%)}
+.dx-cta{position:relative; isolation:isolate; margin:44px 0 0; padding:30px; border-radius:22px; background:#1C4599; color:#fff; overflow:hidden}
+/* the Lepide mark, cropped into the corner; it turns a little on hover */
+.dx-cta::after{content:""; position:absolute; z-index:-1; right:-34px; bottom:-46px; width:220px; height:220px; pointer-events:none;
+  background:url(brand/lepide-mark.svg) center/contain no-repeat; filter:brightness(0) invert(1); opacity:.1; transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.dx-cta:hover::after{transform:rotate(-6deg) scale(1.04)}
+.dx-cta p{max-width:46ch}
+.co-prose .dx-cta .btn-primary{display:inline-flex; align-items:center; gap:8px}
+.co-prose .dx-cta .btn-primary::after{content:""; width:16px; height:16px; background:currentColor; transition:transform .25s cubic-bezier(.2,.8,.2,1);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat}
+.co-prose .dx-cta .btn-primary:hover::after{transform:translateX(3px)}
+.co-prose .dx-cta .dx-cta-live{display:inline-flex; align-items:center; padding:0 6px; color:#fff; font-weight:700; opacity:.9; text-decoration:none; transition:opacity .2s}
+.co-prose .dx-cta .dx-cta-live:hover{opacity:1; text-decoration:underline; text-underline-offset:4px}
+.dx-cta p{color:#D6E2F7!important}
+@media (prefers-reduced-motion:reduce){ .dx-cta::after, .co-prose .dx-cta .btn-primary::after{transition:none} }
 .dx-cta h2{position:relative; margin:0 0 8px!important; padding:0!important; border:0!important; font:800 1.45rem/1.2 var(--dx-head)!important; color:#fff!important}
 .dx-cta p{position:relative; margin:0 0 18px!important; color:rgba(255,255,255,.82)!important}
 .dx-cta .btns{position:relative; display:flex; flex-wrap:wrap; gap:10px}
