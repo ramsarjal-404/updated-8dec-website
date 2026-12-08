@@ -478,3 +478,18 @@ html.nv-scrolled .nv-panel{--nv-toph:0px}
   .nvx-brow{flex-direction:column; align-items:flex-start; gap:8px}
   .nvx-bact{margin-left:0}
 }
+/* ---------- Book a demo in the bar: white pill with a smooth blue gradient stroke that turns clockwise every 3s.
+   Only the 1.5px border moves; the fill and text stay still. ---------- */
+@property --nv-a{syntax:'<angle>'; inherits:false; initial-value:0deg}
+@keyframes nv-comet{to{--nv-a:360deg}}
+.nv-cta,html:not(.nv-open) .nv[data-t="l"] .nv-cta,.nv[data-t="d"] .nv-cta{position:relative; isolation:isolate; gap:8px; height:auto; padding:11px 19px; border-radius:30px;
+  background:#fff; color:#252832; font-weight:500; font-size:14px; line-height:16px; box-shadow:none; transform:none}
+.nv-cta:hover,html:not(.nv-open) .nv[data-t="l"] .nv-cta:hover,.nv[data-t="d"] .nv-cta:hover{background:#fff; color:#252832; box-shadow:none; transform:none}
+.nv-cta::after{content:""; position:absolute; inset:0; z-index:-1; padding:1.5px; border-radius:inherit; pointer-events:none;
+  background:conic-gradient(from var(--nv-a), #2563EB, #3B82F6 20%, #67E8F9 45%, #A5F3FC 55%, #3B82F6 80%, #2563EB);
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor;
+          mask:linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation:nv-comet 3s linear infinite}
+@media (max-width:1120px){ .nv-cta,html:not(.nv-open) .nv[data-t="l"] .nv-cta,.nv[data-t="d"] .nv-cta{padding:10px 15px; font-size:13.5px} }
+@media (max-width:420px){ .nv-cta,html:not(.nv-open) .nv[data-t="l"] .nv-cta,.nv[data-t="d"] .nv-cta{padding:9px 12px; font-size:13px; gap:6px} }
+@media (prefers-reduced-motion:reduce){ .nv-cta::after{animation:none} }
