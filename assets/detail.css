@@ -181,6 +181,10 @@ a.dx-chip:hover{box-shadow:0 0 0 1.5px var(--brand)}
 .dx-intro{max-width:52em; margin:0 auto; text-align:center; font-size:var(--fs-intro); line-height:var(--lh-body); color:var(--fg);font-weight:400}
 .dx-intro + .dx-intro{margin-top:12px}
 .dx-intro a{color:var(--brand); font-weight:700}
+/* body copy that follows the feature rows: row-sized, left-aligned, in a readable column */
+.dx-body{max-width:720px; margin:36px auto 0}
+.dx-body p{margin:0 0 14px; font-size:15.5px; line-height:1.7; color:var(--fg)}
+.dx-body a{color:var(--brand); font-weight:700}
 
 /* feature rows: text beside a screenshot, alternating */
 .dx-rows{display:grid; gap:clamp(44px,8vh,96px); margin-top:clamp(36px,6vh,60px)}

@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="assets/articles.css?v=20261201g">
 <link rel="stylesheet" href="assets/demo.css?v=20261201g">
 <link rel="stylesheet" href="assets/company.css?v=20261201g">
-<link rel="stylesheet" href="assets/detail.css?v=20261208f">
+<link rel="stylesheet" href="assets/detail.css?v=20261208g">
 <script type="application/ld+json" data-faq>{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What permissions does the script capture?", "acceptedAnswer": {"@type": "Answer", "text": "The script captures FileSystemRights (such as Read, Write, Modify, FullControl), the user or group identity, the folder path, and whether the permission is inherited from a parent folder."}}, {"@type": "Question", "name": "How do I filter for inherited permissions only?", "acceptedAnswer": {"@type": "Answer", "text": "Add a Where-Object filter after collecting the output: $Output | Where-Object {$_.Inherited -eq $true} to show only inherited permissions, or use $false to show only explicitly assigned permissions."}}, {"@type": "Question", "name": "What if I get “Access Denied” errors?", "acceptedAnswer": {"@type": "Answer", "text": "Run PowerShell ISE as Administrator by right-clicking and selecting “Run as administrator.” If errors persist, your account may lack permissions on specific folders—consider using a domain admin account or adjusting folder permissions."}}, {"@type": "Question", "name": "Can I scan multiple root folders at once?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, modify the $FolderPath line to include multiple paths: $FolderPath = \"E:\\Share80\", \"E:\\Share81\" | Get-ChildItem -Directory -Recurse -Force"}}]}</script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

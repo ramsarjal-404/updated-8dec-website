@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="assets/articles.css?v=20261201g">
 <link rel="stylesheet" href="assets/demo.css?v=20261201g">
 <link rel="stylesheet" href="assets/company.css?v=20261201g">
-<link rel="stylesheet" href="assets/detail.css?v=20261208f">
+<link rel="stylesheet" href="assets/detail.css?v=20261208g">
 <script type="application/ld+json" data-faq>{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Get-LocalUser work on domain controllers?", "acceptedAnswer": {"@type": "Answer", "text": "No, domain controllers do not have local user accounts. Use Get-ADUser to query domain user accounts instead."}}, {"@type": "Question", "name": "How do I list local users on a remote computer?", "acceptedAnswer": {"@type": "Answer", "text": "Use Get-WmiObject -ComputerName <computername> -Class Win32_UserAccount -Filter \"LocalAccount=True\" Copy since Get-LocalUser only works on the local system."}}, {"@type": "Question", "name": "Can I export the local user list to a file?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, pipe the output to Export-Csv: Get-LocalUser | Export-Csv -Path \"C:\\users.csv\" -NoTypeInformation"}}]}</script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
