@@ -258,19 +258,24 @@
   addEventListener('scroll', on, { passive: true }); addEventListener('resize', on); addEventListener('load', () => { on(); setTimeout(on, 400); setTimeout(on, 1500); }); on();
 })();
 
-/* ---------- announcement bar: the next live session above the header (styles in nav.css). Edit AB for the next session;
-   it hides itself once the session is over, and stays closed for a visitor who closes it. ---------- */
+/* ---------- announcement bar: the next live session above the header (styles in nav.css). Add sessions to AB_LIST in date order;
+   each hides itself once it's over and the next one takes over. A visitor who closes one isn't shown it again, and a session
+   isn't advertised on its own page. ---------- */
 (() => {
-  const AB = {
-    id: 'ai2027-1217',
-    ends: '2026-12-17T19:45:00Z',                       // 2PM EST + 45 minutes
-    day: '17', mon: 'DEC', wday: 'Thursday', time: '2PM ET', len: '45 minutes', when: '17 December 2026',
-    title: 'Taking control of AI in 2027: 7 practical steps to secure employee AI usage',
-    href: 'live-session-taking-control-of-ai-in-2027-7-practical-steps-to-secure-employee-ai-usage.html'
-  };
+  const AB_LIST = [
+    { id: 'ai2027-1217', ends: '2026-12-17T19:45:00Z',            // 2PM ET + 45 minutes
+      day: '17', mon: 'DEC', wday: 'Thursday', time: '2PM ET', len: '45 minutes', when: '17 December 2026',
+      title: 'Taking control of AI in 2027: 7 practical steps to secure employee AI usage',
+      href: 'live-session-taking-control-of-ai-in-2027-7-practical-steps-to-secure-employee-ai-usage.html' },
+    { id: 'aishield-0128', ends: '2027-01-28T20:00:00Z',          // 2PM ET + 60 minutes
+      day: '28', mon: 'JAN', wday: 'Thursday', time: '2PM ET', len: '60 minutes', when: '28 January 2027',
+      title: 'Introducing Lepide AI Shield: take control of shadow AI and sensitive data sharing',
+      href: 'live-session-introducing-lepide-ai-shield.html' },
+  ];
+  let closed = ''; try { closed = localStorage.getItem('lp-ab') || ''; } catch (e) {}
+  const AB = AB_LIST.find(s => Date.now() < Date.parse(s.ends) && s.id !== closed && !location.pathname.endsWith('/' + s.href));
   const html = document.documentElement, nv = document.getElementById('nv');
-  if (!nv || Date.now() > Date.parse(AB.ends) || location.pathname.endsWith('/' + AB.href)) return;   // not on the session's own page
-  try { if (localStorage.getItem('lp-ab') === AB.id) return; } catch (e) {}
+  if (!nv || !AB) return;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ar = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   const bar = document.createElement('aside');
