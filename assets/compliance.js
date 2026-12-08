@@ -100,6 +100,17 @@
 
   /* ---------- evidence board ---------- */
   var rep = document.getElementById('cpRep');
+  /* real screenshots: show the one for the step in view */
+  if (rep && rep.classList.contains('cp-shots')) {
+    var shots = [].slice.call(rep.querySelectorAll('.cp-shot')), ssteps = [].slice.call(document.querySelectorAll('.cp-step'));
+    var pick = function(i){ shots.forEach(function(f, j){ f.classList.toggle('on', j === i); }); ssteps.forEach(function(s, j){ s.classList.toggle('on', j === i); }); };
+    pick(0);
+    var sio = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) pick(ssteps.indexOf(e.target)); });
+    }, {rootMargin:'-42% 0px -42% 0px'});
+    ssteps.forEach(function(s){ sio.observe(s); });
+    rep = null;
+  }
   if (rep) {
     var VIEWS = JSON.parse(document.getElementById('cpViews').textContent);
     var tb = rep.querySelector('tbody'), title = rep.querySelector('.ttl'), tag = rep.querySelector('.tag'), foot = rep.querySelector('.ft span');

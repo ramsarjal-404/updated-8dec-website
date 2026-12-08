@@ -98,3 +98,18 @@
 @media (prefers-reduced-motion:reduce){
   .cp-rep .bar i,.cp-rep tr.new{animation:none}
 }
+
+/* evidence board with real console screenshots (tools/compliance_shots.py): one per step, the one in view shows */
+.cp-shots{display:grid; padding:0; background:#F7F9FD}
+.cp-shot{grid-area:1/1; margin:0; opacity:0; visibility:hidden; transform:translateY(8px); transition:opacity .45s var(--ease-out), transform .45s var(--ease-out), visibility 0s .45s}
+.cp-shot.on{opacity:1; visibility:visible; transform:none; transition-delay:0s}
+.cp-shot figcaption{display:flex; align-items:center; gap:10px; padding:14px 18px; background:#fff; border-bottom:1px solid var(--ui-border); font-size:.92rem; font-weight:800; color:var(--ink)}
+.cp-shot figcaption i{flex:none; width:9px; height:9px; border-radius:50%; background:#2EBD6B; box-shadow:0 0 0 4px rgba(46,189,107,.18)}
+.cp-shot figcaption em{margin-left:auto; font-style:normal; background:var(--tint); color:var(--brand); border-radius:50px; padding:4px 11px; font-size:.75rem; white-space:nowrap}
+.cp-shot img{display:block; width:100%; height:auto}
+.cp-step-shot{display:none; margin:18px 0 0; border:1px solid var(--ui-border); border-radius:14px; overflow:hidden; box-shadow:0 24px 40px -30px rgba(16,36,71,.45)}
+.cp-step-shot img{display:block; width:100%; height:auto}
+@media (max-width:1000px){
+  .cp-shots{display:none}
+  .cp-step-shot{display:block}
+}
