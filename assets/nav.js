@@ -264,7 +264,7 @@
   const AB = {
     id: 'ai2027-1217',
     ends: '2026-12-17T19:45:00Z',                       // 2PM EST + 45 minutes
-    day: '17', mon: 'DEC', when: '17 December 2026',
+    day: '17', mon: 'DEC', wday: 'Thursday', time: '2PM ET', len: '45 minutes', when: '17 December 2026',
     title: 'Taking control of AI in 2027: 7 practical steps to secure employee AI usage',
     href: 'live-session-taking-control-of-ai-in-2027-7-practical-steps-to-secure-employee-ai-usage.html'
   };
@@ -275,7 +275,7 @@
   const ar = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   const bar = document.createElement('aside');
   bar.className = 'ab'; bar.setAttribute('aria-label', 'Upcoming live session');
-  bar.innerHTML = `<span class="ab-w"><a class="ab-tk" href="${AB.href}" tabindex="-1" aria-hidden="true"><span class="ab-d"><span>${AB.day}<small>${AB.mon}</small></span></span><span class="ab-k">Live session</span><span class="ab-t">${AB.title}</span></a><span class="ab-pf" aria-hidden="true"></span><a class="ab-st" href="${AB.href}" aria-label="Register for the live session on ${AB.when}: ${AB.title}"><span>Register</span>${ar}</a></span>`
+  bar.innerHTML = `<span class="ab-w"><a class="ab-tk" href="${AB.href}" tabindex="-1" aria-hidden="true"><span class="ab-d"><b>${AB.day}</b><small>${AB.mon}</small></span><span class="ab-hl"></span><span class="ab-tx"><span class="ab-k">Live session <span>· ${AB.wday}, ${AB.time}</span></span><span class="ab-t">${AB.title}</span></span></a><span class="ab-pf" aria-hidden="true"></span><a class="ab-st" href="${AB.href}" aria-label="Register for the live session on ${AB.when}: ${AB.title}"><span class="ab-r"><span>Register</span>${ar}</span><small>Online · ${AB.len}</small></a></span>`
     + `<span class="ab-ok" role="status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Opening registration…</span>`
     + `<button class="ab-x" type="button" aria-label="Close the live session announcement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
   const skip = document.querySelector('body > a.skip');
