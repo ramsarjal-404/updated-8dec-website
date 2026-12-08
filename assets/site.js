@@ -28,6 +28,12 @@
     inp.addEventListener('input', () => { if (err && !err.hidden && !msgFor(inp.value.trim())) { err.hidden = true; inp.setAttribute('aria-invalid', 'false'); } });
   })();
 
+  // ---------- resource library cards: a soft light follows the pointer (assets/site.css .lib-sp) ----------
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) document.addEventListener('pointermove', e => {
+    const c = e.target.closest && e.target.closest('.lib-sp'); if (!c) return;
+    const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, { passive: true });
+
   // ---------- motion preference changes ----------
   const syncMotion = () => root.classList.toggle('motion-off', !motionOn());
   reduceMQ.addEventListener?.('change', () => { syncMotion(); motionChanged(); });
