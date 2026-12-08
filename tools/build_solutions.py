@@ -42,12 +42,12 @@ PAGES = {
  'ai-data-loss-prevention': dict(
    em='Loss Prevention Software', s=('expose sensitive information', 'from access to submission', 'safer employee AI use'),
    pi=('file-search', 'key', 'alert'), si=('identify', 'trust', 'ai', 'auditor'), li=('shield', 'folder', 'clipboard'),
-   shots=('lepide-identify-1', 'lepide-trust-2', SHIELD, SHIELD),
+   shots=('lepide-identify-1', 'lepide-trust-2', 'microsoft-365-copilot-security-story-1', 'microsoft-365-copilot-security-story-3'),
    hero='data-loss-prevention', res='live-session-generative-ai-security-risks-and-how-to-overcome-them'),
  'ai-security-readiness': dict(
    em='Readiness Software', s=('access risks you already have', 'secure data and access', 'secure AI adoption'),
    pi=('file-search', 'key', 'ai'), si=('identify', 'trust', 'users', 'ai', 'refresh'), li=('ai', 'shield', 'clipboard'),
-   shots=('lepide-identify-1', 'lepide-trust-1', 'active-directory-auditing-2', SHIELD, 'microsoft-365-copilot-security-1'),
+   shots=('lepide-identify-1', 'lepide-trust-1', 'active-directory-auditing-2', 'microsoft-365-copilot-security-story-3', 'microsoft-365-copilot-security-1'),
    hero='data-access-governance', res='live-session-getting-ready-for-ai-fix-your-data-security-before-you-switch-ai-on'),
  'compliance': dict(
    em='Compliance Software', s=('evidence is scattered', 'Simplify compliance reporting', 'clearer evidence'),
@@ -62,7 +62,7 @@ PAGES = {
  'detect-and-prevent-insider-threats': dict(
    em='Detection Software', s=('sensitive data at risk', 'Reduce sensitive data exposure', 'insider risk challenges'),
    pi=('key', 'alert', 'folder'), si=('detect', 'trust', 'search', 'alert', 'ai'), li=('shield', 'users', 'clipboard'),
-   shots=('lepide-detect-1', 'ransomware-protection-solution-story-2', 'detect-and-prevent-insider-threats-story-3', 'detect-and-prevent-insider-threats-story-4', SHIELD),
+   shots=('lepide-detect-1', 'ransomware-protection-solution-story-2', 'detect-and-prevent-insider-threats-story-3', 'detect-and-prevent-insider-threats-story-4', 'microsoft-365-copilot-security-story-3'),
    hero='detect-and-prevent-insider-threats', res='live-session-how-to-improve-your-data-security-by-addressing-the-insider-threat'),
  'dspm': dict(
    em='Posture Management', s=('faster than security can follow', 'easier to manage', 'data security challenges'),
@@ -87,7 +87,7 @@ PAGES = {
  'password-expiration-notification': dict(
    em='Notifications', s=('interrupt everyday work', 'easier to manage', 'password expiration challenges'),
    pi=('clock', 'mail', 'alert'), si=('mail', 'check', 'dashboards', 'key'), li=('server', 'users', 'user'),
-   shots=(None, None, 'lepide-auditor-2c', None),
+   shots=('screens/pwd-policy', 'lepide-detect-2', 'lepide-auditor-2c', 'screens/lockout'),
    hero='password-expiration-notification', res='blog-active-directory-password-policy-guide'),
  'privileged-access-management': dict(
    em='Management', s=('sensitive systems and data at risk', 'privileged access management', 'privileged access management challenges'),
@@ -97,7 +97,7 @@ PAGES = {
  'shadow-ai-detection': dict(
    em='Detection Software', s=('faster than security oversight', 'the data at risk', 'safer AI adoption'),
    pi=('search', 'clipboard', 'alert'), si=('ai', 'shield', 'identify', 'search'), li=('shield', 'ai', 'clipboard'),
-   shots=(SHIELD, SHIELD, 'lepide-identify-1', 'lepide-auditor-1a'),
+   shots=('microsoft-365-copilot-security-1', 'microsoft-365-copilot-security-story-3', 'lepide-identify-1', 'lepide-auditor-1a'),
    hero='lepide-detect', res='live-session-introducing-lepide-ai-shield'),
 }
 
@@ -140,10 +140,18 @@ def shot_alt(stem):
     return f'Screenshot of the Lepide Data Security Platform', '880', str(round(880 * h / w))
 
 
+# console views kept in assets/screens/ (used by the blog), with the alt text those pages give them
+SCREENS = {'screens/pwd-policy': 'Screenshot of Lepide Auditor: the Password Policy Changes (Group Policy) report',
+           'screens/lockout': 'Screenshot of Lepide Trust: the Account Lockout Report (Active Directory)'}
+
+
 def shot(stem, what):
     if stem:
-        alt, w, h = shot_alt(stem)
-        return (f'<div class="st-scene au-stage"><div class="cx"><figure class="au-shot st-shot"><img src="assets/shots/{stem}.webp?v={V}" '
+        if stem in SCREENS:
+            src, (alt, w, h) = f'assets/{stem}.webp', (SCREENS[stem], '880', '660')
+        else:
+            src, (alt, w, h) = f'assets/shots/{stem}.webp', shot_alt(stem)
+        return (f'<div class="st-scene au-stage"><div class="cx"><figure class="au-shot st-shot"><img src="{src}?v={V}" '
                 f'decoding="async" alt="{alt}" width="{w}" height="{h}" style="--sw:1;--sl:0;--st:0;--sb:0"></figure></div></div>')
     return (f'<div class="st-scene au-stage"><div class="cx"><figure class="au-shot st-shot st-ph" role="img" aria-label="Screenshot to come: {ea(what)}">'
             f'<span class="st-ph-in"><svg class="ic" aria-hidden="true"><use href="#i-dashboards"/></svg><b>Screenshot to come</b><small>{e(what)}</small></span></figure></div></div>')
