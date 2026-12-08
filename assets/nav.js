@@ -160,6 +160,8 @@
   const SESSIONS = [
     { at: '2026-12-03T19:00:00Z', mins: 60, href: 'live-session-from-cybersecurity-priority-to-funded-project.html',
       title: 'From priority to funded project', sub: 'Build the business case that gets security projects approved.' },
+    { at: '2026-12-17T19:00:00Z', mins: 45, href: 'live-session-taking-control-of-ai-in-2027-7-practical-steps-to-secure-employee-ai-usage.html',
+      title: 'Taking control of AI in 2027', sub: '7 practical steps to secure employee AI usage.' },
     { at: '2027-01-28T19:00:00Z', mins: 60, href: 'live-session-introducing-lepide-ai-shield.html',
       title: 'Introducing Lepide AI Shield', sub: 'Take control of shadow AI and sensitive data sharing.' },
   ];
@@ -202,7 +204,7 @@
 (() => {
   'use strict';
   const btn = document.querySelector('.nv-search');
-  const SRC = 'assets/site-search.js?v=8';
+  const SRC = 'assets/site-search.js?v=9';
   let req = null;
   const get = () => window.lpSearch ? Promise.resolve(window.lpSearch) : (req || (req = new Promise((ok, no) => {
     const s = document.createElement('script'); s.src = SRC; s.async = true;
@@ -254,4 +256,60 @@
   const on = () => { document.documentElement.classList.toggle('nv-scrolled', scrollY > 40);
     cancelAnimationFrame(q); q = requestAnimationFrame(() => nv && nv.classList.toggle('nv-top-d', dark())); };
   addEventListener('scroll', on, { passive: true }); addEventListener('resize', on); addEventListener('load', () => { on(); setTimeout(on, 400); setTimeout(on, 1500); }); on();
+})();
+
+/* ---------- announcement bar: the next live session above the header (styles in nav.css). Edit AB for the next session;
+   it hides itself once the session is over, and stays closed for a visitor who closes it. ---------- */
+(() => {
+  const AB = {
+    id: 'ai2027-1217',
+    ends: '2026-12-17T19:45:00Z',                       // 2PM EST + 45 minutes
+    day: '17', mon: 'DEC', when: '17 December 2026',
+    title: 'Taking control of AI in 2027: 7 practical steps to secure employee AI usage',
+    href: 'live-session-taking-control-of-ai-in-2027-7-practical-steps-to-secure-employee-ai-usage.html'
+  };
+  const html = document.documentElement, nv = document.getElementById('nv');
+  if (!nv || Date.now() > Date.parse(AB.ends) || location.pathname.endsWith('/' + AB.href)) return;   // not on the session's own page
+  try { if (localStorage.getItem('lp-ab') === AB.id) return; } catch (e) {}
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ar = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const bar = document.createElement('aside');
+  bar.className = 'ab'; bar.setAttribute('aria-label', 'Upcoming live session');
+  bar.innerHTML = `<span class="ab-w"><a class="ab-tk" href="${AB.href}" tabindex="-1" aria-hidden="true"><span class="ab-d"><span>${AB.day}<small>${AB.mon}</small></span></span><span class="ab-k">Live session</span><span class="ab-t">${AB.title}</span></a><span class="ab-pf" aria-hidden="true"></span><a class="ab-st" href="${AB.href}" aria-label="Register for the live session on ${AB.when}: ${AB.title}"><span>Register</span>${ar}</a></span>`
+    + `<span class="ab-ok" role="status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Opening registration…</span>`
+    + `<button class="ab-x" type="button" aria-label="Close the live session announcement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
+  const skip = document.querySelector('body > a.skip');
+  skip ? skip.after(bar) : document.body.prepend(bar);
+  html.classList.add('has-ab');
+
+  // the header sits just under the bar, and slides up with it as the page scrolls
+  // the first section of the page slides up behind the bar and gets the bar's height as extra top padding, so its background shows through
+  const main = document.querySelector('main');   // first visible block, skipping icon sprites and anything taken out of the flow
+  const first = main && [...main.children].find(el => el.offsetHeight > 0 && !/^(absolute|fixed)$/.test(getComputedStyle(el).position));
+  const pad = () => { if (!first) return; first.style.paddingTop = ''; const base = parseFloat(getComputedStyle(first).paddingTop) || 0; first.style.paddingTop = base + bar.offsetHeight + 'px'; };
+  const sync = () => { if (html.classList.contains('ab-closing')) return; const h = bar.isConnected ? bar.offsetHeight : 0;
+    html.style.setProperty('--ab-h', h + 'px'); html.style.setProperty('--ab-off', Math.max(0, h - scrollY) + 'px'); };
+  addEventListener('scroll', sync, { passive: true }); addEventListener('resize', () => { sync(); pad(); }); sync(); pad();
+
+  // Register: the stub tears off along the perforation and falls, then registration opens
+  const stub = bar.querySelector('.ab-st');
+  stub.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;   // new tab etc.: no theatre
+    e.preventDefault();
+    if (bar.classList.contains('is-torn')) return;
+    stub.classList.add('torn');
+    setTimeout(() => bar.classList.add('is-torn'), calm ? 0 : 450);
+    setTimeout(() => { location.href = stub.href; }, calm ? 150 : 1000);
+  });
+  addEventListener('pageshow', () => { stub.classList.remove('torn'); bar.classList.remove('is-torn'); });   // back button: the stub is back on
+
+  // close: remembered for this visitor, and the bar folds up out of the way
+  bar.querySelector('.ab-x').addEventListener('click', () => {
+    try { localStorage.setItem('lp-ab', AB.id); } catch (e) {}
+    html.classList.add('ab-closing'); html.style.setProperty('--ab-h', '0px'); html.style.setProperty('--ab-off', '0px');
+    if (first) { const base = parseFloat(first.style.paddingTop) - bar.offsetHeight; first.style.transition = 'padding-top .35s cubic-bezier(.2,0,0,1)'; first.style.paddingTop = base + 'px'; }
+    const done = () => { if (first) { first.style.transition = ''; first.style.paddingTop = ''; } bar.remove(); html.classList.remove('has-ab', 'ab-closing'); html.style.removeProperty('--ab-h'); html.style.removeProperty('--ab-off'); };
+    calm ? done() : setTimeout(done, 350);
+    (nv.querySelector('.nv-cta') || document.getElementById('main') || document.body).focus?.();
+  });
 })();

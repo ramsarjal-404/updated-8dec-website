@@ -495,3 +495,48 @@ html.nv-scrolled .nv-panel{--nv-toph:0px}
 @media (max-width:1120px){ .nv-cta,html:not(.nv-open) .nv[data-t="l"] .nv-cta,.nv[data-t="d"] .nv-cta{padding:10px 15px; font-size:13.5px} }
 @media (max-width:420px){ .nv-cta,html:not(.nv-open) .nv[data-t="l"] .nv-cta,.nv[data-t="d"] .nv-cta{padding:9px 12px; font-size:13px; gap:6px} }
 @media (prefers-reduced-motion:reduce){ .nv-cta::after{animation:none} }
+
+/* ---------- announcement bar above the header: the next live session on a ticket whose Register stub tears off (assets/nav.js) ---------- */
+.ab{position:relative; z-index:41; display:flex; align-items:center; justify-content:center; min-height:64px; padding:10px 56px; background:transparent; color:#14213D; font:14px/1.35 var(--font); transition:transform .35s cubic-bezier(.2,0,0,1), opacity .25s}
+/* the bar is see-through: the first section of the page is pulled up behind it and given the bar's height as extra top padding (assets/nav.js) */
+@property --ab-h{syntax:'<length>'; inherits:true; initial-value:0px}
+html.has-ab main{margin-top:calc(-1 * var(--ab-h))}
+html.ab-closing{transition:--ab-h .35s cubic-bezier(.2,0,0,1)}
+html.ab-closing .ab{transform:translateY(-100%); opacity:0}
+html.ab-closing .nv{transition:top .35s cubic-bezier(.2,0,0,1)!important}
+.ab-w{display:flex; align-items:stretch; min-width:0; max-width:100%}
+.ab-tk,.ab-st{--n:radial-gradient(circle 7px at var(--nx) 0,#0000 6.5px,#000 7px) top/100% 51% no-repeat, radial-gradient(circle 7px at var(--nx) 100%,#0000 6.5px,#000 7px) bottom/100% 51% no-repeat; -webkit-mask:var(--n); mask:var(--n)}
+.ab-tk{--nx:100%} .ab-st{--nx:0}
+.ab-tk{display:flex; align-items:stretch; min-width:0; min-height:44px; border:1px solid #D3DEF1; border-right:0; border-radius:9px 0 0 9px; background:#fff; color:inherit; text-decoration:none}
+.ab-d{flex:none; display:grid; place-items:center; width:52px; border-radius:8px 0 0 8px; background:#D92424; color:#fff; font:700 16px/1 'JetBrains Mono',ui-monospace,monospace; text-align:center}
+.ab-d small{display:block; margin-top:3px; font-size:9.5px; letter-spacing:.12em; opacity:.8}
+.ab-k{flex:none; display:flex; align-items:center; padding:0 14px; color:#D92424; font:700 11px 'JetBrains Mono',ui-monospace,monospace; letter-spacing:.07em; text-transform:uppercase; white-space:nowrap}
+.ab-t{display:flex; align-items:center; min-width:0; padding:6px 16px 6px 0; font-weight:600}
+.ab-pf{position:relative; flex:none; width:0; margin:7px 0; border-left:2px dashed #C9D6EE}
+/* the edge of each notch, so the ticket's outline runs round the cut-outs */
+.ab-pf::before,.ab-pf::after{content:""; position:absolute; left:-8px; width:14px; height:14px; box-sizing:border-box; border:1px solid #D3DEF1; border-radius:50%}
+.ab-pf::before{top:-14px; clip-path:inset(50% 0 0 0)}
+.ab-pf::after{bottom:-14px; clip-path:inset(0 0 50% 0)}
+.ab-st{flex:none; display:flex; align-items:center; gap:7px; padding:0 16px; border:1px solid #D3DEF1; border-left:0; border-radius:0 9px 9px 0; background:#fff; color:#1C4599; font-weight:700; text-decoration:none; transform-origin:0 100%; transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.ab-st svg,.ab-ok svg,.ab-x svg{width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round}
+.ab-w:hover .ab-st,.ab-st:focus-visible{transform:rotate(-5deg) translate(4px,-2px)}
+.ab-st svg{transition:transform .25s} .ab-w:hover .ab-st svg{transform:translateX(3px)}
+.ab-st:focus-visible,.ab-x:focus-visible{outline:2px solid #1C4599; outline-offset:2px}
+.ab-st.torn{animation:ab-fall .9s cubic-bezier(.5,0,.85,.4) forwards; pointer-events:none}
+@keyframes ab-fall{30%{transform:rotate(-14deg) translate(10px,-4px)} 100%{transform:rotate(38deg) translate(70px,140px); opacity:0}}
+.ab-ok{display:none; align-items:center; gap:8px; margin-left:16px; color:#1C4599; font-weight:700; white-space:nowrap}
+.ab.is-torn .ab-ok{display:inline-flex}
+.ab-x{position:absolute; right:14px; top:50%; translate:0 -50%; display:grid; place-items:center; width:32px; height:32px; border:0; border-radius:50%; background:none; color:#1C4599; cursor:pointer; opacity:.75}
+.ab-x:hover{opacity:1; background:rgba(28,69,153,.1)}
+html:has(.nv.nv-top-d) .ab-x{color:#fff} html:has(.nv.nv-top-d) .ab-x:hover{background:rgba(255,255,255,.14)}   /* on a dark hero */
+html.has-ab:not(.nv-scrolled) .nv{top:var(--ab-off,0px); transition:none}
+@media (max-width:760px){
+  .ab{padding:10px 48px 10px 12px; justify-content:flex-start}
+  .ab-k{display:none}
+  .ab-t{padding:6px 12px; font-size:13px}
+  .ab-st{padding:0 12px}
+  .ab-st span{display:none}
+  .ab.is-torn .ab-w{visibility:hidden}
+  .ab.is-torn .ab-ok{position:absolute; inset:10px 48px 10px 12px; justify-content:center; margin:0; border-radius:9px; background:#fff}
+}
+@media (prefers-reduced-motion:reduce){ .ab,.ab-st{transition:none} .ab-st.torn{animation:none; opacity:0} }
