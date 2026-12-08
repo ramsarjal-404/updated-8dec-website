@@ -204,7 +204,7 @@
 (() => {
   'use strict';
   const btn = document.querySelector('.nv-search');
-  const SRC = 'assets/site-search.js?v=9';
+  const SRC = 'assets/site-search.js?v=10';
   let req = null;
   const get = () => window.lpSearch ? Promise.resolve(window.lpSearch) : (req || (req = new Promise((ok, no) => {
     const s = document.createElement('script'); s.src = SRC; s.async = true;

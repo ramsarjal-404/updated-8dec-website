@@ -6,7 +6,7 @@
 (() => {
   'use strict';
   if (window.lpSearch) return;
-  const SRC = 'assets/idx-site.js?v=3';
+  const SRC = 'assets/idx-site.js?v=4';
   const SYN = { ad: 'active directory', gpo: 'group policy', m365: 'microsoft 365', o365: 'office 365', dlp: 'data loss prevention',
     dspm: 'data security posture', pam: 'privileged access', iam: 'identity access', dsar: 'subject access', mfa: 'multi factor',
     ueba: 'user behavior', siem: 'security information', aad: 'azure ad', spo: 'sharepoint online', ntfs: 'ntfs permissions' };
