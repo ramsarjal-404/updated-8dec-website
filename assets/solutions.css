@@ -301,3 +301,13 @@
   .sp-alert{transition:none}
   .pb-flow .pb-c::after{transition:none}
 }
+
+/* box text matches the section description under each heading (deck note: box copy read smaller than the intro) */
+#overview .pb-c p, #who .lu-c p{font-size:1.08rem; line-height:1.6}
+
+/* a functionality panel whose accurate console screenshot is not made yet */
+.st-shot.st-ph{display:grid; place-items:center; aspect-ratio:880/536; width:100%; border-radius:14px; border:1.5px dashed #B9C7DA; background:repeating-linear-gradient(135deg,#F6F9FD 0 14px,#EEF3FA 14px 28px)}
+.st-ph-in{display:grid; justify-items:center; gap:6px; padding:24px; text-align:center; color:#4A5A70}
+.st-ph-in .ic{width:34px; height:34px; color:#1C4599}
+.st-ph-in b{font-size:1rem; color:#14213D}
+.st-ph-in small{font-size:.9rem; max-width:34ch}

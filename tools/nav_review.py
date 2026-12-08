@@ -18,8 +18,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import nav_minimal as NM
 
 e = lambda s: html.escape(s, quote=True)
-# TODO when the pages exist: Overview (new page), Coverage (new page), Lepide AI Shield, Shadow AI detection,
-# AI data loss prevention, AD risk assessment, NIST.
+# TODO when the pages exist: Overview (new page), Coverage (new page), Lepide AI Shield, AD risk assessment, NIST.
 OVERVIEW, COVERAGE, AI_SHIELD = 'lepide-platform.html', 'platforms.html', 'live-session-introducing-lepide-ai-shield.html'
 
 IC = {   # 24px line icons, one per product so the three read as different things
@@ -47,8 +46,8 @@ SOLUTIONS = [
                      ('Data access governance', 'data-access-governance.html'), ('File access monitoring', 'file-access-auditing-and-monitoring.html'),
                      ('Compliance and audit readiness', 'compliance.html'), ('Insider threat detection', 'detect-and-prevent-insider-threats.html'),
                      ('Microsoft 365 security and auditing', 'microsoft-365-security.html')], None),
-  ('AI security', [('Shadow AI detection', AI_SHIELD), ('AI data loss prevention', AI_SHIELD),
-                   ('Microsoft Copilot security', 'microsoft-365-copilot-security.html'), ('AI readiness', 'ai-readiness-assessment.html')], None),
+  ('AI security', [('Shadow AI detection', 'shadow-ai-detection.html'), ('AI data loss prevention', 'ai-data-loss-prevention.html'),
+                   ('Microsoft Copilot security', 'microsoft-365-copilot-security.html'), ('AI readiness', 'ai-security-readiness.html')], None),
   ('Auditing and reporting', [('For Active Directory', 'active-directory-auditing.html'), ('For Windows File Server', 'file-server-auditing.html'),
                               ('For Microsoft 365', 'microsoft-365-auditing.html'), ('For Microsoft Entra ID', 'entra-id-auditing.html'),
                               ('For SharePoint', 'sharepoint-auditing.html'), ('For SQL Server', 'sql-server-auditing.html')], ('See all platforms', 'platforms.html')),
