@@ -470,3 +470,6 @@
 .un-one{transition:transform 1s var(--ease-out) 2s, opacity .7s 2s}
 .un-jobs li{transition-delay:calc(2.8s + var(--n) * 260ms)}
 .un-stage.reset, .un-stage.reset *{transition:none!important}
+/* customer quotes without a photo: initials on the brand gradient, with the same ring as the photos so both read as one set */
+.vt-who img, .vt-av{box-shadow:0 0 0 2px #fff, 0 0 0 3px #DCE4EF}
+.vt-av{background:linear-gradient(135deg,#1C4599 0%,#2E98D4 100%); color:#fff; font-size:13.5px; letter-spacing:.04em; text-shadow:0 1px 1px rgba(16,36,71,.25)}
