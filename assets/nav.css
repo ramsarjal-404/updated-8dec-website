@@ -501,8 +501,7 @@ html.nv-scrolled .nv-panel{--nv-toph:0px}
 /* the bar is see-through: the first section of the page is pulled up behind it and given the bar's height as extra top padding (assets/nav.js) */
 @property --ab-h{syntax:'<length>'; inherits:true; initial-value:0px}
 html.has-ab main{margin-top:calc(-1 * var(--ab-h))}
-html.ab-closing{transition:--ab-h .35s cubic-bezier(.2,0,0,1)}
-html.ab-closing .ab{transform:translateY(-100%); opacity:0}
+html.ab-closing .ab{position:absolute; top:0; left:0; right:0; transform:translateY(-100%); opacity:0}   /* out of the flow at once, so the hero never drops and shows a gap; only its padding eases back */
 html.ab-closing .nv{transition:top .35s cubic-bezier(.2,0,0,1)!important}
 .ab-w{display:flex; align-items:stretch; min-width:0; max-width:100%}
 .ab-tk,.ab-st{--n:radial-gradient(circle 7px at var(--nx) 0,#0000 6.5px,#000 7px) top/100% 51% no-repeat, radial-gradient(circle 7px at var(--nx) 100%,#0000 6.5px,#000 7px) bottom/100% 51% no-repeat; -webkit-mask:var(--n); mask:var(--n)}

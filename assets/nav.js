@@ -244,7 +244,9 @@
   const dark = () => {
     if (!top) return false;
     const r = top.getBoundingClientRect(), x = r.right - 120, y = r.top + r.height / 2;
+    if (r.height < 4 || y < 0) return null;   // folded away or off screen: nothing to read, keep the current colour
     const el = document.elementsFromPoint(x, y).find(n => !nv.contains(n) && n !== document.documentElement);
+    if (!el) return null;
     for (let n = el; n && n !== document.documentElement; n = n.parentElement) {
       if (n.classList.contains('dark-band')) return true;
       const m = getComputedStyle(n).backgroundColor.match(/[\d.]+/g);
@@ -254,8 +256,10 @@
   };
   let q = 0;
   const on = () => { document.documentElement.classList.toggle('nv-scrolled', scrollY > 40);
-    cancelAnimationFrame(q); q = requestAnimationFrame(() => nv && nv.classList.toggle('nv-top-d', dark())); };
-  addEventListener('scroll', on, { passive: true }); addEventListener('resize', on); addEventListener('load', () => { on(); setTimeout(on, 400); setTimeout(on, 1500); }); on();
+    cancelAnimationFrame(q); q = requestAnimationFrame(() => { const d = nv && dark(); if (d !== null && nv) nv.classList.toggle('nv-top-d', d); }); };
+  // read again whenever the row may have moved without a scroll: it unfolds, the announcement bar closes, or the page comes back from the back button
+  addEventListener('scroll', on, { passive: true }); addEventListener('resize', on); addEventListener('pageshow', on); addEventListener('lp-ab-closed', on);
+  if (top) top.addEventListener('transitionend', on); addEventListener('load', () => { on(); setTimeout(on, 400); setTimeout(on, 1500); }); on();
 })();
 
 /* ---------- announcement bar: the next live session above the header (styles in nav.css). Add sessions to AB_LIST in date order;
@@ -313,7 +317,7 @@
     try { localStorage.setItem('lp-ab', AB.id); } catch (e) {}
     html.classList.add('ab-closing'); html.style.setProperty('--ab-h', '0px'); html.style.setProperty('--ab-off', '0px');
     if (first) { const base = parseFloat(first.style.paddingTop) - bar.offsetHeight; first.style.transition = 'padding-top .35s cubic-bezier(.2,0,0,1)'; first.style.paddingTop = base + 'px'; }
-    const done = () => { if (first) { first.style.transition = ''; first.style.paddingTop = ''; } bar.remove(); html.classList.remove('has-ab', 'ab-closing'); html.style.removeProperty('--ab-h'); html.style.removeProperty('--ab-off'); };
+    const done = () => { if (first) { first.style.transition = ''; first.style.paddingTop = ''; } bar.remove(); html.classList.remove('has-ab', 'ab-closing'); html.style.removeProperty('--ab-h'); html.style.removeProperty('--ab-off'); dispatchEvent(new Event('lp-ab-closed')); };
     calm ? done() : setTimeout(done, 350);
     (nv.querySelector('.nv-cta') || document.getElementById('main') || document.body).focus?.();
   });
