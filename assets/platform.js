@@ -202,10 +202,12 @@
   // ---------- 3 · point tools fold into one platform ----------
   const un = $('#unStage');
   if (un) {
-    let played = false;
-    const run = () => { un.classList.remove('go'); void un.offsetWidth; requestAnimationFrame(() => un.classList.add('go')); };
-    inView(un, v => { if (v && !played) { played = true; setTimeout(run, motionOn() ? 400 : 0); } }, { threshold: .45 });
-    $('#unReplay').addEventListener('click', () => { un.classList.remove('go'); setTimeout(run, motionOn() ? 700 : 0); });
+    // the scattered point tools show first, then fold into the one console; replay snaps back to the start and plays again
+    let played = false, t = 0;
+    const reset = () => { un.classList.add('reset'); un.classList.remove('go'); void un.offsetWidth; un.classList.remove('reset'); };
+    const play = wait => { clearTimeout(t); reset(); t = setTimeout(() => un.classList.add('go'), motionOn() ? wait : 0); };
+    inView(un, v => { if (v && !played) { played = true; play(1600); } }, { threshold: .45 });
+    $('#unReplay').addEventListener('click', () => play(1100));
   }
 
   // ---------- 5 · customer voices: clicking a card in the ticker opens the whole quote ----------

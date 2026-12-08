@@ -273,7 +273,7 @@
 .ar-pillars li{justify-content:center; padding:13px 18px; font-size:16px}
 .ar-plat{width:100%; padding:34px clamp(14px,2vw,26px) clamp(14px,2vw,26px); border:1.5px dashed #8AA3DC; border-radius:28px; background:radial-gradient(rgba(28,69,153,.09) 1px, transparent 1.3px) 0 0/16px 16px, rgba(238,245,252,.6)}
 .ar-tag{position:absolute; left:50%; top:0; transform:translate(-50%,-50%); padding:6px 16px; border-radius:50px; background:#1C4599; color:#fff; font-size:13px; font-weight:800; white-space:nowrap}
-.ar-mods{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:14px}
+.ar-mods{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px}
 .ar-mod{display:flex; flex-direction:column; align-items:center; text-align:center; gap:10px; height:100%; padding:22px 14px 20px; border-radius:20px; background:#fff; border:1px solid var(--line); color:var(--ink); text-decoration:none; transition:transform 350ms var(--ease-out), box-shadow 350ms, border-color 300ms}
 .ar-mod .ar-ic{display:grid; place-items:center; width:52px; height:52px; border-radius:50%; background:#EEF5FC; color:#1C4599; transition:background 300ms, color 300ms, box-shadow 300ms}
 .ar-mod .ar-ic .ic{font-size:24px}
@@ -463,3 +463,10 @@
   .pv-who button{padding:0 6px}
   .fq-a p{padding-right:8px}
 }
+
+/* one platform: slower fold so the scattered tools read first; .reset snaps back for a replay */
+.un-tool{transition:left 1.5s var(--ease-io), top 1.5s var(--ease-io), transform 1.5s var(--ease-io), opacity .9s;
+  transition-delay:calc(var(--n) * 180ms), calc(var(--n) * 180ms), calc(var(--n) * 180ms), calc(var(--n) * 180ms + .7s)}
+.un-one{transition:transform 1s var(--ease-out) 2s, opacity .7s 2s}
+.un-jobs li{transition-delay:calc(2.8s + var(--n) * 260ms)}
+.un-stage.reset, .un-stage.reset *{transition:none!important}
