@@ -383,3 +383,50 @@ a.dx-chip:hover{box-shadow:0 0 0 1.5px var(--brand)}
 .dx-as-opts input{accent-color:#1C4599; margin:0}
 .dx-as-opts label:has(input:checked){box-shadow:0 0 0 1.5px #1C4599}
 .dx-as-score{margin:18px 0 0; font-size:16px; color:#102447} .dx-as-score span{margin-left:8px; font-size:14px; color:var(--c-muted,#627188)}
+
+/* ---------- comparison pages (tools/compare_fix.py) ---------- */
+/* the comparison tables fit the column: no sideways scroll; on phones each row becomes a card */
+.dx-cmp.cmp-fit{overflow:visible}
+.cmp-fit table{min-width:0; table-layout:fixed}
+.cmp-fit th:first-child, .cmp-fit td:first-child{width:22%}
+.cmp-fit thead th:first-child{border-top-left-radius:22px}
+.cmp-fit thead th:last-child{border-top-right-radius:22px}
+.cmp-fit th, .cmp-fit td{overflow-wrap:anywhere}
+@media (max-width:720px){
+  .dx-cmp.cmp-fit{background:none; box-shadow:none; border-radius:0}
+  .cmp-fit table, .cmp-fit tbody, .cmp-fit tr, .cmp-fit td{display:block; width:auto}
+  .cmp-fit th:first-child, .cmp-fit td:first-child{width:auto}
+  .cmp-fit thead{display:none}
+  .cmp-fit tr{margin-bottom:12px; border-radius:18px; background:#fff; box-shadow:0 0 0 1px var(--line); overflow:hidden}
+  .cmp-fit td{padding:12px 18px; border-bottom:1px solid var(--line)}
+  .cmp-fit td:first-child{padding-block:14px; background:#F5F8FD; font-size:15.5px}
+  .cmp-fit td:not(:first-child)::before{content:attr(data-label); display:block; margin-bottom:2px; font:800 11.5px var(--mono, inherit); letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+  .cmp-fit td:nth-child(2){background:rgba(46,152,212,.06)}
+  .cmp-fit td:nth-child(2)::before{color:#1C4599}
+  .cmp-fit tbody tr:hover td{background:inherit}
+}
+/* customer quotes: bold words stay inline; five cards sit three over two */
+.dx-rv blockquote b{display:inline; font-size:inherit}
+@media (min-width:1001px){
+  .dx-rvs:has(> .dx-rv:nth-child(5):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}
+  .dx-rvs:has(> .dx-rv:nth-child(5):last-child) > .dx-rv{grid-column:span 2}
+  .dx-rvs:has(> .dx-rv:nth-child(5):last-child) > .dx-rv:nth-child(n+4){grid-column:span 3}
+}
+@media (min-width:641px) and (max-width:1000px){
+  .dx-rvs:has(> .dx-rv:nth-child(5):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dx-rvs:has(> .dx-rv:nth-child(5):last-child) > .dx-rv:last-child{grid-column:1 / -1}
+}
+@media (max-width:640px){
+  .dx-rvs:has(> .dx-rv:nth-child(5):last-child){grid-template-columns:minmax(0,1fr)}
+}
+/* Gartner review card (same as the solutions pages) */
+.qt{position:relative; margin:0; display:grid; grid-template-columns:auto minmax(0,1fr); gap:12px clamp(24px,4vw,56px); padding:clamp(28px,4vw,48px); border-radius:28px; overflow:hidden}
+.qt::before{content:"“"; position:absolute; right:clamp(16px,3vw,40px); top:-.18em; font:800 clamp(140px,16vw,220px)/1 Georgia, serif; color:rgba(46,152,212,.18); pointer-events:none}
+.qt-logo{grid-row:span 2; align-self:start; width:120px; height:auto; opacity:.9}
+.qt blockquote{margin:0; max-width:760px}
+.qt-h{font-size:clamp(20px,2vw,26px); font-weight:800; line-height:1.3; color:#F8FAFC; margin-bottom:12px}
+.qt blockquote p:not(.qt-h){font-size:16px; line-height:1.7; color:#C6C6C6}
+.qt figcaption{display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; font-size:14px; font-weight:700; color:#F8FAFC}
+.qt-stars{color:#FFB020; letter-spacing:2px}
+.qt .arrow-link{color:#8FB0E3}
+@media (max-width:900px){ .qt{grid-template-columns:minmax(0,1fr)} .qt-logo{grid-row:auto} }
