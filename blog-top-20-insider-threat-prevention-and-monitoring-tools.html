@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="assets/articles.css?v=20261201g">
 <link rel="stylesheet" href="assets/demo.css?v=20261201g">
 <link rel="stylesheet" href="assets/company.css?v=20261201g">
-<link rel="stylesheet" href="assets/detail.css?v=20261208b">
+<link rel="stylesheet" href="assets/detail.css?v=20261208e">
 <link rel="stylesheet" href="assets/covers.css?v=20261201g">
 <script type="application/ld+json" data-faq>{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which signals matter most for AD-focused insider detection?", "acceptedAnswer": {"@type": "Answer", "text": "Authentication and logon events are the most critical starting point. Beyond that, prioritize privileged group membership changes, file access on sensitive shares, and endpoint process and network connections. Add session recording for high-risk admins. If you collect those signals and link them to the same user identity, you get real, actionable context."}}, {"@type": "Question", "name": "How do user behavior monitoring tools work with Active Directory?", "acceptedAnswer": {"@type": "Answer", "text": "These tools ingest AD logs, Windows security events, authentication data, and sometimes endpoint activity. They build a baseline of normal user behavior and then flag deviations, such as off-hours access, sudden privilege escalation, or mass file activity. The goal is context, not just alerts."}}, {"@type": "Question", "name": "What is the difference between UEBA and insider threat tools?", "acceptedAnswer": {"@type": "Answer", "text": "UEBA tools focus on identifying anomalies by modeling normal behavior across users and systems. Insider threat tools go a step further by adding investigation workflows, evidence collection, policy enforcement, and sometimes session recording. Many modern platforms combine both approaches."}}, {"@type": "Question", "name": "Do I need endpoint monitoring for effective insider threat detection?", "acceptedAnswer": {"@type": "Answer", "text": "Endpoint monitoring is not always required but adds strong context for high-risk users. AD logs show what permissions exist and when access happens. Endpoint telemetry shows what the user actually did. For high-risk users or sensitive data, combining both gives much stronger evidence."}}]}</script></head>
 <body>
@@ -530,7 +530,7 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=20261208a"></script>
+<script src="assets/site.js?v=20261208d"></script>
 <script src="assets/nav.js?v=20261202k"></script>
 <script src="assets/fx-glyph-sonar.js?v=20261201g"></script>
 <script src="assets/fx-mark.js?v=20261201g"></script>

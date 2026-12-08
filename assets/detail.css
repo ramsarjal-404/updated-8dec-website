@@ -430,3 +430,66 @@ a.dx-chip:hover{box-shadow:0 0 0 1.5px var(--brand)}
 .qt-stars{color:#FFB020; letter-spacing:2px}
 .qt .arrow-link{color:#8FB0E3}
 @media (max-width:900px){ .qt{grid-template-columns:minmax(0,1fr)} .qt-logo{grid-row:auto} }
+/* "at a glance" table: spotlight row cards that share one light (assets/site.js, [data-sl]); each priority's line
+   icon draws itself on hover (tools/compare_spotlight.py). Still a real table underneath. */
+.cmp-sl tbody tr{position:relative; isolation:isolate}
+.cmp-sl tbody tr::before{content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:0; transition:opacity .3s; border-radius:inherit;
+  background:radial-gradient(300px circle at var(--mx,-400px) var(--my,-400px), rgba(46,152,212,.14), transparent 65%)}
+.cmp-sl tbody tr:hover::before{opacity:1}
+.cmp-sl tbody tr::after{content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; border-radius:inherit; padding:1.5px;
+  background:radial-gradient(360px circle at var(--mx,-400px) var(--my,-400px), #2E98D4, rgba(46,152,212,.3) 40%, transparent 72%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude}
+.cmp-sl td:first-child{display:flex; align-items:center; gap:14px}
+.sl-ic{display:grid; place-items:center; flex:none; width:42px; height:42px; border-radius:12px; background:#EEF5FC; color:#1C4599; transition:background .3s, color .3s}
+.sl-ic svg{width:22px; height:22px}
+.sl-ic path{fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1; stroke-dashoffset:0}
+.cmp-sl tbody tr:hover .sl-ic{background:#1C4599; color:#fff}
+.cmp-sl tbody tr:hover .sl-ic path, .cmp-sl tbody tr.sl-in .sl-ic path{animation:slDraw 1s var(--ease-out, ease) both; animation-delay:calc(var(--d,0) * 90ms)}
+@keyframes slDraw{from{stroke-dashoffset:1}}
+@media (min-width:721px){
+  .dx-cmp.cmp-sl{background:none; box-shadow:none; border-radius:0; overflow:visible}
+  .cmp-sl table, .cmp-sl thead, .cmp-sl tbody{display:block}
+  .cmp-sl tr{display:grid; grid-template-columns:26% minmax(0,1fr) minmax(0,1fr); gap:8px}
+  .cmp-sl th, .cmp-sl td{width:auto!important; border:0!important}
+  .cmp-sl thead th{position:static; padding:0 18px 10px; background:none!important; font:800 12px var(--mono, inherit); letter-spacing:.08em; color:var(--muted)}
+  .cmp-sl thead th:nth-child(2){color:#1C4599}
+  .cmp-sl tbody{display:grid; gap:10px}
+  .cmp-sl tbody tr{padding:8px; border-radius:18px; background:#fff; box-shadow:0 0 0 1px var(--line); transition:box-shadow .3s, transform .4s var(--ease-out, ease)}
+  .cmp-sl tbody tr:hover{transform:translateY(-2px); box-shadow:0 0 0 1px #C9D6E8, 0 22px 40px -32px rgba(16,36,71,.55)}
+  .cmp-sl tbody td{padding:12px 14px; background:none; font-size:14.5px}
+  .cmp-sl tbody td:nth-child(2){border-radius:12px; background:rgba(46,152,212,.07); color:var(--ink)}
+  .cmp-sl tbody tr:hover td{background:none}
+  .cmp-sl tbody tr:hover td:nth-child(2){background:rgba(46,152,212,.12)}
+}
+@media (max-width:720px){ .cmp-sl td:first-child{gap:12px} .cmp-sl .sl-ic{width:36px; height:36px; border-radius:10px} .cmp-sl .sl-ic svg{width:19px; height:19px} }
+@media (prefers-reduced-motion:reduce){ .cmp-sl tbody tr:hover .sl-ic path{animation:none} .cmp-sl tbody tr{transition:none} }
+/* one section, two tabs: "At a glance" and "Feature comparison" (tools/compare_tabs.py, switch in assets/site.js) */
+.cmp-tabs{display:flex; justify-content:center; margin-top:clamp(24px,4vh,36px)}
+.cmp-seg{position:relative; display:inline-flex; padding:5px; border-radius:999px; background:#fff; box-shadow:0 0 0 1px var(--line), 0 14px 30px -24px rgba(16,36,71,.5)}
+.cmp-seg button{position:relative; z-index:1; display:inline-flex; align-items:center; gap:8px; padding:10px 20px; border:0; border-radius:999px; background:none;
+  font-family:inherit; font-size:14.5px; font-weight:700; line-height:1.2; color:var(--muted); cursor:pointer; transition:color .3s}
+.cmp-seg button:hover{color:var(--ink)}
+.cmp-seg button i{padding:2px 7px; border-radius:999px; background:#EEF5FC; font:700 11px var(--mono, ui-monospace, monospace); font-style:normal; color:#1C4599; transition:background .3s, color .3s}
+.cmp-seg button[aria-selected="true"]{color:#fff}
+.cmp-seg button[aria-selected="true"] i{background:rgba(255,255,255,.18); color:#fff}
+.cmp-seg button:focus-visible{outline:2px solid #1C4599; outline-offset:3px}
+.cmp-pill{position:absolute; top:5px; bottom:5px; left:0; width:0; border-radius:999px; background:#1C4599; transition:transform .5s var(--ease-out, ease), width .5s var(--ease-out, ease)}
+.cmp-pane[hidden], .tw-shell:has(> .cmp-pane[hidden]){display:none}
+.cmp-pane:focus-visible{outline:2px solid #1C4599; outline-offset:6px; border-radius:18px}
+.cmp-swap tbody tr{animation:cmpRowIn .6s var(--ease-out, ease) both; animation-delay:calc(var(--i,0) * 45ms)}
+@keyframes cmpRowIn{from{opacity:0; transform:translateY(12px)}}
+.cmp-lg{display:inline-grid; place-items:center; flex:none; width:28px; height:28px; margin-right:10px; vertical-align:middle; border-radius:8px; overflow:hidden;
+  background:#fff; box-shadow:0 0 0 1px var(--line); font-size:13px; font-weight:800; letter-spacing:0; color:var(--ink)}
+.cmp-lg img{width:18px; height:18px; object-fit:contain; display:block}
+.cmp-lg.cmp-lp{background:#1C4599; box-shadow:none} .cmp-lg.cmp-lp img{filter:brightness(0) invert(1)}
+.cmp-lg.cmp-fill img{width:100%; height:100%; object-fit:cover}
+@media (min-width:721px){
+  /* the column header with both logos sticks below the site header while the rows scroll */
+  .dx-cmp.cmp-sl thead{position:sticky; top:84px; z-index:5; margin-bottom:10px; border-radius:16px; background:rgba(247,249,252,.88);
+    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); box-shadow:0 0 0 1px var(--line)}
+  .dx-cmp.cmp-sl thead tr{padding:8px}
+  .dx-cmp.cmp-sl thead th{display:flex; align-items:center; padding:4px 14px}
+  .dx-cmp.cmp-sl thead th:nth-child(n+2){font-family:inherit; font-size:15px; letter-spacing:0; text-transform:none; color:var(--ink)}
+}
+@media (max-width:720px){ .cmp-seg button{padding:9px 13px; font-size:13.5px} }
+@media (prefers-reduced-motion:reduce){ .cmp-swap tbody tr{animation:none} .cmp-pill{transition:none} }

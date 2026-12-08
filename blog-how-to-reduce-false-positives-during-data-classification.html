@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="assets/articles.css?v=20261201g">
 <link rel="stylesheet" href="assets/demo.css?v=20261201g">
 <link rel="stylesheet" href="assets/company.css?v=20261201g">
-<link rel="stylesheet" href="assets/detail.css?v=20261208b">
+<link rel="stylesheet" href="assets/detail.css?v=20261208e">
 <link rel="stylesheet" href="assets/covers.css?v=20261201g">
 <script type="application/ld+json" data-faq>{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a false positive in data classification?", "acceptedAnswer": {"@type": "Answer", "text": "When a data categorization system mistakenly classifies non-sensitive information as sensitive, it is called a false positive. For instance, if a random 16-digit transaction identifier fits a predetermined numerical pattern, it may be recognized as a credit card number. False positives can lower trust in classification findings and increase the amount of manual review work. These errors can be reduced by strengthening contextual analysis and pattern validation."}}, {"@type": "Question", "name": "How can regular expressions reduce false positives in sensitive data discovery?", "acceptedAnswer": {"@type": "Answer", "text": "When regular expressions correctly represent the anticipated structure of sensitive data, they reduce false positives. By implementing suitable character limits, format specifications, and extra validation checks, organizations can enhance them. For instance, certain false matches can be eliminated by combining a credit card pattern with contextual indicators and Luhn checksum checking. Additionally, representative sensitive and non-sensitive data should be used to test regular expressions."}}, {"@type": "Question", "name": "What is the difference between false positives and false negatives in data classification?", "acceptedAnswer": {"@type": "Answer", "text": "A false negative happens when truly sensitive information is overlooked, whereas a false positive happens when non-sensitive data is mistakenly categorized as sensitive. False negatives can result in critical information going unnoticed and possibly exposed, while false positives generate needless warnings and manual checks. Rather than decreasing one by making detection rules unduly stringent, effective categorization necessitates balancing both outcomes."}}, {"@type": "Question", "name": "How can organizations improve data classification accuracy without missing sensitive information?", "acceptedAnswer": {"@type": "Answer", "text": "Organizations can improve classification accuracy by refining keywords, validating regular expressions, incorporating contextual indicators, and adjusting confidence thresholds where supported. They should also review exclusions carefully and test classification results against independently validated datasets. Measuring precision, recall, and false positive rates helps confirm whether changes improve accuracy without increasing the risk of overlooking sensitive information."}}]}</script></head>
 <body>
@@ -261,7 +261,7 @@ Security Insight<br/><strong>Classification Accuracy Is Not the Same as Data Sec
   </div>
 </footer>
 
-<script src="assets/site.js?v=20261208a"></script>
+<script src="assets/site.js?v=20261208d"></script>
 <script src="assets/nav.js?v=20261202k"></script>
 <script src="assets/fx-glyph-sonar.js?v=20261201g"></script>
 <script src="assets/fx-mark.js?v=20261201g"></script>

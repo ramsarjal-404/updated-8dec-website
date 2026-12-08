@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="assets/articles.css?v=20261201g">
 <link rel="stylesheet" href="assets/demo.css?v=20261201g">
 <link rel="stylesheet" href="assets/company.css?v=20261201g">
-<link rel="stylesheet" href="assets/detail.css?v=20261208b">
+<link rel="stylesheet" href="assets/detail.css?v=20261208e">
 <script type="application/ld+json" data-faq>{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where are SQL Server audit logs stored?", "acceptedAnswer": {"@type": "Answer", "text": "SQL Server audit logs can be stored in three locations: a file path you specify (saved as .sqlaudit files in the default data directory), the Windows Security log, or the Windows Application event log. The storage location is configured when creating the audit object."}}, {"@type": "Question", "name": "What is the difference between C2 Auditing and Common Criteria compliance?", "acceptedAnswer": {"@type": "Answer", "text": "C2 Auditing is a legacy (now deprecated) auditing mode that records detailed security events. Common Criteria compliance is the modern international security standard (ISO/IEC 15408) that provides additional security features including Residual Information Protection (RIP), login statistics, and stricter permission handling. Microsoft recommends using Common Criteria compliance instead of C2 Auditing."}}, {"@type": "Question", "name": "How do I export SQL Server audit logs?", "acceptedAnswer": {"@type": "Answer", "text": "Open the Log File Viewer by right-clicking your audit object and selecting View Audit Logs. In the Log File Viewer, click the Export button at the top to save the logs to a comma-delimited .log file format that can be opened in Excel or other applications."}}, {"@type": "Question", "name": "What permissions are required to enable SQL Server auditing?", "acceptedAnswer": {"@type": "Answer", "text": "You need CONTROL SERVER or ALTER ANY SERVER AUDIT permission to create and manage server audits. For database audit specifications, you need ALTER ANY DATABASE AUDIT permission on the database."}}]}</script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -299,7 +299,7 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=20261208a"></script>
+<script src="assets/site.js?v=20261208d"></script>
 <script src="assets/nav.js?v=20261202k"></script>
 <script src="assets/fx-glyph-sonar.js?v=20261201g"></script>
 <script src="assets/fx-mark.js?v=20261201g"></script>

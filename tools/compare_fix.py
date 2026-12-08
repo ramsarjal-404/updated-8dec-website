@@ -12,7 +12,7 @@ from pathlib import Path
 
 root = Path(sys.argv[1]).resolve()
 sys.stdout.reconfigure(encoding='utf8')
-DETAIL = 'detail.css?v=20261208b'
+DETAIL = 'detail.css?v=20261208e'
 SOL = 'solutions.css?v=20261208c'
 
 # ---------------------------------------------------------------- compare.html
