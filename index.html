@@ -1650,6 +1650,16 @@ html.lenis, html.lenis body{height:auto}
   const NAVY = [20, 52, 125], SKY = [46, 152, 212], GREY = [138, 150, 170], TAU = Math.PI * 2, F = 2.8;
   const rnd = (a, b) => a + Math.random() * (b - a);
   const V = { w: 0, h: 0, cx: 0, cy: 0, S: 0, rx: 0, ry: 0, trx: 0, try: 0, sway: 0 };
+  // hover (mouse only): the orbit, then the dome, then the globe spiral in and slip behind the shield, which grows a little
+  const HV = { h: 0, ht: 0, e: 0, c: [0, 0] };
+  const ease = (v) => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
+  const STAGE = { orb: 0, dome: .175, globe: .315 };
+  function retreat(px, py, i, lay) {   // returns [x, y, sizeMul, alphaMul]
+    if (HV.e < .001) return null;
+    const st = ease((HV.e - STAGE[lay] - ((i * .618) % 1) * .2) / .55); if (st <= 0) return null;
+    const ang = st * (lay === 'orb' ? 1.4 : .6), k = 1 - .9 * st, dx = px - HV.c[0], dy = py - HV.c[1], ca = Math.cos(ang), sa = Math.sin(ang);
+    return [HV.c[0] + (dx * ca - dy * sa) * k, HV.c[1] + (dx * sa + dy * ca) * k, 1 - .5 * st, 1 - st];
+  }
 
   // the Lepide mark: two rows of three slanted bars (lepide-mark.svg, 911 x 925 units), one unit wide, centred
   let md = ''; const k0 = 1 / 911, x0 = -455.5 * k0, y0 = -462.5 * k0;
@@ -1692,7 +1702,8 @@ html.lenis, html.lenis body{height:auto}
     });
   }
   function drawTag(o) {
-    const vis = Math.min(o.form, o.fade), depth = .55 + .45 * Math.min(1, 1 + o.z * 1.6), r = 11 * o.k * (.92 + .08 * depth);
+    const rt = retreat(o.sx, o.sy, 0, 'orb'); if (rt) { o.sx = rt[0]; o.sy = rt[1]; }
+    const vis = Math.min(o.form, o.fade) * (rt ? rt[3] : 1), depth = .55 + .45 * Math.min(1, 1 + o.z * 1.6), r = 11 * o.k * (.92 + .08 * depth);
     if (vis <= .01) return;
     const sc = .55 + .45 * vis; x.save(); x.globalAlpha = vis * depth; x.translate(o.sx, o.sy); x.scale(sc, sc);
     x.shadowColor = 'rgba(20,47,112,.16)'; x.shadowBlur = 8; x.shadowOffsetY = 3; x.fillStyle = '#fff'; x.beginPath(); x.arc(0, 0, r, 0, TAU); x.fill();
@@ -1704,13 +1715,14 @@ html.lenis, html.lenis body{height:auto}
   const P = (px, py, pz) => { const [ca, sa, cb, sb] = CR; let X = px * cb + pz * sb, Z = -px * sb + pz * cb; const Y = py * ca - Z * sa; Z = py * sa + Z * ca; const k = F / (F - Z); return [V.cx + X * k * V.S, V.cy + Y * k * V.S, Z, k]; };
   const mix = (a, b, t) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',')})`;
   // dots in depth bins: the back ones smaller, lighter and bluer
-  function cloud(pts, o) {
+  function cloud(pts, o, lay) {
     setRot(.15); const bins = [[], [], [], [], [], []];
-    for (const p of pts) { const q = P(p[0], p[1], p[2]); const t = Math.max(0, Math.min(.999, (q[2] / .6 + 1) / 2)); bins[(t * 6) | 0].push(q[0], q[1], q[3]); }
+    pts.forEach((p, i) => { const q = P(p[0], p[1], p[2]); const t = Math.max(0, Math.min(.999, (q[2] / .6 + 1) / 2)); const r = retreat(q[0], q[1], i, lay);
+      if (!r) bins[(t * 6) | 0].push(q[0], q[1], q[3], 1); else if (r[3] > .01) bins[(t * 6) | 0].push(r[0], r[1], q[3] * r[2], r[3]); });
     const front = o.front || NAVY, back = o.back || SKY, a = o.alpha == null ? 1 : o.alpha, s0 = o.size * 1.15;
     for (let b = 0; b < 6; b++) { const t = b / 5, arr = bins[b]; if (!arr.length) continue;
-      x.globalAlpha = a * (.5 + .5 * t); x.fillStyle = mix(back, front, t); const s = s0 * (.75 + .55 * t);
-      for (let i = 0; i < arr.length; i += 3) { const z = s * arr[i + 2]; x.fillRect(arr[i] - z / 2, arr[i + 1] - z / 2, z, z); } }
+      const ba = a * (.5 + .5 * t); x.fillStyle = mix(back, front, t); const s = s0 * (.75 + .55 * t);
+      for (let i = 0; i < arr.length; i += 4) { x.globalAlpha = ba * arr[i + 3]; const z = s * arr[i + 2]; x.fillRect(arr[i] - z / 2, arr[i + 1] - z / 2, z, z); } }
     x.globalAlpha = 1;
   }
 
@@ -1719,17 +1731,19 @@ html.lenis, html.lenis body{height:auto}
     x.clearRect(0, 0, w, h);
     V.rx += (V.trx - V.rx) * .05; V.ry += (V.try - V.ry) * .05; V.sway = reduced ? 0 : Math.sin(t * .00035) * .07;
     setRot(.15); const c = P(0, 0, 0);
+    HV.h += (HV.ht - HV.h) * (HV.ht > HV.h ? .045 : .035); HV.e = ease(HV.h); HV.c = [c[0], c[1]];
+    if (Math.abs(HV.ht - HV.h) > .002) dirty = true;
     const g = x.createRadialGradient(c[0], c[1], 0, c[0], c[1], V.S * .55); g.addColorStop(0, 'rgba(46,152,212,.14)'); g.addColorStop(1, 'rgba(46,152,212,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h);
     const T = tagsNow(t); T.filter((o) => o.z < 0).forEach(drawTag);
-    cloud(dome, { front: SKY, back: SKY, size: 1.3, alpha: .45 });
-    cloud(globe, { size: 1.6 });
+    cloud(dome, { front: SKY, back: SKY, size: 1.3, alpha: .45 }, 'dome');
+    cloud(globe, { size: 1.6 }, 'globe');
     const orb = (p) => { const a = p.a + (reduced ? 0 : t * .00028 * p.s); return [Math.cos(a) * p.r, Math.sin(a) * p.r * Math.sin(p.i), Math.sin(a) * p.r * Math.cos(p.i)]; };
-    TONES.forEach((o, k) => cloud(ai.filter((p) => p.tone === k).map(orb), o));
+    TONES.forEach((o, k) => cloud(ai.filter((p) => p.tone === k).map(orb), o, 'orb'));
     T.filter((o) => o.z >= 0).forEach(drawTag);
     // the still emblem: a navy shield with the real Lepide mark in white, foreshortened a little with the tilt
-    const hk = V.S * .442 / 132; x.save(); x.translate(c[0], c[1]); x.transform(Math.cos(V.ry + V.sway), 0, 0, Math.cos(V.rx), 0, 0);
+    const hk = V.S * .442 / 132 * (1 + .14 * HV.e); x.save(); x.translate(c[0], c[1]); x.transform(Math.cos(V.ry + V.sway), 0, 0, Math.cos(V.rx), 0, 0);
     x.scale(hk, hk); x.translate(-60, -66);
-    x.shadowColor = 'rgba(20,47,112,.3)'; x.shadowBlur = 40; x.shadowOffsetY = 18;
+    x.shadowColor = 'rgba(20,47,112,.3)'; x.shadowBlur = 40 + 24 * HV.e; x.shadowOffsetY = 18;
     const sg = x.createLinearGradient(0, 0, 50, 132); sg.addColorStop(0, '#2D61C2'); sg.addColorStop(1, '#132D6B'); x.fillStyle = sg; x.fill(SHIELD);
     x.shadowColor = 'transparent'; x.strokeStyle = 'rgba(255,255,255,.22)'; x.lineWidth = 1; x.stroke(SHIELD_IN);
     x.save(); x.translate(60, 64); x.scale(48, 48); x.fillStyle = '#fff'; x.fill(MARK); x.restore();
@@ -1757,7 +1771,8 @@ html.lenis, html.lenis body{height:auto}
   const loop = (t) => { if (onScreen && !document.hidden && w && (!reduced || dirty)) paint(reduced ? 5000 : t); requestAnimationFrame(loop); };
 
   art.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse' || reduced) return; const r = art.getBoundingClientRect(); V.try = ((e.clientX - r.left) / r.width - .5) * .5; V.trx = -((e.clientY - r.top) / r.height - .5) * .3; });
-  art.addEventListener('pointerleave', () => { V.trx = V.try = 0; });
+  art.addEventListener('pointerleave', () => { V.trx = V.try = 0; HV.ht = 0; });
+  art.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !reduced) HV.ht = 1; });
   function resize() {
     const r = cv.getBoundingClientRect(); if (!r.width || !r.height) return;
     w = r.width; h = r.height; const d = Math.min(devicePixelRatio || 1, 2);
