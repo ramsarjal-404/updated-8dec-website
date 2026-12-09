@@ -548,3 +548,15 @@ html.has-ab:not(.nv-scrolled) .nv{top:var(--ab-off,0px); transition:none}
   .ab.is-torn .ab-ok{position:absolute; inset:9px 48px 9px 12px; justify-content:center; margin:0; border-radius:12px; background:#fff}
 }
 @media (prefers-reduced-motion:reduce){ .ab,.ab-st{transition:none} .ab-st.torn{animation:none; opacity:0} }
+
+/* first page of a visit: the bar slides down from the top and eases the menu and page down with it (closing in reverse),
+   then the date flips like a desk calendar and the Register arrow nudges once. No loops. */
+.ab.ab-in .ab-d{animation:ab-flip .6s ease-in-out 1s}
+.ab.ab-in .ab-st svg{animation:ab-nudge .5s ease-in-out 1.5s}
+html.ab-opening .ab{position:absolute; top:0; left:0; right:0; transform:translateY(-100%); opacity:0; transition:none}   /* waits above the page */
+html.ab-flip .ab{translate:0 -100%; opacity:0; transition:none!important}   /* laid out in place, then pulled back to where everything started */
+html.ab-flip .nv{translate:0 var(--ab-nv,0px)} html.ab-flip main{translate:0 var(--ab-mn,0px)}
+html.ab-sliding .ab,html.ab-sliding .nv,html.ab-sliding main{transition:translate .6s cubic-bezier(.2,0,0,1), opacity .35s ease!important; will-change:translate}
+@keyframes ab-flip{45%{transform:perspective(240px) rotateX(90deg)} 55%{transform:perspective(240px) rotateX(-90deg)} to{transform:none}}   /* one calendar page turn; the date stays readable while the bar slides */
+@keyframes ab-nudge{50%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){ .ab.ab-in .ab-d,.ab.ab-in .ab-st svg{animation:none} }

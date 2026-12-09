@@ -284,6 +284,10 @@
   const ar = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   const bar = document.createElement('aside');
   bar.className = 'ab'; bar.setAttribute('aria-label', 'Upcoming live session');
+  // first page of a visit: the bar slides down from the top and eases the menu down with it (closing in reverse); later pages show it in place
+  let seen = ''; try { seen = sessionStorage.getItem('lp-ab-in') || ''; sessionStorage.setItem('lp-ab-in', AB.id); } catch (e) { seen = AB.id; }
+  const intro = seen !== AB.id && !calm;
+  if (intro) { bar.classList.add('ab-in'); html.classList.add('ab-opening'); }
   bar.innerHTML = `<span class="ab-w"><a class="ab-tk" href="${AB.href}" tabindex="-1" aria-hidden="true"><span class="ab-d"><b>${AB.day}</b><small>${AB.mon}</small></span><span class="ab-hl"></span><span class="ab-tx"><span class="ab-k">Live session <span>· ${AB.wday}, ${AB.time}</span></span><span class="ab-t">${AB.title}</span></span></a><span class="ab-pf" aria-hidden="true"></span><a class="ab-st" href="${AB.href}" aria-label="Register for the live session on ${AB.when}: ${AB.title}"><span class="ab-r"><span>Register</span>${ar}</span><small>Online · ${AB.len}</small></a></span>`
     + `<span class="ab-ok" role="status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Opening registration…</span>`
     + `<button class="ab-x" type="button" aria-label="Close the live session announcement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
@@ -295,10 +299,30 @@
   // the first section of the page slides up behind the bar and gets the bar's height as extra top padding, so its background shows through
   const main = document.querySelector('main');   // first visible block, skipping icon sprites and anything taken out of the flow
   const first = main && [...main.children].find(el => el.offsetHeight > 0 && !/^(absolute|fixed)$/.test(getComputedStyle(el).position));
-  const pad = () => { if (!first) return; first.style.paddingTop = ''; const base = parseFloat(getComputedStyle(first).paddingTop) || 0; first.style.paddingTop = base + bar.offsetHeight + 'px'; };
-  const sync = () => { if (html.classList.contains('ab-closing')) return; const h = bar.isConnected ? bar.offsetHeight : 0;
+  const pad = () => { if (!first || html.classList.contains('ab-opening')) return; first.style.paddingTop = ''; const base = parseFloat(getComputedStyle(first).paddingTop) || 0; first.style.paddingTop = base + bar.offsetHeight + 'px'; };
+  const sync = () => { if (html.classList.contains('ab-closing') || html.classList.contains('ab-opening')) return; const h = bar.isConnected ? bar.offsetHeight : 0;
     html.style.setProperty('--ab-h', h + 'px'); html.style.setProperty('--ab-off', Math.max(0, h - scrollY) + 'px'); };
   addEventListener('scroll', sync, { passive: true }); addEventListener('resize', () => { sync(); pad(); }); sync(); pad();
+  // the slide only moves layers on the graphics card: the page is laid out once in its final place, pulled back up
+  // by exactly how far each part moved, then eased down to rest. Animating the layout itself dropped frames on heavy pages.
+  if (intro) setTimeout(() => {
+    const before = nv.getBoundingClientRect().top;
+    html.classList.remove('ab-opening'); sync(); pad();
+    html.style.setProperty('--ab-nv', before - nv.getBoundingClientRect().top + 'px');
+    html.style.setProperty('--ab-mn', -bar.offsetHeight + 'px');
+    html.classList.add('ab-flip'); void bar.offsetWidth;
+    // one frame to paint the page in its new layout (it looks exactly as before), then the slide starts from the next frame,
+    // so the cost of that repaint never eats into the motion
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      html.classList.add('ab-sliding'); html.classList.remove('ab-flip');
+      // tidy up only once every part has come to rest, so nothing snaps the last few pixels
+      let left = 3, done = false;
+      const end = () => { if (done) return; done = true; html.classList.remove('ab-sliding'); html.style.removeProperty('--ab-nv'); html.style.removeProperty('--ab-mn'); };
+      [bar, nv, main].forEach(el => el && el.addEventListener('transitionend', function te(e) {
+        if (e.target !== el || e.propertyName !== 'translate') return; el.removeEventListener('transitionend', te); if (--left <= 0) end(); }));
+      if (!main) left--; setTimeout(end, 1500);   // in case a transitionend never comes
+    }));
+  }, 400);
 
   // Register: the stub tears off along the perforation and falls, then registration opens
   const stub = bar.querySelector('.ab-st');
