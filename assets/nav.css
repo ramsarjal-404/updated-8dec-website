@@ -520,6 +520,9 @@ html.ab-closing .nv{transition:top .35s cubic-bezier(.2,0,0,1)!important}
 .ab-pf::before,.ab-pf::after{content:""; position:absolute; left:-8px; width:14px; height:14px; box-sizing:border-box; border:1px solid #D3DEF1; border-radius:50%}
 .ab-pf::before{top:-14px; clip-path:inset(50% 0 0 0)}
 .ab-pf::after{bottom:-14px; clip-path:inset(0 0 50% 0)}
+/* the notch rims belong to the joined ticket: they fade while the stub tilts away, or they hang in the air as half circles */
+.ab-pf::before,.ab-pf::after{transition:opacity .2s}
+.ab-w:hover .ab-pf::before,.ab-w:hover .ab-pf::after,.ab-w:has(.ab-st:focus-visible) .ab-pf::before,.ab-w:has(.ab-st:focus-visible) .ab-pf::after,.ab-w:has(.ab-st.torn) .ab-pf::before,.ab-w:has(.ab-st.torn) .ab-pf::after{opacity:0}
 .ab-st{flex:none; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:2px; padding:0 22px; border:1px solid #D3DEF1; border-left:0; border-radius:0 12px 12px 0; background:#fff; color:#1C4599; font-weight:700; text-decoration:none; transform-origin:0 100%; transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 .ab-st svg,.ab-ok svg,.ab-x svg{width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round}
 .ab-w:hover .ab-st,.ab-st:focus-visible{transform:rotate(-5deg) translate(4px,-2px)}
