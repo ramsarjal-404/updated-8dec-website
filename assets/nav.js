@@ -10,6 +10,9 @@
   const its = $$('.nv-it'), triggers = its.filter(b => b.matches('button')), pages = $$('.nv-pg');
   const drawerMQ = matchMedia('(max-width: 1120px)');
   const isDrawer = () => drawerMQ.matches;
+  // Book a demo: a round arrow that slides in on hover (styles in nav.css)
+  const cta = root.querySelector('.nv-cta');
+  if (cta && !cta.querySelector('.nv-cta-ar')) cta.insertAdjacentHTML('beforeend', '<span class="nv-cta-ar" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>');
   let cur = -1, tOpen = 0, tClose = 0;
 
   // ---------- desktop panel ----------

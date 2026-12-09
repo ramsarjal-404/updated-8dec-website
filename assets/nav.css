@@ -479,22 +479,31 @@ html.nv-scrolled .nv-panel{--nv-toph:0px}
   .nvx-bact{margin-left:0}
 }
 /* ---------- Book a demo in the bar: white pill with a smooth blue gradient stroke that turns clockwise every 3s.
-   Only the 1.5px border moves; the fill and text stay still. ---------- */
-@property --nv-a{syntax:'<angle>'; inherits:false; initial-value:0deg}
-@keyframes nv-comet{to{--nv-a:360deg}}
-.nv-cta,html:not(.nv-open) .nv[data-t="l"] .nv-cta,.nv[data-t="d"] .nv-cta{position:relative; isolation:isolate; gap:8px; height:auto; padding:11px 19px; border-radius:30px;
+   Only the 1.5px border moves; the fill and text stay still. A gradient square spins behind the pill (a transform, so it
+   runs on the graphics card and never stutters while the page is busy), the pill clips it, and the fill covers all but
+   the 1.5px edge. ---------- */
+@keyframes nv-comet{to{transform:rotate(1turn)}}
+.nv-cta,html:not(.nv-open) .nv[data-t="l"] .nv-cta,.nv[data-t="d"] .nv-cta{position:relative; isolation:isolate; gap:8px; height:auto; padding:11px 19px; border-radius:30px; overflow:hidden;
   background:#fff; color:#252832; font-weight:500; font-size:14px; line-height:16px; box-shadow:none; transform:none}
 .nv-cta,html:not(.nv-open) .nv[data-t="l"] .nv-cta,.nv[data-t="d"] .nv-cta{transition:background-color .25s ease, color .25s ease}
 .nv-cta:hover,html:not(.nv-open) .nv[data-t="l"] .nv-cta:hover,.nv[data-t="d"] .nv-cta:hover,
 .nv-cta:focus-visible,html:not(.nv-open) .nv[data-t="l"] .nv-cta:focus-visible{background:var(--nv-blue); color:#fff; box-shadow:none; transform:none}
-.nv-cta::after{content:""; position:absolute; inset:0; z-index:-1; padding:1.5px; border-radius:inherit; pointer-events:none;
-  background:conic-gradient(from var(--nv-a), #2563EB, #3B82F6 20%, #67E8F9 45%, #A5F3FC 55%, #3B82F6 80%, #2563EB);
-  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor;
-          mask:linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  animation:nv-comet 3s linear infinite}
+.nv-cta::before{content:""; position:absolute; left:50%; top:50%; z-index:-2; width:calc(100% + 48px); aspect-ratio:1; translate:-50% -50%; pointer-events:none;
+  background:conic-gradient(#2563EB, #3B82F6 20%, #67E8F9 45%, #A5F3FC 55%, #3B82F6 80%, #2563EB);
+  will-change:transform; animation:nv-comet 3s linear infinite}
+.nv-cta::after{content:""; position:absolute; inset:1.5px; z-index:-1; border-radius:inherit; background:inherit; pointer-events:none}
 @media (max-width:1120px){ .nv-cta,html:not(.nv-open) .nv[data-t="l"] .nv-cta,.nv[data-t="d"] .nv-cta{padding:10px 15px; font-size:13.5px} }
 @media (max-width:420px){ .nv-cta,html:not(.nv-open) .nv[data-t="l"] .nv-cta,.nv[data-t="d"] .nv-cta{padding:9px 12px; font-size:13px; gap:6px} }
-@media (prefers-reduced-motion:reduce){ .nv-cta::after{animation:none} }
+/* on hover the pill widens and a round white arrow slides in at its right end (only where a mouse can hover) */
+.nv-cta,html:not(.nv-open) .nv[data-t="l"] .nv-cta,.nv[data-t="d"] .nv-cta{transition:background-color .25s ease, color .25s ease, padding .35s cubic-bezier(.2,0,0,1)}
+.nv-cta-ar{position:absolute; right:5px; top:50%; width:28px; height:28px; margin-top:-14px; border-radius:50%; background:#fff; color:var(--nv-blue);
+  display:grid; place-items:center; opacity:0; transform:translateX(12px) scale(.4); pointer-events:none; transition:transform .35s cubic-bezier(.2,0,0,1), opacity .2s ease}
+.nv-cta-ar svg{width:14px; height:14px}
+@media (hover:hover) and (min-width:1121px){
+  .nv-cta:hover,html:not(.nv-open) .nv[data-t="l"] .nv-cta:hover,.nv[data-t="d"] .nv-cta:hover{padding-right:44px}
+  .nv-cta:hover .nv-cta-ar{opacity:1; transform:none}
+}
+@media (prefers-reduced-motion:reduce){ .nv-cta::before{animation:none} .nv-cta,.nv-cta-ar{transition:none!important} }
 
 /* ---------- announcement bar above the header: the next live session on a ticket whose Register stub tears off (assets/nav.js) ---------- */
 .ab{position:relative; z-index:41; display:flex; align-items:center; justify-content:center; min-height:76px; padding:9px 56px; background:transparent; color:#14213D; font:14px/1.35 var(--font); transition:transform .35s cubic-bezier(.2,0,0,1), opacity .25s}
