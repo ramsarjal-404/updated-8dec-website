@@ -62,3 +62,23 @@ a:hover .lib-rm i::before,a:focus-visible .lib-rm i::before{transform:scaleX(1)}
   .lib-bar .lib-tabs{flex:0 1 auto}
   .lib-bar .lib-srch{flex:0 0 auto; min-width:240px}
 }
+
+/* datasheet cards with their own marks (tools/datasheet_marks.py): a source's logo, a framework's seal, a product's console icon */
+.ds-sec{--dc:#1C4599; --dt:#E8EFFC} .ds-comp{--dc:#11634B; --dt:#E4F4EC} .ds-src{--dc:#0E5E8A; --dt:#E5F2FA}
+.ds-mgmt{--dc:#5B3AA0; --dt:#EFEAFB} .ds-rb{--dc:#A3460B; --dt:#FCEEDF}
+.lib-sp[class*="ds-"] .lib-tt{color:var(--dc)}
+.lib-sp[class*="ds-"] .lib-rm{color:var(--dc)}
+.lib-sp .lib-bt small{display:block; margin-bottom:1px; font-size:12px; font-weight:600; color:#5B6B82}
+.ri-ic.dsm{display:grid; place-items:center; transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.lib-sp .ri-ic.dsm-logo, .lib-feat .ri-ic.dsm-logo{background:#fff; box-shadow:inset 0 0 0 1px #D9E2EC, 0 8px 18px -14px rgba(16,36,71,.55)}
+.ri-ic.dsm-logo img{width:56%; height:56%; object-fit:contain}
+.lib-sp .ri-ic.dsm-gl{background:var(--dt); color:var(--dc)}
+.lib-sp .ri-ic.dsm-gl > svg{width:50%; height:50%}
+.lib-sp .ri-ic.dsm-seal{background:var(--dt); color:var(--dc); box-shadow:inset 0 0 0 1.5px color-mix(in srgb, var(--dc) 28%, transparent);
+  display:flex; flex-direction:column; justify-content:center; align-items:center; line-height:1; text-align:center}
+.ri-ic.dsm-seal b{font-size:12.5px; font-weight:800; letter-spacing:-.01em}
+.ri-ic.dsm-seal b + b{margin-top:2px; font-size:10.5px}
+.lib-sp .ri-lab{padding:4px 7px; border:1px solid #D9E2EC; border-radius:6px; background:#fff; font-size:10.5px; letter-spacing:.1em}
+a.lib-sp:hover .ri-ic.dsm, a.lib-sp:focus-visible .ri-ic.dsm{transform:translateY(-3px) rotate(-3deg)}
+.lib-feat .ri-ic.dsm-logo img{width:46%; height:46%}
+@media (prefers-reduced-motion: reduce){ .ri-ic.dsm{transition:none} a.lib-sp:hover .ri-ic.dsm{transform:none} }
