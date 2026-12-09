@@ -22,12 +22,12 @@
   // the visitor's time zone, so meeting times are offered in their local time
   try { el.setAttribute('dynamic-variables', JSON.stringify({ visitor_timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC', visitor_source: 'website' })); } catch (e) {}
   // actions the assistant can take (agent/tools.json): open_page takes the visitor to a page on this site
-  const PAGES = { book_demo: 'lepide-demo.html', live_demo: 'in-browser-demo.html', free_trial: 'free-trial.html',
+  const PAGES = { book_demo: 'lepide-demo.html', live_demo: 'in-browser-demo.html', free_trial: 'in-browser-demo.html',   // no free trial: the live demo is the hands-on option
                   contact: 'contact-us.html', support: 'support.html', pricing: 'lepide-pricing.html' };
   const NEXT = {
     book_demo: ['Book a demo', 'Pick a time with the Lepide team for a personalised demo.', 'Go to Book a demo'],
     live_demo: ['Try the live demo', 'Explore Lepide in your browser, no installation needed.', 'Open the live demo'],
-    free_trial: ['Start your 20-day free trial', 'Download Lepide and try it in your own environment.', 'Go to the free trial'],
+    free_trial: ['Try the live demo', 'Explore Lepide in your browser, no installation needed.', 'Open the live demo'],
     contact: ['Contact Lepide', 'Send a question to the Lepide team.', 'Go to Contact us'],
     support: ['Lepide Support', 'Help for existing customers.', 'Go to Support'],
     pricing: ['Request a quote', 'Get pricing for your environment from the Lepide team.', 'Go to pricing']
