@@ -1007,7 +1007,7 @@ html.lenis, html.lenis body{height:auto}
 </footer>
 
 
-<script src="assets/nav.js?v=20261209g"></script>
+<script src="assets/nav.js?v=20261210a"></script>
 <script>
 (() => {
   'use strict';
@@ -1666,6 +1666,7 @@ html.lenis, html.lenis body{height:auto}
   if ('ResizeObserver' in window) new ResizeObserver(relayout).observe(document.body);
   layout();
   document.fonts?.ready?.then(layout);
+  addEventListener('lp-ab-settled', layout);   // the announcement bar slides the page while it arrives: measure again once it has settled
   addEventListener('load', layout);
 })();
 </script>

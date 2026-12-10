@@ -320,7 +320,7 @@
       html.classList.add('ab-sliding'); html.classList.remove('ab-flip');
       // tidy up only once every part has come to rest, so nothing snaps the last few pixels
       let left = 3, done = false;
-      const end = () => { if (done) return; done = true; html.classList.remove('ab-sliding'); html.style.removeProperty('--ab-nv'); html.style.removeProperty('--ab-mn'); };
+      const end = () => { if (done) return; done = true; html.classList.remove('ab-sliding'); html.style.removeProperty('--ab-nv'); html.style.removeProperty('--ab-mn'); dispatchEvent(new Event('lp-ab-settled')); };
       [bar, nv, main].forEach(el => el && el.addEventListener('transitionend', function te(e) {
         if (e.target !== el || e.propertyName !== 'translate') return; el.removeEventListener('transitionend', te); if (--left <= 0) end(); }));
       if (!main) left--; setTimeout(end, 1500);   // in case a transitionend never comes
