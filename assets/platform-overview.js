@@ -23,3 +23,14 @@
     });
   });
 })();
+
+/* the two questions: each illustration plays once it scrolls into view */
+(function () {
+  var qs = [].slice.call(document.querySelectorAll('.ov1-q'));
+  if (!qs.length) return;
+  if (!('IntersectionObserver' in window)) { qs.forEach(function (q) { q.classList.add('is-in'); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+  }, { threshold: .35 });
+  qs.forEach(function (q) { io.observe(q); });
+})();
