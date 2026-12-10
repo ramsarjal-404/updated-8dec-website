@@ -1,0 +1,69 @@
+/* Coverage page (platforms.html): every platform Lepide covers, grouped, with filter chips and search. Tiles are
+   information only, so they do not link. */
+.cv-hero{padding:calc(var(--header-h) + 34px + env(safe-area-inset-top,0px)) 0 clamp(24px,4vh,40px)}
+.cv-eyebrow{display:block; font-size:12.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--brand-mid); margin:0 0 12px}
+.cv-h1{font-size:clamp(40px,6vw,72px); line-height:1.02; letter-spacing:-.03em; color:var(--ink); margin:0 0 16px; font-weight:800}
+.cv-h1 strong{color:var(--brand)}
+.cv-lede{max-width:44em; font-size:clamp(16px,1.4vw,18px); line-height:1.6; color:var(--fg); margin:0}
+.cv-stats{display:flex; flex-wrap:wrap; gap:12px 40px; margin:28px 0 0; padding:0}
+.cv-stats div{display:flex; flex-direction:column}
+.cv-stats dt{font-size:30px; font-weight:800; color:var(--ink); letter-spacing:-.02em; line-height:1.1}
+.cv-stats dd{margin:2px 0 0; font-size:13.5px; color:var(--muted)}
+
+/* the product key: which Lepide product covers what */
+.cv-key{display:flex; flex-wrap:wrap; gap:10px 18px; margin:22px 0 0; font-size:13.5px; color:var(--muted)}
+.cv-key span{display:inline-flex; align-items:center; gap:8px}
+
+/* filter bar: sticks under the menu while the grid scrolls */
+.cv-bar{position:sticky; top:calc(var(--ab-h,0px) + 84px); z-index:5; padding:12px 0; background:rgba(248,250,252,.94); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+html.nv-scrolled .cv-bar{top:76px}
+.cv-bar .wrap{display:flex; flex-wrap:wrap; align-items:center; gap:12px 16px}
+.cv-chips{display:flex; flex-wrap:wrap; gap:8px; flex:1 1 520px}
+.cv-chips button{display:inline-flex; align-items:center; gap:7px; padding:8px 14px; border-radius:30px; border:1px solid var(--ui-border); background:#fff; color:var(--ink); font:600 13.5px/1.2 var(--font); cursor:pointer; transition:background-color .2s, border-color .2s, color .2s}
+.cv-chips button small{font-size:12px; font-weight:700; color:var(--muted); background:var(--tint); border-radius:20px; padding:2px 7px; transition:inherit}
+.cv-chips button:hover{border-color:var(--brand-mid)}
+.cv-chips button[aria-pressed="true"]{background:var(--brand); border-color:var(--brand); color:#fff}
+.cv-chips button[aria-pressed="true"] small{background:rgba(255,255,255,.18); color:#fff}
+.cv-search{position:relative; flex:0 1 300px; min-width:220px}
+.cv-search svg{position:absolute; left:14px; top:50%; width:17px; height:17px; margin-top:-8.5px; fill:none; stroke:var(--muted); stroke-width:2; stroke-linecap:round}
+.cv-search input{width:100%; height:42px; padding:0 14px 0 40px; border-radius:30px; border:1px solid var(--ui-border); background:#fff; font:500 14px var(--font); color:var(--ink)}
+.cv-search input:focus{outline:2px solid var(--brand-mid); outline-offset:1px; border-color:transparent}
+
+/* groups and tiles */
+.cv-groups{padding:clamp(24px,4vh,40px) 0 clamp(48px,8vh,96px)}
+.cv-group{margin:0 0 clamp(36px,5vh,56px)}
+.cv-group[hidden]{display:none}
+.cv-gh{display:flex; align-items:baseline; gap:12px; margin:0 0 6px}
+.cv-gh h2{font-size:clamp(22px,2.2vw,28px); letter-spacing:-.02em; color:var(--ink); margin:0}
+.cv-gh span{font-size:13.5px; font-weight:700; color:var(--muted)}
+.cv-gp{margin:0 0 18px; color:var(--muted); font-size:15px; max-width:52em}
+.cv-grid{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:14px}
+.cv-tile{display:flex; flex-direction:column; gap:10px; height:100%; padding:18px 18px 16px; border-radius:var(--r-card); background:#fff; border:1px solid #E3EAF4}
+.cv-tile[hidden]{display:none}
+.cv-top{display:flex; align-items:center; gap:12px}
+.cv-logo{flex:none; width:44px; height:44px; border-radius:11px; background:var(--tint); display:grid; place-items:center}
+.cv-logo img{width:26px; height:26px; object-fit:contain}
+.cv-logo i{font:800 18px var(--font); font-style:normal; color:var(--ink)}
+.cv-tile h3{margin:0; font-size:16px; line-height:1.3; color:var(--ink)}
+.cv-tile p{margin:0; font-size:14px; line-height:1.55; color:var(--fg); flex:1}
+.cv-foot{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:2px}
+.cv-env{font-size:12px; font-weight:600; color:var(--muted); margin-left:auto}
+.cv-p{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; border-radius:20px; padding:4px 9px; white-space:nowrap}
+.cv-p::before{content:""; width:7px; height:7px; border-radius:50%; background:currentColor}
+.cv-p.dsp{background:#E8EEF9; color:var(--brand)}
+.cv-p.shield{background:#E3F2EE; color:#0B6E5D}
+.cv-p.adss{background:#FFF4DC; color:#8A5300}
+
+.cv-empty{padding:40px 0 8px; text-align:center; color:var(--fg)}
+.cv-empty b{display:block; font-size:20px; color:var(--ink); margin-bottom:6px}
+.cv-empty button{border:0; background:none; padding:0; color:var(--brand); font:inherit; font-weight:700; text-decoration:underline; cursor:pointer}
+.cv-note{font-size:13.5px; color:var(--muted); margin:-4px 0 0}
+
+@media (max-width:1120px){ .cv-bar{top:calc(var(--ab-h,0px) + 72px)} html.nv-scrolled .cv-bar{top:72px} }
+@media (max-width:640px){
+  .cv-bar{position:static}
+  .cv-chips{flex-wrap:nowrap; overflow-x:auto; padding-bottom:4px; scrollbar-width:none}
+  .cv-chips::-webkit-scrollbar{display:none}
+  .cv-chips button{flex:none}
+  .cv-search{flex:1 1 100%}
+}

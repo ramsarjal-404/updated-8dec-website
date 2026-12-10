@@ -1,0 +1,111 @@
+/* Lepide AI Shield product page (lepide-ai-shield.html). Builds on auditor.css, suite.css and platform.css
+   (trusted strip, quotes, FAQ, final CTA). Sections: split hero (S1), sticky story (S2), policy switcher (S3). */
+
+/* S1: split stage hero. White text half, solid blue product half, edge to edge */
+.sh1{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); min-height:min(760px,100svh); background:#fff}
+.sh1-tx{display:flex; flex-direction:column; justify-content:center; padding:calc(var(--header-h) + 56px + env(safe-area-inset-top,0px)) clamp(24px,4vw,64px) 64px max(var(--gutter), calc((100vw - 1360px) / 2 + var(--gutter)))}
+.sh1 .eyebrow{font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--brand); margin:0 0 16px}
+.sh1 h1{font-size:clamp(40px,5vw,68px); line-height:1.02; letter-spacing:-.035em; color:var(--ink); margin:0 0 22px; font-weight:800}
+.sh1 h1 span{display:block; color:var(--brand)}
+.sh1-tx > p{font-size:clamp(16px,1.3vw,18px); line-height:1.65; color:var(--fg); margin:0 0 28px; max-width:32em}
+.sh1 .ctas{display:flex; gap:12px; flex-wrap:wrap}
+.sh1-tools{display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; margin:34px 0 0; padding:0; list-style:none; color:var(--muted); font-size:13.5px; font-weight:600}
+.sh1-tools li{display:inline-flex; align-items:center; gap:7px}
+.sh1-tools li:first-child{color:var(--ink)}
+.sh1-tools img{width:20px; height:20px}
+.sh1-tools i{display:grid; place-items:center; width:20px; height:20px; border-radius:6px; background:var(--ink); color:#fff; font:700 11px/1 var(--font); font-style:normal}
+.sh1-stage{position:relative; background:transparent; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; padding:calc(var(--header-h) + 40px) clamp(24px,4vw,64px) 72px}
+.sh1-stage img{width:100%; max-width:760px; height:auto}
+
+/* the problem: open layout, three points split by thin lines, then the video */
+.sh-why{padding:clamp(64px,10vh,112px) 0 0}
+.sh-why .head{max-width:48em; margin-inline:auto}
+.sh-pts{list-style:none; margin:clamp(32px,5vw,52px) 0 0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); border-top:2px solid var(--ink)}
+.sh-pts li{padding:26px 28px 0 0}
+.sh-pts li + li{padding-left:28px; border-left:1px solid var(--ui-border)}
+.sh-pts .ic{display:block; width:26px; height:26px; color:var(--brand); margin-bottom:14px}
+.sh-pts svg{width:26px; height:26px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.sh-pts h3{margin:0 0 6px; font-size:19px; color:var(--ink)}
+.sh-pts p{margin:0; font-size:15px; line-height:1.6; color:var(--fg)}
+.sh-video{position:relative; max-width:1080px; margin:clamp(40px,6vw,64px) auto 0; aspect-ratio:16/9; border-radius:20px; overflow:hidden; background:var(--ink)}
+.sh-video img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.3}
+.sh-vcap{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; color:#fff; text-align:center; padding:20px}
+.sh-play{width:72px; height:72px; border-radius:50%; background:#fff; color:var(--brand); display:grid; place-items:center; box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.sh-play svg{width:26px; height:26px; margin-left:3px; fill:currentColor}
+.sh-vcap b{font-size:19px}
+.sh-vcap small{font-size:14px; color:#DCE7F5}
+
+/* S2: sticky scroll story. The step list stays put while the screenshots scroll past */
+.sh2{padding:clamp(72px,11vh,128px) 0 0}
+.sh2-grid{display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:clamp(32px,5vw,80px); align-items:start}
+.sh2-side{position:sticky; top:calc(var(--ab-h,0px) + var(--header-h) + 40px)}
+.sh2-side .eyebrow{font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--brand); margin:0 0 14px}
+.sh2-side h2{font-size:clamp(30px,3.2vw,42px); line-height:1.1; letter-spacing:-.028em; color:var(--ink); margin:0 0 14px}
+.sh2-side h2 strong{color:var(--brand)}
+.sh2-side > p{margin:0 0 28px; color:var(--fg); line-height:1.65; font-size:15.5px}
+.sh2-steps{list-style:none; margin:0; padding:0; border-left:2px solid var(--ui-border)}
+.sh2-steps li{margin-left:-2px; border-left:2px solid transparent; transition:border-color .35s}
+.sh2-steps button{display:block; width:100%; text-align:left; background:none; border:0; padding:13px 0 13px 24px; cursor:pointer; font:inherit}
+.sh2-steps b{display:block; font-size:19px; color:#9AA8BC; transition:color .35s}
+.sh2-steps b i{font-style:normal; font-size:14px; margin-right:10px; letter-spacing:.02em}
+.sh2-steps .sh2-d{display:grid; grid-template-rows:0fr; transition:grid-template-rows .45s var(--ease-out)}
+.sh2-steps .sh2-d > span{overflow:hidden; font-size:15px; line-height:1.6; color:var(--fg); opacity:0; transition:opacity .35s}
+.sh2-steps li.on{border-color:var(--brand)}
+.sh2-steps li.on b{color:var(--ink)}
+.sh2-steps li.on .sh2-d{grid-template-rows:1fr}
+.sh2-steps li.on .sh2-d > span{opacity:1; padding-top:6px}
+.sh2-shots{display:flex; flex-direction:column; gap:clamp(64px,12vh,140px); padding-bottom:clamp(24px,6vh,80px)}
+.sh2-shot{margin:0}
+.sh2-shot img{display:block; width:100%; height:auto; border-radius:16px; box-shadow:0 30px 60px -32px rgba(16,36,71,.45); background:var(--tint)}
+.sh2-shot figcaption{display:none}
+.sh2-tags{display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:14px 0 0; padding:0}
+.sh2-tags li{font-size:12.5px; font-weight:600; color:var(--brand); background:var(--tint); border-radius:20px; padding:4px 10px}
+
+/* S3: policy action switcher on an ink band */
+.sh3{margin-top:clamp(64px,10vh,112px); background:var(--ink); color:#fff; padding:clamp(64px,10vh,112px) 0}
+.sh3-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:clamp(32px,5vw,80px); align-items:center}
+.sh3 .eyebrow{font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#A6D9F5; margin:0 0 14px}
+.sh3 h2{font-size:clamp(32px,3.6vw,48px); line-height:1.06; letter-spacing:-.03em; margin:0 0 16px; color:#fff}
+.sh3 h2 strong{display:block; color:#A6D9F5}
+.sh3-tx > p{color:#C9D6EA; line-height:1.65; margin:0 0 26px; font-size:16px}
+.sh3-sw{display:inline-flex; flex-wrap:wrap; background:rgba(255,255,255,.08); border-radius:40px; padding:5px; gap:4px}
+.sh3-sw button{font:700 15px var(--font); border:0; background:none; color:#C9D6EA; padding:11px 20px; border-radius:30px; cursor:pointer; transition:background .2s, color .2s}
+.sh3-sw button:hover{color:#fff}
+.sh3-sw button[aria-pressed="true"]{background:#fff}
+.sh3-sw button.a[aria-pressed="true"]{color:#0B6E5D}
+.sh3-sw button.w[aria-pressed="true"]{color:#8A5A00}
+.sh3-sw button.b[aria-pressed="true"]{color:#B42318}
+.sh3-out{margin:22px 0 0; min-height:96px}
+.sh3-out b{display:block; font-size:19px; margin-bottom:6px; color:#fff}
+.sh3-out p{margin:0; color:#C9D6EA; line-height:1.6}
+.sh3 .ctas{display:flex; flex-wrap:wrap; gap:12px; margin-top:28px}
+.sh3 .btn-primary{background:#fff; color:var(--brand); border-color:#fff}
+.sh3 .btn-primary:hover{background:#EEF5FC}
+.sh3 .btn-outline{background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,.6); box-shadow:none}
+.sh3 .btn-outline:hover{background:#fff; color:var(--brand)}
+.sh3-shot{position:relative; margin:0}
+.sh3-shot img{display:block; width:100%; height:auto; border-radius:16px}
+.sh3-pop{position:absolute; right:-14px; bottom:-22px; width:min(270px,70%); background:#fff; color:var(--ink); border-radius:14px; padding:14px 16px; box-shadow:0 20px 40px rgba(0,0,0,.35); font-size:13.5px; line-height:1.45}
+.sh3-pop b{display:flex; align-items:center; gap:8px; font-size:14.5px; margin-bottom:4px}
+.sh3-pop b i{width:10px; height:10px; border-radius:50%; display:inline-block; flex:none}
+.sh3-pop.flip{animation:sh3-in .35s var(--ease-out)}
+@keyframes sh3-in{from{opacity:0; transform:translateY(8px)}}
+
+.sh-after{padding-top:clamp(56px,9vh,104px)}
+
+@media (max-width:980px){
+  .sh1{grid-template-columns:1fr; min-height:0}
+  .sh1-tx{padding:calc(var(--header-h) + 40px + env(safe-area-inset-top,0px)) var(--gutter) 40px}
+  .sh1-stage{padding:40px var(--gutter) 72px}
+  .sh-pts{grid-template-columns:1fr}
+  .sh-pts li + li{padding-left:0; border-left:0; border-top:1px solid var(--ui-border); margin-top:24px}
+  .sh2-grid,.sh3-grid{grid-template-columns:1fr}
+  .sh2-side{position:static}
+  .sh2-steps{display:none}
+  .sh2-shot figcaption{display:block; margin:0 0 14px}
+  .sh2-shot figcaption b{display:block; font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--brand); margin-bottom:6px}
+  .sh2-shot figcaption span{display:block; font-size:15px; line-height:1.6; color:var(--fg)}
+  .sh2-shots{gap:44px}
+  .sh3-pop{right:8px; bottom:-18px}
+}
+@media (prefers-reduced-motion:reduce){ .sh2-steps *, .sh3-pop.flip{transition:none !important; animation:none !important} }
