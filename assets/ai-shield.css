@@ -4,16 +4,12 @@
 /* S1: split stage hero. White text half, solid blue product half, edge to edge */
 .sh1{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); min-height:min(760px,100svh); background:#fff}
 .sh1-tx{display:flex; flex-direction:column; justify-content:center; padding:calc(var(--header-h) + 56px + env(safe-area-inset-top,0px)) clamp(24px,4vw,64px) 64px max(var(--gutter), calc((100vw - 1360px) / 2 + var(--gutter)))}
-/* product lockup: the launch is the news, so the name leads */
-.sh1-brand{display:flex; align-items:center; flex-wrap:wrap; gap:12px 14px; margin:0 0 26px}
-.sh1-mark{display:grid; place-items:center; width:52px; height:52px; border-radius:15px; background:var(--brand); color:#fff; flex:none; box-shadow:0 10px 24px -12px rgba(28,69,153,.6)}
-.sh1-mark svg{width:28px; height:28px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
-.sh1-name{display:flex; flex-direction:column; line-height:1.05}
-.sh1-name small{font-size:13px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--brand)}
-.sh1-name b{font-size:clamp(24px,2.2vw,32px); font-weight:800; letter-spacing:-.025em; color:var(--ink)}
-.sh1-new{align-self:center; font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#0B6E5D; background:#E6F4EF; border:1px solid rgba(16,132,112,.25); border-radius:20px; padding:5px 11px}
-.sh1 h1{font-size:clamp(36px,4.2vw,58px); line-height:1.04; letter-spacing:-.04em; color:var(--ink); margin:0 0 22px; font-weight:800; max-width:11em}
-.sh1 h1 span{display:block; color:var(--brand); font-weight:800}
+/* product name leads the hero (launch); the promise is the sub-headline */
+.sh1-tx > p.sh1-badge{margin:0 0 16px}
+.sh1-new{display:inline-block; font-size:12px; font-weight:700; line-height:1; letter-spacing:.06em; text-transform:uppercase; color:#0B6E5D; background:#E6F4EF; border-radius:20px; padding:6px 11px}
+.sh1 h1{font-size:clamp(44px,4.6vw,68px); line-height:1.02; letter-spacing:-.035em; color:var(--ink); margin:0 0 16px; font-weight:800}
+.sh1 h1 span{color:var(--brand)}
+.sh1-tx > p.sh1-sub{font-size:clamp(22px,2vw,30px); line-height:1.25; letter-spacing:-.015em; font-weight:700; color:var(--ink); margin:0 0 22px; max-width:none}
 .sh1-tx > p{font-size:clamp(16px,1.25vw,18px); line-height:1.7; color:var(--fg); margin:0 0 30px; max-width:31em}
 .sh1 .ctas{display:flex; gap:12px; flex-wrap:wrap}
 .sh1-tools{display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; margin:34px 0 0; padding:0; list-style:none; color:var(--muted); font-size:13.5px; font-weight:600}
@@ -78,6 +74,9 @@
 .sh2-shot figcaption{display:none}
 .sh2-tags{display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:14px 0 0; padding:0}
 .sh2-tags li{font-size:12.5px; font-weight:600; color:var(--brand); background:var(--tint); border-radius:20px; padding:4px 10px}
+.sh2-ai li{display:inline-flex; align-items:center; gap:7px; color:var(--ink); background:#fff; border:1px solid var(--ui-border); padding:5px 12px 5px 8px}
+.sh2-ai img{width:18px; height:18px}
+.sh2-ai i{display:grid; place-items:center; width:18px; height:18px; border-radius:5px; background:var(--ink); color:#fff; font:700 10px/1 var(--font); font-style:normal}
 
 /* S3: policy action switcher on an ink band */
 .sh3{margin-top:clamp(64px,10vh,112px); background:var(--brand); color:#fff; padding:clamp(64px,10vh,112px) 0}
