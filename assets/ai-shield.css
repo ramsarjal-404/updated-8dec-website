@@ -80,14 +80,14 @@
 .sh2-tags li{font-size:12.5px; font-weight:600; color:var(--brand); background:var(--tint); border-radius:20px; padding:4px 10px}
 
 /* S3: policy action switcher on an ink band */
-.sh3{margin-top:clamp(64px,10vh,112px); background:var(--ink); color:#fff; padding:clamp(64px,10vh,112px) 0}
+.sh3{margin-top:clamp(64px,10vh,112px); background:var(--brand); color:#fff; padding:clamp(64px,10vh,112px) 0}
 .sh3-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:clamp(32px,5vw,80px); align-items:center}
 .sh3 .eyebrow{font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#A6D9F5; margin:0 0 14px}
 .sh3 h2{font-size:clamp(32px,3.6vw,48px); line-height:1.06; letter-spacing:-.03em; margin:0 0 16px; color:#fff}
 .sh3 h2 strong{display:block; color:#A6D9F5}
-.sh3-tx > p{color:#C9D6EA; line-height:1.65; margin:0 0 26px; font-size:16px}
+.sh3-tx > p{color:#DCE7F5; line-height:1.65; margin:0 0 26px; font-size:16px}
 .sh3-sw{display:inline-flex; flex-wrap:wrap; background:rgba(255,255,255,.08); border-radius:40px; padding:5px; gap:4px}
-.sh3-sw button{font:700 15px var(--font); border:0; background:none; color:#C9D6EA; padding:11px 20px; border-radius:30px; cursor:pointer; transition:background .2s, color .2s}
+.sh3-sw button{font:700 15px var(--font); border:0; background:none; color:#DCE7F5; padding:11px 20px; border-radius:30px; cursor:pointer; transition:background .2s, color .2s}
 .sh3-sw button:hover{color:#fff}
 .sh3-sw button[aria-pressed="true"]{background:#fff}
 .sh3-sw button.a[aria-pressed="true"]{color:#0B6E5D}
@@ -95,7 +95,7 @@
 .sh3-sw button.b[aria-pressed="true"]{color:#B42318}
 .sh3-out{margin:22px 0 0; min-height:96px}
 .sh3-out b{display:block; font-size:19px; margin-bottom:6px; color:#fff}
-.sh3-out p{margin:0; color:#C9D6EA; line-height:1.6}
+.sh3-out p{margin:0; color:#DCE7F5; line-height:1.6}
 .sh3 .ctas{display:flex; flex-wrap:wrap; gap:12px; margin-top:28px}
 .sh3 .btn-primary{background:#fff; color:var(--brand); border-color:#fff}
 .sh3 .btn-primary:hover{background:#EEF5FC}
