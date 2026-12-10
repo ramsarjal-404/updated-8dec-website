@@ -34,3 +34,45 @@
   }, { threshold: .35 });
   qs.forEach(function (q) { io.observe(q); });
 })();
+
+/* platform flows: the diagram steps through its paths while in view. On the DSP column, pointing at or focusing a
+   module shows its path and holds it; the AD Self Service tasks light in turn. Still under reduced motion. */
+(function () {
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var each = function (root, sel, fn) { [].forEach.call(root.querySelectorAll(sel), fn); };
+  var setOn = function (root, sel, k) { each(root, sel, function (el) { el.classList.toggle('on', +el.getAttribute('data-k') === k); }); };
+  var run = function (el, steps, show, ms) {
+    var i = 0, held = false, seen = false, t;
+    var tick = function () { if (seen && !held) { i = (i + 1) % steps; show(i); } };
+    show(0);
+    if (still) return { hold: function (k) { show(k); } };
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }, { threshold: .3 }).observe(el);
+    else seen = true;
+    t = setInterval(tick, ms);
+    el.addEventListener('mouseenter', function () { held = true; });
+    el.addEventListener('mouseleave', function () { held = false; });
+    return { hold: function (k) { i = k; show(k); } };
+  };
+  var dsp = document.querySelector('[data-flow="dsp"]');
+  if (dsp) {
+    var srcN = dsp.querySelectorAll('.f-src').length;
+    var showD = function (k) { setOn(dsp, '.f-out,.f-pill,.ov2-list li', k); setOn(dsp, '.f-in,.f-src', k % srcN); };
+    var d = run(dsp, 5, showD, 2200);
+    each(dsp, '.ov2-list li', function (li) {
+      var k = +li.getAttribute('data-k');
+      li.addEventListener('mouseenter', function () { d.hold(k); });
+      li.addEventListener('focus', function () { d.hold(k); });
+      li.addEventListener('click', function () { d.hold(k); });
+    });
+  }
+  var sh = document.querySelector('[data-flow="shield"]');
+  if (sh) {
+    var OUT = [0, 1, 2, 1];   /* illustrative: each tool's prompt meets a different policy outcome */
+    run(sh, 4, function (k) { setOn(sh, '.f-in,.f-src', k); setOn(sh, '.f-out,.f-pill', OUT[k]); }, 2200);
+  }
+  var ad = document.querySelector('.ov2-steps');
+  if (ad) {
+    [].forEach.call(ad.children, function (li, k) { li.setAttribute('data-k', k); });
+    run(ad.parentNode, 3, function (k) { setOn(ad, 'li', k); }, 1600);
+  }
+})();
