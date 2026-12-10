@@ -101,21 +101,22 @@
 .ov2-cap{margin:6px 0 0; text-align:center; font-size:12px; font-weight:600; color:var(--muted)}
 .ov2-col small, .ov2-adss small{font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--brand); margin-top:28px}
 .ov2-adss small{margin-top:0}
-.ov2-col h3{font-size:clamp(26px,2.5vw,36px); line-height:1.1; letter-spacing:-.025em; color:var(--ink); margin:8px 0 12px}
-.ov2-col > p{margin:0 0 20px; color:var(--fg); line-height:1.7; font-size:15.5px; max-width:34em}
-.ov2-list{list-style:none; margin:0 0 4px; padding:0}
-.ov2-list li{position:relative; display:grid; grid-template-columns:30px minmax(100px,auto) 1fr; gap:10px; align-items:center; padding:11px 10px; border-radius:10px; font-size:15px; transition:background .3s, color .3s; outline:none}
-.ov2-list li + li{box-shadow:0 -1px 0 var(--ui-border)}
-.ov2-list li::before{content:""; position:absolute; left:0; top:10px; bottom:10px; width:2px; border-radius:2px; background:var(--brand); transform:scaleY(0); transition:transform .35s var(--ease-out)}
-.ov2-list li.on{background:#fff; box-shadow:0 0 0 1px var(--ui-border)} .ov2-list li.on + li{box-shadow:none}
-.ov2-list li.on::before{transform:none}
-.ov2-list li:focus-visible{box-shadow:0 0 0 2px var(--brand)}
-.ov2-list b{color:var(--ink)}
-.ov2-list span:last-child{color:var(--muted)}
-.ov2-list .ov-ic{color:var(--muted); transition:color .3s} .ov2-list li.on .ov-ic{color:var(--brand)}
+.ov2-col h3{font-size:clamp(24px,2.1vw,30px); line-height:1.15; letter-spacing:-.022em; color:var(--ink); margin:8px 0 12px}
+.ov2-col > p{margin:0 0 24px; color:var(--fg); line-height:1.7; font-size:15.5px; max-width:34em}
+/* the list: name and line only, on hairlines; the active module's name turns brand blue with a dot */
+.ov2-list{list-style:none; margin:0; padding:0; border-top:1px solid #E6ECF3}
+.ov2-list li{display:grid; grid-template-columns:190px 1fr; gap:16px; align-items:baseline; padding:13px 0; border-bottom:1px solid #E6ECF3; font-size:15px; outline:none}
+.ov2-list .ov-ic{display:none}
+.ov2-list b{position:relative; font-weight:700; color:var(--ink); transition:color .3s, transform .3s var(--ease-out)}
+.ov2-list b::before{content:""; position:absolute; left:-14px; top:50%; width:6px; height:6px; margin-top:-3px; border-radius:50%; background:var(--brand); opacity:0; transform:scale(.4); transition:opacity .3s, transform .3s var(--ease-out)}
+.ov2-list li.on b{color:var(--brand); transform:translateX(14px)}
+.ov2-list li.on b::before{opacity:1; transform:none}
+.ov2-list li:focus-visible b{text-decoration:underline; text-underline-offset:4px}
+.ov2-list span:last-child{color:var(--muted); line-height:1.5}
 [data-flow="dsp"] .ov2-list li{cursor:pointer}
-.ov2-ai{display:flex; gap:10px; align-items:center; margin:12px 0 22px; padding:0 10px; font-size:14.5px; color:var(--fg)}
-.ov2-ai b{color:var(--brand)}
+.ov2-ai{margin:16px 0 28px; font-size:14.5px; line-height:1.6; color:var(--muted)}
+.ov2-ai .ov-ic{display:none}
+.ov2-ai b{color:var(--ink)}
 .ov2-col .arrow-link{margin-top:auto; align-self:flex-start}
 /* the flow: sources run into Lepide, Lepide runs out to the active module (DSP) or the policy outcome (AI Shield) */
 .f-art{display:block; width:100%; height:auto; overflow:visible}
@@ -237,5 +238,5 @@
   .ov3-tabs{justify-content:flex-start; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin-inline:calc(var(--gutter) * -1); padding-inline:var(--gutter)}
   .ov3-tabs::-webkit-scrollbar{display:none}
 }
-@media (max-width:560px){ .ov2-list li{grid-template-columns:30px 1fr} .ov2-list li span:last-child{grid-column:2} .ov2-col{padding-inline:4px} }
+@media (max-width:560px){ .ov2-list li{grid-template-columns:1fr; gap:2px} .ov2-col{padding-inline:4px} }
 @media (prefers-reduced-motion:reduce){ .ov3-pane.in{animation:none} }
