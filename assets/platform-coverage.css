@@ -1,4 +1,4 @@
-/* Coverage page (platforms.html): every platform Lepide covers, grouped, with filter chips and search. Tiles are
+/* Coverage page (platforms.html): every platform Lepide covers, grouped, with a category list and search in a left column. Tiles are
    information only, so they do not link. */
 .cv-hero{padding:calc(var(--header-h) + 34px + env(safe-area-inset-top,0px)) 0 clamp(24px,4vh,40px)}
 .cv-eyebrow{display:block; font-size:12.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--brand-mid); margin:0 0 12px}
@@ -14,23 +14,25 @@
 .cv-key{display:flex; flex-wrap:wrap; gap:10px 18px; margin:22px 0 0; font-size:13.5px; color:var(--muted)}
 .cv-key span{display:inline-flex; align-items:center; gap:8px}
 
-/* filter bar: sticks under the menu while the grid scrolls */
-.cv-bar{position:sticky; top:calc(var(--ab-h,0px) + 84px); z-index:5; padding:12px 0; background:rgba(248,250,252,.94); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
-html.nv-scrolled .cv-bar{top:76px}
-.cv-bar .wrap{display:flex; flex-wrap:wrap; align-items:center; gap:12px 16px}
-.cv-chips{display:flex; flex-wrap:wrap; gap:8px; flex:1 1 520px}
-.cv-chips button{display:inline-flex; align-items:center; gap:7px; padding:8px 14px; border-radius:30px; border:1px solid var(--ui-border); background:#fff; color:var(--ink); font:600 13.5px/1.2 var(--font); cursor:pointer; transition:background-color .2s, border-color .2s, color .2s}
-.cv-chips button small{font-size:12px; font-weight:700; color:var(--muted); background:var(--tint); border-radius:20px; padding:2px 7px; transition:inherit}
-.cv-chips button:hover{border-color:var(--brand-mid)}
-.cv-chips button[aria-pressed="true"]{background:var(--brand); border-color:var(--brand); color:#fff}
+/* categories and search live in a left column that stays in view; the platforms fill the right */
+.cv-layout{display:grid; grid-template-columns:clamp(232px,21vw,272px) minmax(0,1fr); gap:clamp(32px,4vw,64px); align-items:start}
+.cv-side{position:sticky; top:calc(var(--ab-off,0px) + 108px); display:flex; flex-direction:column}
+html.nv-scrolled .cv-side{top:100px}
+.cv-side-h{margin:28px 0 10px; padding:0 14px; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.cv-chips{display:flex; flex-direction:column; gap:2px}
+.cv-chips button{display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; padding:10px 10px 10px 14px; border:0; border-radius:10px; background:none; color:var(--ink); font:600 14.5px/1.3 var(--font); text-align:left; cursor:pointer; transition:background-color .2s, color .2s}
+.cv-chips button small{flex:none; min-width:28px; text-align:center; font-size:12px; font-weight:700; color:var(--muted); background:var(--tint); border-radius:20px; padding:2px 7px; transition:inherit}
+.cv-chips button:hover{background:#EAF0F8}
+.cv-chips button[aria-pressed="true"]{background:var(--brand); color:#fff}
 .cv-chips button[aria-pressed="true"] small{background:rgba(255,255,255,.18); color:#fff}
-.cv-search{position:relative; flex:0 1 300px; min-width:220px}
+.cv-chips button:focus-visible{outline:2px solid var(--brand-mid); outline-offset:2px}
+.cv-search{position:relative}
 .cv-search svg{position:absolute; left:14px; top:50%; width:17px; height:17px; margin-top:-8.5px; fill:none; stroke:var(--muted); stroke-width:2; stroke-linecap:round}
-.cv-search input{width:100%; height:42px; padding:0 14px 0 40px; border-radius:30px; border:1px solid var(--ui-border); background:#fff; font:500 14px var(--font); color:var(--ink)}
+.cv-search input{width:100%; height:44px; padding:0 14px 0 40px; border-radius:30px; border:1px solid var(--ui-border); background:#fff; font:500 14px var(--font); color:var(--ink)}
 .cv-search input:focus{outline:2px solid var(--brand-mid); outline-offset:1px; border-color:transparent}
 
 /* groups and tiles */
-.cv-groups{padding:clamp(24px,4vh,40px) 0 clamp(48px,8vh,96px)}
+.cv-groups{padding:clamp(32px,5vh,48px) 0 clamp(48px,8vh,96px); border-top:1px solid var(--line); overflow-anchor:none}   /* filtering hides most of the list: without this the browser's scroll anchoring throws the page back to the top */
 .cv-group{margin:0 0 clamp(36px,5vh,56px)}
 .cv-group[hidden]{display:none}
 .cv-gh{display:flex; align-items:baseline; gap:12px; margin:0 0 6px}
@@ -40,16 +42,22 @@ html.nv-scrolled .cv-bar{top:76px}
 .cv-grid{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:14px}
 .cv-tile{display:flex; flex-direction:column; gap:10px; height:100%; padding:18px 18px 16px; border-radius:var(--r-card); background:#fff; border:1px solid #E3EAF4}
 .cv-tile[hidden]{display:none}
+/* cards in a row share their row lines: names, descriptions and badges each start at the same height, even when
+   one card has two badges that wrap */
+@supports (grid-template-rows:subgrid){
+  .cv-tile{display:grid; grid-template-rows:subgrid; grid-row:span 3; row-gap:10px; height:auto}
+  .cv-foot{align-self:start}
+}
 .cv-top{display:flex; align-items:center; gap:12px}
 .cv-logo{flex:none; width:44px; height:44px; border-radius:11px; background:var(--tint); display:grid; place-items:center}
 .cv-logo img{width:26px; height:26px; object-fit:contain}
 .cv-logo i{font:800 18px var(--font); font-style:normal; color:var(--ink)}
 .cv-tile h3{margin:0; font-size:16px; line-height:1.3; color:var(--ink)}
 .cv-tile p{margin:0; font-size:14px; line-height:1.55; color:var(--fg); flex:1}
-.cv-foot{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:2px}
-.cv-env{font-size:12px; font-weight:600; color:var(--muted); margin-left:auto}
-.cv-p{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; border-radius:20px; padding:4px 9px; white-space:nowrap}
-.cv-p::before{content:""; width:7px; height:7px; border-radius:50%; background:currentColor}
+.cv-foot{display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-start; gap:6px; margin-top:2px}   /* auditor.css has its own centred .cv-foot; keep these left-aligned */
+.cv-t{display:flex; flex-direction:column; gap:2px; min-width:0}
+.cv-env{font-size:12.5px; font-weight:600; line-height:1.3; color:var(--muted)}   /* where it runs, under the name: the footer holds only product badges, so they line up in every card */
+.cv-p{display:inline-flex; align-items:center; font-size:12px; font-weight:700; border-radius:20px; padding:4px 10px; white-space:nowrap}
 .cv-p.dsp{background:#E8EEF9; color:var(--brand)}
 .cv-p.shield{background:#E3F2EE; color:#0B6E5D}
 .cv-p.adss{background:#FFF4DC; color:#8A5300}
@@ -59,11 +67,15 @@ html.nv-scrolled .cv-bar{top:76px}
 .cv-empty button{border:0; background:none; padding:0; color:var(--brand); font:inherit; font-weight:700; text-decoration:underline; cursor:pointer}
 .cv-note{font-size:13.5px; color:var(--muted); margin:-4px 0 0}
 
-@media (max-width:1120px){ .cv-bar{top:calc(var(--ab-h,0px) + 72px)} html.nv-scrolled .cv-bar{top:72px} }
-@media (max-width:640px){
-  .cv-bar{position:static}
-  .cv-chips{flex-wrap:nowrap; overflow-x:auto; padding-bottom:4px; scrollbar-width:none}
+@media (max-width:1120px){ .cv-side{top:calc(var(--ab-off,0px) + 96px)} html.nv-scrolled .cv-side{top:96px} }
+/* narrower screens: one column, search on top and the categories as a row of chips that scrolls sideways */
+@media (max-width:960px){
+  .cv-layout{grid-template-columns:minmax(0,1fr); gap:28px}
+  .cv-side{position:static; gap:12px}
+  .cv-side-h{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; margin:0; padding:0}
+  .cv-chips{flex-direction:row; gap:8px; overflow-x:auto; margin:0 calc(-1 * var(--gutter-r)) 0 calc(-1 * var(--gutter)); padding:2px var(--gutter-r) 4px var(--gutter); scroll-padding-inline:var(--gutter); scrollbar-width:none}
   .cv-chips::-webkit-scrollbar{display:none}
-  .cv-chips button{flex:none}
-  .cv-search{flex:1 1 100%}
+  .cv-chips button{flex:none; width:auto; justify-content:flex-start; gap:7px; padding:8px 14px; border:1px solid var(--ui-border); border-radius:30px; background:#fff; font-size:13.5px; line-height:1.2}
+  .cv-chips button:hover{background:#fff; border-color:var(--brand-mid)}
+  .cv-chips button[aria-pressed="true"]{background:var(--brand); border-color:var(--brand)}
 }

@@ -590,7 +590,7 @@ main{position:relative; z-index:1}
 .glyph-sonar canvas{display:block; width:100%; height:100%}
 .final .wrap{position:relative; z-index:1}
 .mark-zone{height:210px; margin-bottom:24px}
-.no-gl .mark-zone{display:none}
+.no-gl .mark-zone{display:block; background:#3D69B5; -webkit-mask:url(assets/brand/lepide-mark.svg) center / auto 150px no-repeat; mask:url(assets/brand/lepide-mark.svg) center / auto 150px no-repeat}   /* without the dots: the plain mark, same place and size */
 .final .head{margin-inline:auto; align-items:center}
 
 /* ---------- footer: near-black, a newsletter panel with "vitals", then the link columns ---------- */
@@ -1007,7 +1007,7 @@ html.lenis, html.lenis body{height:auto}
 </footer>
 
 
-<script src="assets/nav.js?v=20261210a"></script>
+<script src="assets/nav.js?v=20261213b"></script>
 <script>
 (() => {
   'use strict';
@@ -1319,7 +1319,9 @@ html.lenis, html.lenis body{height:auto}
 
   // Without WebGL2 the four stat icons are drawn once as still dot pictures, in the same shape, size and colours as the
   // settled WebGL version: filled bottom-up in Lepide green like a gauge, the eye half faded.
-  if (!glOK()) {
+  let flatOn = false;
+  function startFlat() {
+    if (flatOn) return; flatOn = true;
     const FILL = [.82, .70, .88, 0];
     const drawStats = () => {
       document.querySelectorAll('.stat-viz').forEach((el, c) => {
@@ -1347,6 +1349,40 @@ html.lenis, html.lenis body{height:auto}
     };
     drawStats();
     let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(drawStats, 150); });
+  }
+  if (!glOK()) startFlat();
+
+  // Mid-visit hand-over to the still version: when the graphics driver drops the WebGL context (driver reset, waking
+  // from sleep, a GPU crash) or the moving field turns out too slow for this machine. Everything else already keys off
+  // the no-gl class, so the page simply carries on in its still form for the rest of the visit.
+  function goFlat(why) {
+    if (root.classList.contains('no-gl')) return;
+    root.classList.add('no-gl'); window.lpFlat = window.lpFlat || why;
+    console.info('[field] switched to the still version:', why);
+    startFlat(); kick();
+    dispatchEvent(new CustomEvent('lp-gl-off', { detail: why }));
+  }
+  canvas.addEventListener('webglcontextlost', () => goFlat('graphics context lost'));
+  // software rendering (no graphics card: remote desktops, virtual machines, drivers on a block list) runs WebGL2 on
+  // the processor, far too slowly for this field
+  if (glOK()) {
+    const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+    const gpu = String(gl.getParameter(dbg ? dbg.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || '');
+    if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(gpu)) goFlat('software rendering: ' + gpu);
+  }
+  // too slow: once the page has settled, look at the gaps between frames while the field is animating; two windows
+  // in a row running under about 24 frames a second hand over to the still version
+  const pace = { from: 0, gaps: [], bad: 0, prev: 0 };
+  addEventListener('load', () => { pace.from = performance.now() + 1500; });
+  function checkPace(now) {
+    if (!pace.from || now < pace.from || !glOK() || document.hidden) { pace.prev = 0; return; }
+    const g = pace.prev ? now - pace.prev : 0; pace.prev = now;
+    if (!g || g > 250) return;   // a pause (tab hidden, loop asleep), not a slow frame
+    pace.gaps.push(g);
+    if (pace.gaps.length < 60) return;
+    const med = pace.gaps.sort((a, b) => a - b)[30]; pace.gaps = [];
+    pace.bad = med > 42 ? pace.bad + 1 : 0;
+    if (pace.bad >= 2) goFlat('too slow (' + Math.round(1000 / med) + ' frames a second)');
   }
 
   function buildTargets() {
@@ -1629,6 +1665,7 @@ html.lenis, html.lenis body{height:auto}
     }
 
     if (glOK()) {
+      checkPace(now);
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform2f(U.uRes, L.vw, L.vh); gl.uniform1fv(U.uTop, tops);
       gl.uniform1f(U.uIdx, idxS); gl.uniform1f(U.uConv, conv); gl.uniform1f(U.uTime, time);
@@ -1979,6 +2016,7 @@ void main() {
     return { program, uniforms };
   };
 
+  if (document.documentElement.classList.contains('no-gl')) return;   // the page is already in its still form
   const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false });
   if (!gl) return;
   const program = link(gl);
@@ -2288,7 +2326,7 @@ void main() {
     const busy = (!reduce && s.speed > 0) || activeCount > 0 || walkers.length > 0 || introLeft || (pointer.presence !== 0 && pointer.presence !== 1) || pointer.stir > 0;
     if (busy) raf = requestAnimationFrame(frame); else last = 0;
   };
-  function wake() { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(frame); }
+  function wake() { if (!raf && alive && visible && !document.hidden) raf = requestAnimationFrame(frame); }
 
   const resize = () => {
     const s = settingsRef.current;
@@ -2318,6 +2356,8 @@ void main() {
 
   new ResizeObserver(resize).observe(container);
   new IntersectionObserver(entries => { visible = entries.some(entry => entry.isIntersecting); if (visible) { last = 0; wake(); } }).observe(container);
+  // the page fell back to its still form mid-visit (graphics lost or too slow): stop and clear the letters with it
+  addEventListener('lp-gl-off', () => { alive = false; visible = false; if (raf) { cancelAnimationFrame(raf); raf = 0; } container.style.visibility = 'hidden'; });
   window.addEventListener('pointermove', onPointerMove, { passive: true });
   window.addEventListener('pointerdown', onPointerDown, { passive: true });
   window.addEventListener('pointerup', onPointerUp, { passive: true });

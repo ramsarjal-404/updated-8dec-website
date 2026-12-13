@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="assets/articles.css?v=20261201g">
 <link rel="stylesheet" href="assets/demo.css?v=20261201g">
 <link rel="stylesheet" href="assets/company.css?v=20261201g">
-<link rel="stylesheet" href="assets/detail.css?v=20261208g">
+<link rel="stylesheet" href="assets/detail.css?v=20261213a">
 <script type="application/ld+json" data-faq>{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I export NTFS permissions to CSV using PowerShell?", "acceptedAnswer": {"@type": "Answer", "text": "After generating the NTFS permissions report, use the Export-Csv cmdlet to save the results to a CSV file: $Output | Export-Csv -Path \"C:\\temp\\NTFS-Permissions.csv\" -NoTypeInformation The CSV report includes file and folder paths, user and group accounts, assigned permissions, Allow/Deny entries, and inheritance details."}}, {"@type": "Question", "name": "How do I check folder permissions for a specific user?", "acceptedAnswer": {"@type": "Answer", "text": "Use the Get-Acl cmdlet to view permissions assigned to users and groups on a folder. To filter the generated report for a specific account, run: $Output | Where-Object { $_.IdentityReference -like \"*username*\" } Replace username with the account name. This displays matching access control entries but does not calculate effective permissions, which may also depend on group memberships and other access rules."}}, {"@type": "Question", "name": "What is the difference between NTFS and share permissions?", "acceptedAnswer": {"@type": "Answer", "text": "NTFS permissions control access to files and folders on NTFS-formatted volumes, whether accessed locally or over a network. Share permissions apply only when accessing shared folders over the network. When both apply, the user’s access is determined by the combined restrictions of NTFS and share permissions. The more restrictive effective permission applies."}}]}</script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -78,7 +78,7 @@
   <section class="co-hero" id="top">
     <div class="wrap">
       <nav class="lib-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="how-to.html">How-to guides</a><span aria-hidden="true">/</span><span aria-current="page">PowerShell to Get NTFS Permissions Report on Folders &amp;…</span></nav>
-      <div class="dx-chips"><span class="dx-chip"><i></i>How-to guide</span><a class="dx-chip tp" href="topic-file-servers.html">File servers</a><a class="dx-chip tp" href="topic-permissions.html">Permissions and access</a></div>
+      <div class="dx-chips"><span class="dx-chip">How-to guide</span><a class="dx-chip tp" href="topic-file-servers.html">File servers</a><a class="dx-chip tp" href="topic-permissions.html">Permissions and access</a></div>
       <h1 class="co-h1" style="max-width:20em">PowerShell to Get NTFS Permissions Report on Folders &amp; Files</h1>
       
       <div class="dx-meta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Updated November 2, 2026</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>5 min read</span></div>
@@ -253,9 +253,9 @@ $Output | Export-Csv -Path "C:\temp\NTFS-Permissions.csv" -NoTypeInformation
 </footer>
 
 <script src="assets/site.js?v=20261208d"></script>
-<script src="assets/nav.js?v=20261210a"></script>
-<script src="assets/fx-glyph-sonar.js?v=20261201g"></script>
-<script src="assets/fx-mark.js?v=20261201g"></script>
+<script src="assets/nav.js?v=20261213b"></script>
+<script src="assets/fx-glyph-sonar.js?v=20261213a"></script>
+<script src="assets/fx-mark.js?v=20261213a"></script>
 <script src="assets/countries.js?v=20261201g"></script>
 <script src="assets/company.js?v=20261201g"></script>
 <script src="assets/detail.js?v=20261208a"></script>

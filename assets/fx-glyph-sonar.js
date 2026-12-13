@@ -9,6 +9,20 @@
   const ctx = canvas.getContext('2d');
   const section = host.parentElement, markZone = document.getElementById('markZone');
 
+  // ---- still-version watchdog (same in fx-mark, fx-glyph-sonar, fx-letter-glitch): graphics that crash or run too
+  // slowly hand the whole page over to its still form; the first script to notice tells the others ----
+  const flatNow = why => { if (window.lpFlat) return; window.lpFlat = why; console.info('[fx] switched to the still version:', why); dispatchEvent(new CustomEvent('lp-gl-off', { detail: why })); };
+  const pace = { from: 0, gaps: [], bad: 0, prev: 0 };
+  if (document.readyState === 'complete') pace.from = performance.now() + 1500; else addEventListener('load', () => { pace.from = performance.now() + 1500; });
+  const checkPace = now => {
+    if (window.lpFlat || !pace.from || now < pace.from || document.hidden) { pace.prev = 0; return; }
+    const g = pace.prev ? now - pace.prev : 0; pace.prev = now;
+    if (!g || g > 250) return;   // a pause, not a slow frame
+    pace.gaps.push(g); if (pace.gaps.length < 60) return;
+    const med = pace.gaps.sort((a, b) => a - b)[30]; pace.gaps = [];
+    pace.bad = med > 42 ? pace.bad + 1 : 0;
+    if (pace.bad >= 2) flatNow('too slow (' + Math.round(1000 / med) + ' frames a second)');
+  };
   const S = {
     charset: ' ·+×○◎◉',            // brightness ramp, drawn as vector shapes
     rest: [112, 150, 209], echo: [28, 69, 153], crest: [46, 152, 212],   // Lepide blues: resting shoal → echo → crest
@@ -34,7 +48,7 @@
   let W = 0, H = 0, dpr = 1, cell = 18, cols = 0, rows = 0, glow = new Float32Array(0);
   let origin = [0, 0], pings = [], lastAuto = -1e9, t = 0, last = 0, raf = 0, visible = false;
   const motionOff = () => (window.lpMotion ? !window.lpMotion.on() : matchMedia('(prefers-reduced-motion: reduce)').matches);
-  let still = motionOff();
+  let still = motionOff() || !!window.lpFlat;
 
   function resize() {
     const r = host.getBoundingClientRect();
@@ -108,6 +122,7 @@
   function frame(now) {
     raf = 0;
     if (!visible || still) return;
+    checkPace(now);
     const dt = last ? Math.min(.1, (now - last) / 1000) : 1 / 60; last = now; t += dt;
     if (t - lastAuto >= S.interval) { lastAuto = t; pings.push({ x: origin[0], y: origin[1], t0: t }); }
     pings = pings.filter(p => (t - p.t0) * 260 * S.pingSpeed < Math.hypot(W, H) * .62 * S.range + 60);
@@ -126,6 +141,9 @@
   });
   new ResizeObserver(() => { resize(); if (still) stillFrame(); }).observe(host);
   new IntersectionObserver(es => { visible = es.some(e => e.isIntersecting); if (visible) { lastAuto = t - S.interval + .4; wake(); } }).observe(host);
-  window.addEventListener('lp-motion-change', () => { still = motionOff(); if (still) stillFrame(); else wake(); });
+  window.addEventListener('lp-motion-change', () => { still = motionOff() || !!window.lpFlat; if (still) stillFrame(); else wake(); });
+  // still version: one frozen frame, as for reduced motion; a lost canvas just stays blank (it is only a backdrop)
+  window.addEventListener('lp-gl-off', () => { still = true; stillFrame(); });
+  canvas.addEventListener('contextlost', () => { still = true; host.style.visibility = 'hidden'; });
   resize(); if (still) stillFrame();
 })();

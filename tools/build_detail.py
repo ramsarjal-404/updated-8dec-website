@@ -555,7 +555,7 @@ def build_article(path):
     # older articles say so, so nobody follows years-old steps unaware
     ym = re.search(r'(\d{4})$', date or '')
     age = AGE_NOTE.format(kind={'Blog': 'post', 'How-to guide': 'guide', 'News': 'story'}.get(label, 'article'), year=ym.group(1)) if ym and int(ym.group(1)) <= THIS_YEAR - 3 else ''
-    chips = f'<span class="dx-chip"><i></i>{e(label)}</span>' + (f'<a class="dx-chip" href="{lfile}">{e(it["topic"])}</a>' if it.get('topic') else '')
+    chips = f'<span class="dx-chip">{e(label)}</span>' + (f'<a class="dx-chip" href="{lfile}">{e(it["topic"])}</a>' if it.get('topic') else '')
     # links to the topic hubs this article belongs to (tools/topics.py)
     chips += ''.join(f'<a class="dx-chip tp" href="{TP.hub(t)}">{e(TP.NAME[t])}</a>' for t in TP.topics_for(title, BUILD[path])[:2] if TP.NAME[t] != it.get('topic'))
     lede = f'<p class="co-lede">{e(it["excerpt"])}</p>' if it.get('excerpt') and sec in ('cyber-learning', 'news') else ''
@@ -638,7 +638,7 @@ def build_research(path):
     <div class="wrap dx-rhero" style="align-items:center">
       <div>
         {crumb(('Research', 'research.html'), (title, None))}
-        <div class="dx-chips"><span class="dx-chip"><i></i>Research report</span></div>
+        <div class="dx-chips"><span class="dx-chip">Research report</span></div>
         <h1 class="co-h1">{e(title)}</h1>
         <p class="co-lede">{e(meta_desc(soup))}</p>
         <div class="dx-meta"><span>{ICON["clock"]}{mins} min read</span><span>{len(toc)} chapters</span></div>
@@ -692,7 +692,7 @@ def build_fulltext(path, soup, entry, label, lname, lfile, more):
     <div class="wrap dx-rhero" style="align-items:center">
       <div>
         {crumb((lname, lfile), (title if len(title) < 60 else title[:57].rsplit(' ', 1)[0] + '…', None))}
-        <div class="dx-chips"><span class="dx-chip"><i></i>{e(label)}</span>{f'<a class="dx-chip" href="{lfile}">{e(it["topic"])}</a>' if it.get('topic') else ''}</div>
+        <div class="dx-chips"><span class="dx-chip">{e(label)}</span>{f'<a class="dx-chip" href="{lfile}">{e(it["topic"])}</a>' if it.get('topic') else ''}</div>
         <h1 class="co-h1">{e(title)}</h1>
         <div class="dx-meta">{f'<span class="by">{e(byline)}</span>' if byline else ''}<span>{ICON["clock"]}{mins} min read</span></div>
       </div>
@@ -772,7 +772,7 @@ def build_resource(path):
       <div class="lib-grid">{''.join(rel)}</div>
     </div>
   </section>''') if rel else ''
-    chips = f'<span class="dx-chip"><i></i>{e(label)}</span>' + (f'<a class="dx-chip" href="{lfile}">{e(it["topic"])}</a>' if it.get('topic') and it['topic'] not in (label, 'eBook', 'Policy template') else '')
+    chips = f'<span class="dx-chip">{e(label)}</span>' + (f'<a class="dx-chip" href="{lfile}">{e(it["topic"])}</a>' if it.get('topic') and it['topic'] not in (label, 'eBook', 'Policy template') else '')
     free = 'Free eBook' if sec == 'ebook' else f'Free {label.lower()}'
     stage = (f'''<div class="dx-stage" aria-hidden="true">
         <div class="dx-book">{cover}</div>
@@ -863,7 +863,7 @@ def build_job(path):
     main = f"""  <section class="co-hero" id="top">
     <div class="wrap">
       {crumb(('Careers', 'careers.html'), (title, None))}
-      <div class="dx-chips"><span class="dx-chip"><i></i>{e(dept)}</span><span class="dx-chip">{e(loc)}</span>{f'<span class="dx-chip">{e(salary)}</span>' if salary else ''}</div>
+      <div class="dx-chips"><span class="dx-chip">{e(dept)}</span><span class="dx-chip">{e(loc)}</span>{f'<span class="dx-chip">{e(salary)}</span>' if salary else ''}</div>
       <h1 class="co-h1" style="max-width:18em">{e(title)}</h1>
       <div class="co-actions"><a class="btn btn-primary" href="#apply">Apply now</a><a class="btn btn-outline" href="careers.html">All open roles</a></div>
     </div>
@@ -1027,7 +1027,7 @@ def build_case(path):
     main = f'''  <section class="co-hero" id="top">
     <div class="wrap">
       {crumb(('Case studies', 'case-studies.html'), (re.sub('<[^>]+>', '', customer) or 'Case study', None))}
-      <div class="dx-chips"><span class="dx-chip"><i></i>Case study</span>{f'<a class="dx-chip" href="case-studies.html">{e(industry)}</a>' if industry else ''}</div>
+      <div class="dx-chips"><span class="dx-chip">Case study</span>{f'<a class="dx-chip" href="case-studies.html">{e(industry)}</a>' if industry else ''}</div>
       <h1 class="co-h1" style="max-width:20em">{e(title)}</h1>
       {f'<figure class="dx-banner"><img src="{e(banner_src)}" alt="" loading="eager"></figure>' if banner_src else ''}
     </div>

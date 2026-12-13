@@ -9,6 +9,20 @@
   const motionOn = () => (window.lpMotion ? window.lpMotion.on() : !matchMedia('(prefers-reduced-motion: reduce)').matches);
   const cv = document.createElement('canvas'); cv.className = 'mark-canvas'; zone.append(cv);
   const ctx = cv.getContext('2d');
+  // ---- still-version watchdog (same in fx-mark, fx-glyph-sonar, fx-letter-glitch): graphics that crash or run too
+  // slowly hand the whole page over to its still form; the first script to notice tells the others ----
+  const flatNow = why => { if (window.lpFlat) return; window.lpFlat = why; console.info('[fx] switched to the still version:', why); dispatchEvent(new CustomEvent('lp-gl-off', { detail: why })); };
+  const pace = { from: 0, gaps: [], bad: 0, prev: 0 };
+  if (document.readyState === 'complete') pace.from = performance.now() + 1500; else addEventListener('load', () => { pace.from = performance.now() + 1500; });
+  const checkPace = now => {
+    if (window.lpFlat || !pace.from || now < pace.from || document.hidden) { pace.prev = 0; return; }
+    const g = pace.prev ? now - pace.prev : 0; pace.prev = now;
+    if (!g || g > 250) return;   // a pause, not a slow frame
+    pace.gaps.push(g); if (pace.gaps.length < 60) return;
+    const med = pace.gaps.sort((a, b) => a - b)[30]; pace.gaps = [];
+    pace.bad = med > 42 ? pace.bad + 1 : 0;
+    if (pace.bad >= 2) flatNow('too slow (' + Math.round(1000 / med) + ' frames a second)');
+  };
   const COL = '#1473C2';   // the homepage's final mark: one deep Lepide blue
   let W = 0, H = 0, dpr = 1, pts = [], t0 = 0, raf = 0, inView = false, px = -1e4, py = -1e4;
 
@@ -33,7 +47,9 @@
   const ease = k => 1 - Math.pow(1 - k, 3);
   function frame(now) {
     raf = 0;
-    const still = !motionOn();
+    if (zone.classList.contains('is-flat')) return;
+    checkPace(now);
+    const still = !motionOn() || !!window.lpFlat;
     const k = still ? 1 : Math.min(1, (now - t0) / 1600);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
     for (const p of pts) {
@@ -57,6 +73,15 @@
   host.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; });
   host.addEventListener('pointerleave', () => { px = py = -1e4; });
   addEventListener('lp-motion-change', kick);
+  // still version: on a slow machine the dots settle into the logo at once and stop moving; if the canvas itself is
+  // lost (graphics reset) the plain mark takes its place
+  addEventListener('lp-gl-off', kick);
+  const plain = () => {
+    zone.classList.add('is-flat'); cancelAnimationFrame(raf); raf = 0; cv.style.display = 'none';
+    const m = 'url(assets/brand/lepide-mark.svg) center / auto ' + Math.min(200, zone.clientHeight || 200) * .75 + 'px no-repeat';
+    zone.style.background = COL; zone.style.webkitMask = m; zone.style.mask = m;
+  };
+  cv.addEventListener('contextlost', plain);
   if ('IntersectionObserver' in window) {
     let played = false;
     new IntersectionObserver(es => { inView = es[0].isIntersecting; if (inView && !played) { played = true; t0 = performance.now(); } kick(); }, { threshold: .3 }).observe(zone);

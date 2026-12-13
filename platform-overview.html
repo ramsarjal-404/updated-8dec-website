@@ -13,9 +13,9 @@
 <link rel="stylesheet" href="assets/nav.css?v=20261209g">
 <link rel="stylesheet" href="assets/auditor.css?v=20261202b">
 <link rel="stylesheet" href="assets/detect.css?v=20261201g">
-<link rel="stylesheet" href="assets/suite.css?v=20261201g">
+<link rel="stylesheet" href="assets/suite.css?v=20261213a">
 <link rel="stylesheet" href="assets/platform.css?v=20261208b">
-<link rel="stylesheet" href="assets/platform-overview.css?v=20261210m">
+<link rel="stylesheet" href="assets/platform-overview.css?v=20261211d">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -53,6 +53,13 @@
 <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol>
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
 <symbol id="i-clipboard" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></symbol>
+<symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol>
+<symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+<symbol id="i-cpu" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
 </defs></svg>
 
 <header class="nv" id="nv" data-t="l">
@@ -73,6 +80,7 @@
 <main id="main">
   <section class="ov1" id="top" aria-labelledby="heroTitle">
     <div class="ov1-head">
+      <div class="hd" aria-hidden="true"></div>
       <div class="wrap">
         <p class="ov-eyebrow">Lepide Platform Overview</p>
         <h1 id="heroTitle">AI security, <span>simplified.</span></h1>
@@ -133,35 +141,61 @@
         <h2 id="plTitle">Protect your data. Govern AI usage. <strong>Simplify control.</strong></h2>
         <p>From sensitive data and access permissions to employee AI interactions and everyday account tasks, explore the role each Lepide product plays.</p>
       </div>
-      <div class="ov2-map">
-        <div class="ov1-grid ov2-grid">
-          <article class="ov2-col" data-flow="dsp" aria-labelledby="pDsp">
-            <div class="ov2-stage"><svg class="f-art f-dsp" viewBox="0 0 480 236" aria-hidden="true"><path class="f-in" data-k="0" d="M62 40 C 150 40, 150 118, 206 118"/><path class="f-in" data-k="1" d="M62 92 C 150 92, 150 118, 206 118"/><path class="f-in" data-k="2" d="M62 144 C 150 144, 150 118, 206 118"/><path class="f-in" data-k="3" d="M62 196 C 150 196, 150 118, 206 118"/><path class="f-out" data-k="0" d="M274 118 C 320 118, 320 30, 364 30"/><path class="f-out" data-k="1" d="M274 118 C 320 118, 320 74, 364 74"/><path class="f-out" data-k="2" d="M274 118 C 320 118, 320 118, 364 118"/><path class="f-out" data-k="3" d="M274 118 C 320 118, 320 162, 364 162"/><path class="f-out" data-k="4" d="M274 118 C 320 118, 320 206, 364 206"/><g class="f-src" data-k="0" transform="translate(22 20)"><rect width="40" height="40" rx="11"/><image href="assets/logos/ad.svg" x="7" y="7" width="26" height="26"/><title>Active Directory</title></g><g class="f-src" data-k="1" transform="translate(22 72)"><rect width="40" height="40" rx="11"/><image href="assets/logos/entra-id.svg" x="7" y="7" width="26" height="26"/><title>Microsoft Entra ID</title></g><g class="f-src" data-k="2" transform="translate(22 124)"><rect width="40" height="40" rx="11"/><image href="assets/logos/365.svg" x="7" y="7" width="26" height="26"/><title>Microsoft 365</title></g><g class="f-src" data-k="3" transform="translate(22 176)"><rect width="40" height="40" rx="11"/><image href="assets/logos/file-server.svg" x="7" y="7" width="26" height="26"/><title>File servers</title></g><g class="f-pill " data-k="0" transform="translate(364 15)"><rect width="104" height="30" rx="15"/><text x="52" y="19.5">Identify</text></g><g class="f-pill " data-k="1" transform="translate(364 59)"><rect width="104" height="30" rx="15"/><text x="52" y="19.5">Trust</text></g><g class="f-pill " data-k="2" transform="translate(364 103)"><rect width="104" height="30" rx="15"/><text x="52" y="19.5">Protect</text></g><g class="f-pill " data-k="3" transform="translate(364 147)"><rect width="104" height="30" rx="15"/><text x="52" y="19.5">Detect</text></g><g class="f-pill " data-k="4" transform="translate(364 191)"><rect width="104" height="30" rx="15"/><text x="52" y="19.5">Audit</text></g><g class="f-node" transform="translate(206 84)"><rect width="68" height="68" rx="18"/><image href="assets/brand/lepide-mark.svg" x="17" y="17" width="34" height="34"/></g></svg><p class="ov2-cap">Across supported identity and data platforms</p></div>
-            <small>Lepide Data Security Platform</small>
-            <h3 id="pDsp">Secure the data AI can access.</h3>
-            <p>Discover sensitive information, understand identity and access risks, reduce unnecessary exposure, and monitor activity across your environment.</p>
-            <ul class="ov2-list"><li data-k="0" tabindex="0"><span class="ov-ic" aria-hidden="true"><svg><use href="#i-identify"/></svg></span><b>Identify</b><span>Discover and classify sensitive data</span></li><li data-k="1" tabindex="0"><span class="ov-ic" aria-hidden="true"><svg><use href="#i-trust"/></svg></span><b>Trust</b><span>Understand identities and access</span></li><li data-k="2" tabindex="0"><span class="ov-ic" aria-hidden="true"><svg><use href="#i-protect"/></svg></span><b>Protect</b><span>Manage permissions and reduce exposure</span></li><li data-k="3" tabindex="0"><span class="ov-ic" aria-hidden="true"><svg><use href="#i-detect"/></svg></span><b>Detect</b><span>Detect threats and respond</span></li><li data-k="4" tabindex="0"><span class="ov-ic" aria-hidden="true"><svg><use href="#i-auditor"/></svg></span><b>Audit</b><span>Track activity and demonstrate control</span></li></ul>
-            <p class="ov2-ai"><span class="ov-ic" aria-hidden="true"><svg><use href="#i-ai"/></svg></span><span><b>Lepide AI:</b> Plain-language questions. Clearer security insights.</span></p>
-            <a class="arrow-link" href="lepide-platform.html">Explore the Data Security Platform <span aria-hidden="true">→</span></a>
-          </article>
-          <article class="ov2-col" data-flow="shield" aria-labelledby="pShield">
-            <div class="ov2-stage"><svg class="f-art f-sh" viewBox="0 0 480 236" aria-hidden="true"><path class="f-in" data-k="0" d="M62 40 C 150 40, 150 118, 206 118"/><path class="f-in" data-k="1" d="M62 92 C 150 92, 150 118, 206 118"/><path class="f-in" data-k="2" d="M62 144 C 150 144, 150 118, 206 118"/><path class="f-in" data-k="3" d="M62 196 C 150 196, 150 118, 206 118"/><path class="f-out" data-k="0" d="M274 118 C 320 118, 320 74, 364 74"/><path class="f-out" data-k="1" d="M274 118 C 320 118, 320 118, 364 118"/><path class="f-out" data-k="2" d="M274 118 C 320 118, 320 162, 364 162"/><g class="f-src" data-k="0" transform="translate(22 20)"><rect width="40" height="40" rx="11"/><image href="assets/platforms/chatgpt.svg" x="7" y="7" width="26" height="26"/><title>ChatGPT</title></g><g class="f-src" data-k="1" transform="translate(22 72)"><rect width="40" height="40" rx="11"/><image href="assets/platforms/claude.svg" x="7" y="7" width="26" height="26"/><title>Claude</title></g><g class="f-src" data-k="2" transform="translate(22 124)"><rect width="40" height="40" rx="11"/><image href="assets/platforms/gemini.svg" x="7" y="7" width="26" height="26"/><title>Gemini</title></g><g class="f-src" data-k="3" transform="translate(22 176)"><rect width="40" height="40" rx="11"/><image href="assets/platforms/perplexity.svg" x="7" y="7" width="26" height="26"/><title>Perplexity</title></g><g class="f-pill a" data-k="0" transform="translate(364 59)"><rect width="104" height="30" rx="15"/><text x="52" y="19.5">Allow</text></g><g class="f-pill w" data-k="1" transform="translate(364 103)"><rect width="104" height="30" rx="15"/><text x="52" y="19.5">Warn</text></g><g class="f-pill b" data-k="2" transform="translate(364 147)"><rect width="104" height="30" rx="15"/><text x="52" y="19.5">Block &amp; Report</text></g><g class="f-node" transform="translate(206 84)"><rect width="68" height="68" rx="18"/><g transform="translate(16 16) scale(1.5)"><path d="M12 3l7 2.8v5.4c0 4.4-2.9 8.2-7 9.8-4.1-1.6-7-5.4-7-9.8V5.8z" fill="#EEF5FC" stroke="#1C4599" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 8.2l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z" fill="#1C4599"/></g></g></svg><p class="ov2-cap">Supported browser-based AI tools</p></div>
-            <small>Lepide AI Shield</small>
-            <h3 id="pShield">Control how employees use AI.</h3>
-            <p>Understand supported AI usage and apply policies to prompts and file interactions to help prevent sensitive data exposure.</p>
-            <ul class="ov2-list"><li><span class="ov-ic" aria-hidden="true"><svg><use href="#i-search"/></svg></span><b>AI Usage Visibility</b><span>Understand supported AI interactions.</span></li><li><span class="ov-ic" aria-hidden="true"><svg><use href="#i-clipboard"/></svg></span><b>AI Usage Control</b><span>Apply policies to employee AI use.</span></li><li><span class="ov-ic" aria-hidden="true"><svg><use href="#i-shield"/></svg></span><b>AI Data Loss Prevention</b><span>Help prevent sensitive information sharing.</span></li></ul>
-            <ul class="sr-only" aria-label="Supported AI tools and policy actions"><li>ChatGPT</li><li>Claude</li><li>Gemini</li><li>Perplexity</li><li>Allow</li><li>Warn</li><li>Block &amp; Report</li></ul>
-            <a class="arrow-link" href="lepide-ai-shield.html">Explore AI Shield <span aria-hidden="true">→</span></a>
-          </article>
-          <i class="ov1-plus" style="left:0;top:0"></i><i class="ov1-plus" style="left:50%;top:0"></i><i class="ov1-plus" style="left:100%;top:0"></i>
-          <i class="ov1-plus" style="left:0;top:100%"></i><i class="ov1-plus" style="left:50%;top:100%"></i><i class="ov1-plus" style="left:100%;top:100%"></i>
-        </div>
-        <article class="ov2-adss" aria-labelledby="pAdss">
-          <span class="ov-ic" aria-hidden="true"><svg><use href="#i-key"/></svg></span>
-          <div><small>Lepide Active Directory Self Service</small><h3 id="pAdss">Simplify everyday account access.</h3><p>Give employees a secure way to reset passwords and unlock accounts, with automated reminders and delegated self-service tasks.</p></div>
-          <ol class="ov2-steps" aria-label="Self-service tasks"><li>Password resets</li><li>Account unlocks</li><li>Password expiration reminders</li></ol>
-          <a class="arrow-link" href="active-directory-self-service.html">Explore AD Self Service <span aria-hidden="true">→</span></a>
-          <i class="ov1-plus" style="left:0;top:100%"></i><i class="ov1-plus" style="left:100%;top:100%"></i>
+      <div class="bn">
+        <article class="bn-t bn-dsp au-rv" style="--i:0" aria-labelledby="bnDsp">
+          <div class="bn-top">
+            <small class="bn-lbl">Lepide Data Security Platform</small>
+            <ul class="bn-src" aria-label="Supported identity and data platforms">
+              <li><img src="assets/logos/ad.svg" alt="Active Directory" title="Active Directory" width="20" height="20"></li>
+              <li><img src="assets/logos/entra-id.svg" alt="Microsoft Entra ID" title="Microsoft Entra ID" width="20" height="20"></li>
+              <li><img src="assets/logos/365.svg" alt="Microsoft 365" title="Microsoft 365" width="20" height="20"></li>
+              <li><img src="assets/logos/file-server.svg" alt="File servers" title="File servers" width="20" height="20"></li>
+            </ul>
+          </div>
+          <h3 id="bnDsp">Secure the data AI can access.</h3>
+          <p>Discover sensitive information, understand identity and access risks, reduce unnecessary exposure, and monitor activity across your environment.</p>
+          <ol class="bn-mods" aria-label="Platform modules">
+            <li><a href="lepide-identify.html"><span class="ov-ic" aria-hidden="true"><svg><use href="#i-identify"/></svg></span><b>Identify</b><span>Discover and classify sensitive data</span></a></li>
+            <li><a href="lepide-trust.html"><span class="ov-ic" aria-hidden="true"><svg><use href="#i-trust"/></svg></span><b>Trust</b><span>Understand identities and access</span></a></li>
+            <li><a href="lepide-protect.html"><span class="ov-ic" aria-hidden="true"><svg><use href="#i-protect"/></svg></span><b>Protect</b><span>Manage permissions and reduce exposure</span></a></li>
+            <li><a href="lepide-detect.html"><span class="ov-ic" aria-hidden="true"><svg><use href="#i-detect"/></svg></span><b>Detect</b><span>Detect threats and respond</span></a></li>
+            <li><a href="lepide-auditor.html"><span class="ov-ic" aria-hidden="true"><svg><use href="#i-auditor"/></svg></span><b>Audit</b><span>Track activity and demonstrate control</span></a></li>
+          </ol>
+          <a class="arrow-link" href="lepide-platform.html">Explore the Data Security Platform&nbsp;<span aria-hidden="true">→</span></a>
+        </article>
+        <article class="bn-t bn-sh au-rv" style="--i:1" aria-labelledby="bnShield">
+          <small class="bn-lbl">Lepide AI Shield</small>
+          <h3 id="bnShield">Control how employees use AI.</h3>
+          <p>Understand supported AI usage and apply policies to prompts and file interactions to help prevent sensitive data exposure.</p>
+          <div class="bn-chat">
+            <div class="bn-file" aria-hidden="true"><span class="bn-xl">XLSX</span><span>Customer_Records_Q4.xlsx</span><em>Sensitive</em></div>
+            <div class="bn-prompt" aria-hidden="true"><span>Please analyse this customer data and create a summary</span><span class="ov-ic"><svg><use href="#i-chevron-right"/></svg></span></div>
+            <ul class="bn-acts" aria-label="Policy actions"><li>Allow</li><li>Warn</li><li class="on">Block &amp; Report</li></ul>
+          </div>
+          <ul class="bn-caps" aria-label="AI Shield capabilities">
+            <li><a href="lepide-ai-shield.html#monitor"><span class="ov-ic" aria-hidden="true"><svg><use href="#i-search"/></svg></span><b>AI Usage Visibility</b><span>Understand supported AI interactions.</span></a></li>
+            <li><a href="lepide-ai-shield.html#control"><span class="ov-ic" aria-hidden="true"><svg><use href="#i-clipboard"/></svg></span><b>AI Usage Control</b><span>Apply policies to employee AI use.</span></a></li>
+            <li><a href="ai-data-loss-prevention.html"><span class="ov-ic" aria-hidden="true"><svg><use href="#i-shield"/></svg></span><b>AI Data Loss Prevention</b><span>Help prevent sensitive information sharing.</span></a></li>
+          </ul>
+          <a class="arrow-link" href="lepide-ai-shield.html">Explore AI Shield&nbsp;<span aria-hidden="true">→</span></a>
+        </article>
+        <article class="bn-t bn-ai au-rv" style="--i:2" aria-labelledby="bnAi">
+          <div class="bn-orb" aria-hidden="true"><span class="ov-ic bn-mark"><svg><use href="#i-ai"/></svg></span></div>
+          <small class="bn-lbl">Lepide AI</small>
+          <h3 id="bnAi">Plain-language questions. Clearer security insights.</h3>
+          <p class="bn-ask"><span class="sr-only">For example: </span>Who changed admin group membership this week?</p>
+          <a class="arrow-link" href="lepide-ai.html">Explore Lepide AI&nbsp;<span aria-hidden="true">→</span></a>
+        </article>
+        <article class="bn-t bn-ad au-rv" style="--i:3" aria-labelledby="bnAd">
+          <small class="bn-lbl">Lepide Active Directory Self Service</small>
+          <h3 id="bnAd">Simplify everyday account access.</h3>
+          <p>Give employees a secure way to reset passwords and unlock accounts, with automated reminders and delegated self-service tasks.</p>
+          <ul class="bn-tasks" aria-label="Self-service tasks">
+            <li><a href="active-directory-self-service-password-reset-and-account-unlock.html"><span class="ov-ic" aria-hidden="true"><svg><use href="#i-key"/></svg></span>Password resets</a></li>
+            <li><a href="active-directory-self-service-password-reset-and-account-unlock.html"><span class="ov-ic" aria-hidden="true"><svg><use href="#i-lock"/></svg></span>Account unlocks</a></li>
+            <li><a href="password-expiration-notification.html"><span class="ov-ic" aria-hidden="true"><svg><use href="#i-clock"/></svg></span>Password expiration reminders</a></li>
+          </ul>
+          <a class="arrow-link" href="active-directory-self-service.html">Explore AD Self Service&nbsp;<span aria-hidden="true">→</span></a>
         </article>
       </div>
     </div>
@@ -308,12 +342,13 @@
 </footer>
 
 <script src="assets/site.js?v=20261208d"></script>
-<script src="assets/nav.js?v=20261210a"></script>
-<script src="assets/fx-letter-glitch.js?v=20261201g"></script>
-<script src="assets/fx-glyph-sonar.js?v=20261201g"></script>
-<script src="assets/fx-mark.js?v=20261201g"></script>
-<script src="assets/suite.js?v=20261201g"></script>
-<script src="assets/platform-overview.js?v=20261210c" defer></script>
+<script src="assets/nav.js?v=20261213b"></script>
+<script src="assets/fx-letter-glitch.js?v=20261213a"></script>
+<script src="assets/fx-glyph-sonar.js?v=20261213a"></script>
+<script src="assets/fx-mark.js?v=20261213a"></script>
+<script src="assets/suite.js?v=20261213b"></script>
+<script src="https://lepide-new-ds.vercel.app/ds/lepide-art.js" defer></script>
+<script src="assets/platform-overview.js?v=20261213b" defer></script>
 <script src="assets/platform.js?v=20261208a"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <script src="assets/smooth-scroll.js?v=20261201g" defer></script>

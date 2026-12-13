@@ -6,7 +6,21 @@
      Dots on blue bands are white, with a few red ones.
    - Evidence board: the sticky report follows the step being read and streams rows. */
 (function(){
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || !!window.lpFlat;
+  /* still-version watchdog (as in fx-mark / fx-glyph-sonar / fx-letter-glitch): graphics that crash or run too slowly
+     hand the whole page over to its still form; the first script to notice tells the others */
+  var flatNow = function (why) { if (window.lpFlat) return; window.lpFlat = why; console.info('[fx] switched to the still version:', why); dispatchEvent(new CustomEvent('lp-gl-off', { detail: why })); };
+  var pace = { from: 0, gaps: [], bad: 0, prev: 0 };
+  if (document.readyState === 'complete') pace.from = performance.now() + 1500; else addEventListener('load', function () { pace.from = performance.now() + 1500; });
+  var checkPace = function (now) {
+    if (window.lpFlat || !pace.from || now < pace.from || document.hidden) { pace.prev = 0; return; }
+    var g = pace.prev ? now - pace.prev : 0; pace.prev = now;
+    if (!g || g > 250) return;
+    pace.gaps.push(g); if (pace.gaps.length < 60) return;
+    var med = pace.gaps.sort(function (a, b) { return a - b; })[30]; pace.gaps = [];
+    pace.bad = med > 42 ? pace.bad + 1 : 0;
+    if (pace.bad >= 2) flatNow('too slow (' + Math.round(1000 / med) + ' frames a second)');
+  };
 
   /* ---------- dot crest ---------- */
   var cv = document.getElementById('cpCrest');
@@ -90,12 +104,19 @@
       ctx.globalAlpha = .95; ctx.fillStyle = '#fff'; ctx.fill(white);
       ctx.globalAlpha = 1; ctx.fillStyle = '#F72B2B'; ctx.fill(red);
     };
-    var loop = function(now){ if (live && W) paint(now); requestAnimationFrame(loop); };
+    /* still version: the crest settles into its current shape and is drawn once; a lost canvas is simply hidden */
+    var stillDrawn = false;
+    addEventListener('lp-gl-off', function(){ reduce = true; stillDrawn = false; });
+    cv.addEventListener('contextlost', function(){ cv.style.visibility = 'hidden'; flatNow('graphics context lost'); });
+    var loop = function(now){
+      if (live && W && !(reduce && window.lpFlat && stillDrawn)) { if (!reduce) checkPace(now); paint(now); stillDrawn = true; }
+      requestAnimationFrame(loop);
+    };
     cv.addEventListener('pointermove', function(e){ var b = cv.getBoundingClientRect(); mx = e.clientX - b.left; my = e.clientY - b.top; hover = true; });
     cv.addEventListener('pointerleave', function(){ hover = false; mx = my = -1e4; });
     new IntersectionObserver(function(es){ live = es[0].isIntersecting; }).observe(cv);
     (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function(){ build(); requestAnimationFrame(loop); });
-    new ResizeObserver(function(){ if (W && W !== cv.clientWidth) build(); }).observe(cv);
+    new ResizeObserver(function(){ if (W && W !== cv.clientWidth) { build(); stillDrawn = false; } }).observe(cv);
   }
 
   /* ---------- evidence board ---------- */

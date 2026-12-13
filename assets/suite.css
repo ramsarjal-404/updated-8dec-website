@@ -249,7 +249,8 @@ a.cx-btn{text-decoration:none}
 .ai-orb-big{width:44em; height:44em; position:relative}
 .ai-orb-big canvas, .ai-wel .ai-orb canvas{display:block; width:100%!important; height:100%!important}
 /* if WebGL2 is missing, the script adds .orb--fallback: a still ring in the same colours (the only CSS ring the design system allows) */
-.orb--fallback{border-radius:50%; box-shadow:inset 0 0 0 .9em #2f6bf0, 0 0 3em rgba(47,107,240,.5)}
+.orb--fallback{border-radius:50%; box-shadow:none;
+  background:radial-gradient(circle closest-side, rgba(47,107,240,.05) 0 58%, rgba(47,107,240,.12) 66%, rgba(47,107,240,.32) 71%, rgba(47,107,240,.12) 76%, rgba(47,107,240,0) 88%)}   /* softer: a thin glowing ring, about the size the live orb draws, fading out on both sides */
 
 /* the console: inbox beside the conversation */
 .ai-body{display:grid; grid-template-columns:270px minmax(0,1fr); gap:12px; align-items:stretch}

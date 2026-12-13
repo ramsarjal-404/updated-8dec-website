@@ -126,7 +126,7 @@ for a in articles:
     MAIN = f'''<section class="co-hero kb-hero" id="top">
     <div class="wrap">
       <nav class="lib-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="knowledgebase.html">Knowledgebase</a><span aria-hidden="true">/</span><span aria-current="page">{e(a["title"] if len(a["title"]) < 60 else a["title"][:57].rsplit(" ", 1)[0] + "…")}</span></nav>
-      <div class="dx-chips"><span class="dx-chip"><i></i>Knowledgebase</span><a class="dx-chip" href="knowledgebase-library.html#{sec_id(NODE[a["slug"]]["path"])}">{e(a["group"])}</a></div>
+      <div class="dx-chips"><span class="dx-chip">Knowledgebase</span><a class="dx-chip" href="knowledgebase-library.html#{sec_id(NODE[a["slug"]]["path"])}">{e(a["group"])}</a></div>
       <h1 class="co-h1" style="max-width:22em">{e(a["title"])}</h1>
       <div class="dx-meta">{meta}</div>
     </div>

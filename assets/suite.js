@@ -671,11 +671,35 @@
   // The design system's AI orb (lepide-art.js). Its themed mount reads --brand, --ai-glow and --brand-700 from <html>
   // when it mounts, so set the design system's values for the background it sits on, mount, then put the page back.
   const ORB_LIGHT = ['#1c4599', '#2f6bf0', '#122f6c'], ORB_DARK = ['#3a5fb8', '#5d8df5', '#2b4785'];
+  /* still-version watchdog (as in fx-mark / fx-glyph-sonar / fx-letter-glitch): graphics that crash or run too slowly
+     hand the whole page over to its still form; the first script to notice tells the others */
+  var flatNow = function (why) { if (window.lpFlat) return; window.lpFlat = why; console.info('[fx] switched to the still version:', why); dispatchEvent(new CustomEvent('lp-gl-off', { detail: why })); };
+  var pace = { from: 0, gaps: [], bad: 0, prev: 0 };
+  if (document.readyState === 'complete') pace.from = performance.now() + 1500; else addEventListener('load', function () { pace.from = performance.now() + 1500; });
+  var checkPace = function (now) {
+    if (window.lpFlat || !pace.from || now < pace.from || document.hidden) { pace.prev = 0; return; }
+    var g = pace.prev ? now - pace.prev : 0; pace.prev = now;
+    if (!g || g > 250) return;
+    pace.gaps.push(g); if (pace.gaps.length < 60) return;
+    var med = pace.gaps.sort(function (a, b) { return a - b; })[30]; pace.gaps = [];
+    pace.bad = med > 42 ? pace.bad + 1 : 0;
+    if (pace.bad >= 2) flatNow('too slow (' + Math.round(1000 / med) + ' frames a second)');
+  };
+  var sampleUntil = 0, sample = function (now) { if (window.lpFlat || now > sampleUntil) return; checkPace(now); requestAnimationFrame(sample); };
+  var startSampling = function () { sampleUntil = performance.now() + 31500; requestAnimationFrame(sample); };
+  if (document.readyState === 'complete') startSampling(); else addEventListener('load', startSampling);
+  var guardOrb = function (orb, onLost) {
+    if (!orb || !orb.canvas) return;
+    orb.canvas.addEventListener('webglcontextlost', function () { try { orb.destroy(); } catch (e) {} if (onLost) onLost(); flatNow('graphics context lost'); });
+    addEventListener('lp-gl-off', function () { if (orb.pause) orb.pause(); });
+    if (window.lpFlat && orb.pause) orb.pause();
+  };
   const mountOrb = (el, pal) => {
     if (!el || !window.Lepide || !Lepide.mountOrb) return;
+    if (window.lpFlat === 'graphics context lost') { el.classList.add('orb--fallback'); return; }
     const st = document.documentElement.style, names = ['--brand', '--ai-glow', '--brand-700'], prev = names.map(n => st.getPropertyValue(n));
     names.forEach((n, i) => st.setProperty(n, pal[i]));
-    try { Lepide.mountOrb(el); } finally { names.forEach((n, i) => prev[i] ? st.setProperty(n, prev[i]) : st.removeProperty(n)); }
+    try { guardOrb(Lepide.mountOrb(el), () => el.classList.add('orb--fallback')); } finally { names.forEach((n, i) => prev[i] ? st.setProperty(n, prev[i]) : st.removeProperty(n)); }
   };
   const heroOrb = $('#aiHeroOrb'); if (heroOrb) mountOrb(heroOrb, heroOrb.closest('.dark-band') ? ORB_DARK : ORB_LIGHT);   // the AI hero is white, so the orb takes its light colours
 

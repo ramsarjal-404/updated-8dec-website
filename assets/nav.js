@@ -139,11 +139,18 @@
   if (orbBox) {
     const ART = 'https://lepide-new-ds.vercel.app/ds/lepide-art.js';
     const mount = () => {
-      if (!window.Lepide || !Lepide.mountOrb || orbBox.dataset.on) return;
+      if (!window.Lepide || !Lepide.mountOrb || orbBox.dataset.on || window.lpFlat === 'graphics context lost') return;
       orbBox.dataset.on = '1';
       const st = document.documentElement.style, names = ['--brand', '--ai-glow', '--brand-700'], pal = ['#1c4599', '#2f6bf0', '#122f6c'], prev = names.map(n => st.getPropertyValue(n));
       names.forEach((n, i) => st.setProperty(n, pal[i]));
-      try { Lepide.mountOrb(orbBox, { size: .6, dpr: 2 }); /* a smaller ring inside its canvas so the glow never meets the edge, always drawn at 2x so its edge stays smooth */ } finally { names.forEach((n, i) => prev[i] ? st.setProperty(n, prev[i]) : st.removeProperty(n)); }
+      try {
+        // still version: paused when the page goes still; removed if its graphics are lost
+        const orb = Lepide.mountOrb(orbBox, { size: .6, dpr: 2 });
+        if (orb && orb.canvas) {
+          orb.canvas.addEventListener('webglcontextlost', () => { try { orb.destroy(); } catch (e) {} });
+          addEventListener('lp-gl-off', () => orb.pause && orb.pause());
+          if (window.lpFlat && orb.pause) orb.pause();
+        } /* a smaller ring inside its canvas so the glow never meets the edge, always drawn at 2x so its edge stays smooth */ } finally { names.forEach((n, i) => prev[i] ? st.setProperty(n, prev[i]) : st.removeProperty(n)); }
     };
     const load = () => {
       if (window.Lepide && Lepide.mountOrb) return mount();

@@ -114,8 +114,28 @@ void main() {
     return { program, uniforms };
   };
 
+  // ---- still-version watchdog (same in fx-mark, fx-glyph-sonar, fx-letter-glitch): graphics that crash or run too
+  // slowly hand the whole page over to its still form; the first script to notice tells the others ----
+  const flatNow = why => { if (window.lpFlat) return; window.lpFlat = why; console.info('[fx] switched to the still version:', why); dispatchEvent(new CustomEvent('lp-gl-off', { detail: why })); };
+  const pace = { from: 0, gaps: [], bad: 0, prev: 0 };
+  if (document.readyState === 'complete') pace.from = performance.now() + 1500; else addEventListener('load', () => { pace.from = performance.now() + 1500; });
+  const checkPace = now => {
+    if (window.lpFlat || !pace.from || now < pace.from || document.hidden) { pace.prev = 0; return; }
+    const g = pace.prev ? now - pace.prev : 0; pace.prev = now;
+    if (!g || g > 250) return;   // a pause, not a slow frame
+    pace.gaps.push(g); if (pace.gaps.length < 60) return;
+    const med = pace.gaps.sort((a, b) => a - b)[30]; pace.gaps = [];
+    pace.bad = med > 42 ? pace.bad + 1 : 0;
+    if (pace.bad >= 2) flatNow('too slow (' + Math.round(1000 / med) + ' frames a second)');
+  };
+  if (window.lpFlat || /[?&]nogl\b/.test(location.search)) return;   // the page is already still, or ?nogl previews it so
   const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false });
   if (!gl) return;
+  { // software rendering (no graphics card) runs WebGL on the processor: far too slow for a decoration
+    const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+    const gpu = String(gl.getParameter(dbg ? dbg.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || '');
+    if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(gpu)) { flatNow('software rendering: ' + gpu); return; }
+  }
   const program = link(gl);
   if (!program) return;
   const u = program.uniforms;
@@ -382,6 +402,7 @@ void main() {
   const frame = now => {
     raf = 0;
     if (!visible || document.hidden) return;
+    checkPace(now);
     const s = settingsRef.current;
     const dt = last ? clamp((now - last) / 1000, 0.0005, 0.05) : 1 / 60;
     last = now; clock += dt;
@@ -421,7 +442,11 @@ void main() {
     const busy = (!reduce && s.speed > 0) || activeCount > 0 || walkers.length > 0 || introLeft || (pointer.presence !== 0 && pointer.presence !== 1) || pointer.stir > 0;
     if (busy) raf = requestAnimationFrame(frame); else last = 0;
   };
-  function wake() { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(frame); }
+  function wake() { if (!raf && alive && visible && !document.hidden) raf = requestAnimationFrame(frame); }
+  // still version: stop and clear the letters (graphics lost mid-visit, or the page found too slow)
+  const off = () => { alive = false; if (raf) { cancelAnimationFrame(raf); raf = 0; } container.style.visibility = 'hidden'; };
+  addEventListener('lp-gl-off', off);
+  canvas.addEventListener('webglcontextlost', () => { off(); flatNow('graphics context lost'); });
 
   const resize = () => {
     const s = settingsRef.current;
