@@ -272,32 +272,20 @@
   if (top) top.addEventListener('transitionend', on); addEventListener('load', () => { on(); setTimeout(on, 400); setTimeout(on, 1500); }); on();
 })();
 
-/* ---------- announcement bar: the next live session above the header (styles in nav.css). Add sessions to AB_LIST in date order;
-   each hides itself once it's over and the next one takes over. A visitor who closes one isn't shown it again, and a session
-   isn't advertised on its own page. ---------- */
+/* ---------- announcement bar, part 2 of 2: the bar itself (styles in nav.css). Which session it shows, and whether this is
+   the first page of a visit, is decided in assets/ab.js, loaded in <head> so the bar's space is there from the first layout.
+   Edit the session list there. ---------- */
 (() => {
-  const AB_LIST = [
-    { id: 'ai2027-1217', ends: '2026-12-17T19:45:00Z',            // 2PM ET + 45 minutes
-      day: '17', mon: 'DEC', wday: 'Thursday', time: '2PM ET', len: '45 minutes', when: '17 December 2026',
-      title: 'Taking control of AI in 2027: 7 practical steps to secure employee AI usage',
-      href: 'live-session-taking-control-of-ai-in-2027-7-practical-steps-to-secure-employee-ai-usage.html' },
-    { id: 'aishield-0128', ends: '2027-01-28T20:00:00Z',          // 2PM ET + 60 minutes
-      day: '28', mon: 'JAN', wday: 'Thursday', time: '2PM ET', len: '60 minutes', when: '28 January 2027',
-      title: 'Introducing Lepide AI Shield: take control of shadow AI and sensitive data sharing',
-      href: 'live-session-introducing-lepide-ai-shield.html' },
-  ];
-  let closed = ''; try { closed = localStorage.getItem('lp-ab') || ''; } catch (e) {}
-  const AB = AB_LIST.find(s => Date.now() < Date.parse(s.ends) && s.id !== closed && !location.pathname.endsWith('/' + s.href));
+  const AB = window.lpAB;
   const html = document.documentElement, nv = document.getElementById('nv');
-  if (!nv || !AB) return;
+  if (!nv || !AB) { if (AB) html.classList.remove('has-ab', 'ab-flip'); return; }
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ar = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   const bar = document.createElement('aside');
   bar.className = 'ab'; bar.setAttribute('aria-label', 'Upcoming live session');
   // first page of a visit: the bar slides down from the top and eases the menu down with it (closing in reverse); later pages show it in place
-  let seen = ''; try { seen = sessionStorage.getItem('lp-ab-in') || ''; sessionStorage.setItem('lp-ab-in', AB.id); } catch (e) { seen = AB.id; }
-  const intro = seen !== AB.id && !calm;
-  if (intro) { bar.classList.add('ab-in'); html.classList.add('ab-opening'); }
+  const intro = !!window.lpABintro;
+  if (intro) bar.classList.add('ab-in');
   bar.innerHTML = `<span class="ab-w"><a class="ab-tk" href="${AB.href}" tabindex="-1" aria-hidden="true"><span class="ab-d"><b>${AB.day}</b><small>${AB.mon}</small></span><span class="ab-hl"></span><span class="ab-tx"><span class="ab-k">Live session <span>· ${AB.wday}, ${AB.time}</span></span><span class="ab-t">${AB.title}</span></span></a><span class="ab-pf" aria-hidden="true"></span><a class="ab-st" href="${AB.href}" aria-label="Register for the live session on ${AB.when}: ${AB.title}"><span class="ab-r"><span>Register</span>${ar}</span><small>Online · ${AB.len}</small></a></span>`
     + `<span class="ab-ok" role="status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Opening registration…</span>`
     + `<button class="ab-x" type="button" aria-label="Close the live session announcement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
@@ -305,24 +293,17 @@
   skip ? skip.after(bar) : document.body.prepend(bar);
   html.classList.add('has-ab');
 
-  // the header sits just under the bar, and slides up with it as the page scrolls
-  // the first section of the page slides up behind the bar and gets the bar's height as extra top padding, so its background shows through
-  const main = document.querySelector('main');   // first visible block, skipping icon sprites and anything taken out of the flow
-  const first = main && [...main.children].find(el => el.offsetHeight > 0 && !/^(absolute|fixed)$/.test(getComputedStyle(el).position));
-  const pad = () => { if (!first || html.classList.contains('ab-opening')) return; first.style.paddingTop = ''; const base = parseFloat(getComputedStyle(first).paddingTop) || 0; first.style.paddingTop = base + bar.offsetHeight + 'px'; };
-  const sync = () => { if (html.classList.contains('ab-closing') || html.classList.contains('ab-opening')) return; const h = bar.isConnected ? bar.offsetHeight : 0;
+  // the header sits just under the bar, and slides up with it as the page scrolls. The bar is drawn over the top of the first
+  // section, which keeps the bar's height as a transparent top border (nav.css), so its background shows through
+  const main = document.querySelector('main');
+  const sync = () => { if (html.classList.contains('ab-closing')) return; const h = bar.isConnected ? bar.offsetHeight : 0;
     html.style.setProperty('--ab-h', h + 'px'); html.style.setProperty('--ab-off', Math.max(0, h - scrollY) + 'px'); };
-  addEventListener('scroll', sync, { passive: true }); addEventListener('resize', () => { sync(); pad(); }); sync(); pad();
-  // the slide only moves layers on the graphics card: the page is laid out once in its final place, pulled back up
-  // by exactly how far each part moved, then eased down to rest. Animating the layout itself dropped frames on heavy pages.
+  addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
+  // The page is laid out in its final place from the first frame, so nothing moves in layout terms (Core Web Vitals count
+  // layout moves as layout shift even when a transform hides them). ab.js drew the bar, the header and the page pulled
+  // up by the bar's height; the slide eases them down to rest, moving layers on the graphics card only.
   if (intro) setTimeout(() => {
-    const before = nv.getBoundingClientRect().top;
-    html.classList.remove('ab-opening'); sync(); pad();
-    html.style.setProperty('--ab-nv', before - nv.getBoundingClientRect().top + 'px');
-    html.style.setProperty('--ab-mn', -bar.offsetHeight + 'px');
-    html.classList.add('ab-flip'); void bar.offsetWidth;
-    // one frame to paint the page in its new layout (it looks exactly as before), then the slide starts from the next frame,
-    // so the cost of that repaint never eats into the motion
+    // then the slide starts from the next frame, so the cost of that repaint never eats into the motion
     requestAnimationFrame(() => requestAnimationFrame(() => {
       html.classList.add('ab-sliding'); html.classList.remove('ab-flip');
       // tidy up only once every part has come to rest, so nothing snaps the last few pixels
@@ -350,8 +331,7 @@
   bar.querySelector('.ab-x').addEventListener('click', () => {
     try { localStorage.setItem('lp-ab', AB.id); } catch (e) {}
     html.classList.add('ab-closing'); html.style.setProperty('--ab-h', '0px'); html.style.setProperty('--ab-off', '0px');
-    if (first) { const base = parseFloat(first.style.paddingTop) - bar.offsetHeight; first.style.transition = 'padding-top .35s cubic-bezier(.2,0,0,1)'; first.style.paddingTop = base + 'px'; }
-    const done = () => { if (first) { first.style.transition = ''; first.style.paddingTop = ''; } bar.remove(); html.classList.remove('has-ab', 'ab-closing'); html.style.removeProperty('--ab-h'); html.style.removeProperty('--ab-off'); dispatchEvent(new Event('lp-ab-closed')); };
+    const done = () => { bar.remove(); html.classList.remove('has-ab', 'ab-closing'); html.style.removeProperty('--ab-h'); html.style.removeProperty('--ab-off'); dispatchEvent(new Event('lp-ab-closed')); };
     calm ? done() : setTimeout(done, 350);
     (nv.querySelector('.nv-cta') || document.getElementById('main') || document.body).focus?.();
   });

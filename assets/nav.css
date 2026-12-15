@@ -506,10 +506,14 @@ html.nv-scrolled .nv-panel{--nv-toph:0px}
 @media (prefers-reduced-motion:reduce){ .nv-cta::before{animation:none} .nv-cta,.nv-cta-ar{transition:none!important} }
 
 /* ---------- announcement bar above the header: the next live session on a ticket whose Register stub tears off (assets/nav.js) ---------- */
-.ab{position:relative; z-index:41; display:flex; align-items:center; justify-content:center; min-height:76px; padding:9px 56px; background:transparent; color:#14213D; font:14px/1.35 var(--font); transition:transform .35s cubic-bezier(.2,0,0,1), opacity .25s}
+.ab{position:relative; z-index:41; display:flex; align-items:center; justify-content:center; height:76px; padding:9px 56px; background:transparent; color:#14213D; font:14px/1.35 var(--font); transition:transform .35s cubic-bezier(.2,0,0,1), opacity .25s}
 /* the bar is see-through: the first section of the page is pulled up behind it and given the bar's height as extra top padding (assets/nav.js) */
 @property --ab-h{syntax:'<length>'; inherits:true; initial-value:0px}
-html.has-ab main{margin-top:calc(-1 * var(--ab-h))}
+/* the bar is drawn over the top of the first section, which reserves its height (set before the first layout by ab.js)
+   as a transparent top border, so the section's background shows through and nothing moves when the bar appears */
+html.has-ab .ab{position:absolute; top:0; left:0; right:0}
+html.has-ab main > section:first-of-type{border-top:var(--ab-h,0px) solid transparent}
+html.ab-closing main > section:first-of-type{transition:border-top-width .35s cubic-bezier(.2,0,0,1)}
 html.ab-closing .ab{position:absolute; top:0; left:0; right:0; transform:translateY(-100%); opacity:0}   /* out of the flow at once, so the hero never drops and shows a gap; only its padding eases back */
 html.ab-closing .nv{transition:top .35s cubic-bezier(.2,0,0,1)!important}
 .ab-w{display:flex; align-items:stretch; min-width:0; max-width:100%}
@@ -547,7 +551,7 @@ html.ab-closing .nv{transition:top .35s cubic-bezier(.2,0,0,1)!important}
 html:has(.nv.nv-top-d) .ab-x{color:#FF8A8A} html:has(.nv.nv-top-d) .ab-x:hover{background:rgba(255,138,138,.16)}   /* on a dark hero */
 html.has-ab:not(.nv-scrolled) .nv{top:var(--ab-off,0px); transition:none}
 @media (max-width:760px){
-  .ab{padding:10px 48px 10px 12px; justify-content:flex-start}
+  .ab{height:78px; padding:10px 48px 10px 12px; justify-content:flex-start}
   .ab-tk{gap:12px; padding:0 14px 0 12px}
   .ab-d b{font-size:20px}
   .ab-k span,.ab-st small,.ab-r span{display:none}
