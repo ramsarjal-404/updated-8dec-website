@@ -1,0 +1,224 @@
+/* Lepide Active Directory Self Service page (active-directory-self-service.html), built from the ADSS page outline.
+   Sections: split hero with the employee recovery screen (ax1), three capability rows with product views (ax-row),
+   three compact supporting cards (ax-cards), FAQ as native disclosures (ax-qs), brand-blue closing panel (ax-panel).
+   The product views are HTML mock-ups in the site's pale panels and blue accents; they are aria-hidden inside a role="img"
+   with a written description. Uses only site.css tokens. */
+
+/* reveal on scroll (the same rule as auditor.css; suite.js adds and removes .rv-wait) */
+.au-rv{transition:opacity .7s var(--ease-out), transform .7s var(--ease-out); transition-delay:calc(var(--i,0) * 70ms)}
+.au-rv.rv-wait{opacity:0; transform:translateY(18px); transition:none}
+.motion-off .au-rv{opacity:1; transform:none}
+
+.ax-eyebrow{margin:0 0 14px; font-size:13px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--brand)}
+.ax-link{display:inline-flex; gap:6px; align-items:center; font-weight:700; color:var(--brand); text-decoration:none}
+.ax-link span{transition:transform var(--dur-fast,.2s) var(--ease-out)}
+.ax-link:hover span{transform:translateX(4px)}
+
+/* ---------- 1 · hero: the same blue band and moving letters as the other product pages (auditor.css .au-hero) ---------- */
+.au-hero{position:relative; overflow:clip; padding-block:calc(var(--header-h) + 52px + env(safe-area-inset-top,0px)) 72px}
+.au-hero > .wrap{position:relative; z-index:1; max-width:1360px; display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:clamp(28px,4vw,64px); align-items:center}
+.au-copy{display:flex; flex-direction:column; gap:20px; min-width:0}
+.au-tag{display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 12px; margin:0}
+.au-tag b{font-size:clamp(1.25rem, 1.05rem + .55vw, 1.55rem); font-weight:800; letter-spacing:-.01em; color:#fff}
+.au-hero h1{font-weight:800; font-size:clamp(36px,3.5vw,52px); line-height:1.08; letter-spacing:-.03em; margin:0; text-wrap:balance}
+.au-hero h1 em{font-style:normal; color:#A6D9F5}
+.ax1 .ax1-sub{margin:0; font-size:clamp(19px,1.6vw,23px); line-height:1.3; letter-spacing:-.012em; font-weight:700; color:#fff}
+.au-sub-lede{margin:0; font-size:var(--fs-intro,17px); max-width:33em; font-weight:400; line-height:var(--lh-body,1.65)}
+.ax1 .ctas{display:flex; gap:12px; flex-wrap:wrap; margin-top:6px}
+.ax1-stage{position:relative; margin:0; padding:0 0 40px}
+/* the mock-ups keep the light theme's colours inside the blue band */
+.ax-win,.ax-toast{--ink:#102447; --fg:#334155; --muted:#627188; --brand:#1C4599; --line:rgba(28,69,153,.14); color:var(--ink)}
+.ax1 .ax-win{box-shadow:0 40px 80px -36px rgba(5,15,40,.7)}
+
+/* ---------- shared mock-up pieces ---------- */
+.ax-win{position:relative; z-index:1; background:#fff; border-radius:20px; box-shadow:0 0 0 1px #E1E8F2, 0 30px 60px -34px rgba(16,36,71,.42); overflow:hidden; color:var(--ink); font-size:14px}
+.ax-bar{display:flex; align-items:center; gap:6px; padding:11px 14px; background:#F4F7FB; border-bottom:1px solid #E6ECF3}
+.ax-bar i{width:9px; height:9px; border-radius:50%; background:#D4DDE9}
+.ax-bar span{margin-left:10px; flex:1; max-width:260px; padding:4px 12px; border-radius:8px; background:#fff; font-size:12px; color:var(--muted)}
+.ax-head{display:flex; align-items:center; gap:10px; padding:14px 18px; border-bottom:1px solid #EDF1F6}
+.ax-head b{font-size:15px}
+.ax-sp{flex:1}
+.ax-chip{white-space:nowrap; font-size:11.5px; font-weight:700; padding:3px 9px; border-radius:20px; background:#E3F2EE; color:#0B6E5D}
+.ax-chip.soft{background:#EEF3FA; color:var(--brand)}
+.ax-btnmock{display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:9px 16px; border-radius:10px; background:var(--brand); color:#fff; font-weight:700; font-size:13.5px}
+.ax-btnmock.sm{padding:6px 12px; font-size:12px; border-radius:8px; margin-left:auto}
+.ax-btnmock.ghost{background:#fff; color:var(--brand); box-shadow:inset 0 0 0 1px #CFDAEA; margin-left:0}
+.ax-btnmock svg{width:13px; height:13px; fill:none; stroke:currentColor; stroke-width:2}
+.ax-av{display:inline-grid; place-items:center; width:26px; height:26px; border-radius:50%; background:#DCE7F5; color:var(--brand); font-size:11px; font-weight:800}
+.ax-ic{display:inline-grid; place-items:center; flex:none; width:40px; height:40px; border-radius:12px; background:#EEF5FC; color:var(--brand)}
+.ax-ic svg{width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+
+/* hero: the employee portal */
+.ax-portal-in{padding:22px clamp(18px,2.2vw,28px) 24px}
+.ax-brandrow{display:flex; align-items:center; gap:8px; margin-bottom:22px}
+.ax-brandrow b{font-size:15px}
+.ax-user{margin-left:auto; display:inline-flex; align-items:center; gap:8px; font-size:13px; color:var(--muted)}
+.ax-hi{margin:0 0 14px; font-size:clamp(18px,1.6vw,22px); font-weight:700; letter-spacing:-.015em}
+.ax-acts{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.ax-act{display:flex; flex-direction:column; gap:6px; padding:18px; border-radius:16px; box-shadow:inset 0 0 0 1px #E1E8F2}
+.ax-act b{font-size:16px; margin-top:8px}
+.ax-act small{font-size:13px; line-height:1.5; color:var(--muted)}
+.ax-act.on{box-shadow:inset 0 0 0 2px var(--brand); background:#F7FAFE}
+.ax-act.on .ax-ic{background:var(--brand); color:#fff}
+.ax-note{display:flex; align-items:center; gap:8px; margin-top:16px; font-size:12.5px; color:var(--muted)}
+.ax-note svg{width:15px; height:15px; fill:none; stroke:#108470; stroke-width:2}
+.ax-toast{position:absolute; z-index:2; right:-14px; bottom:4px; display:flex; align-items:center; gap:12px; padding:12px 18px 12px 12px; border-radius:16px; background:#fff; box-shadow:0 0 0 1px #E1E8F2, 0 20px 40px -22px rgba(16,36,71,.5)}
+.ax-toast b{display:block; font-size:14px; color:var(--ink)}
+.ax-toast small{font-size:12.5px; color:var(--muted)}
+.ax-ok{display:grid; place-items:center; width:34px; height:34px; border-radius:10px; background:#E3F2EE; color:#108470}
+.ax-ok svg{width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2.4}
+
+/* ---------- 2 · capability rows ---------- */
+.ax-sec{padding-block:clamp(72px,11vh,128px)}
+.ax-tint{background:var(--bg,#F8FAFC); box-shadow:inset 0 1px 0 #E8EEF5, inset 0 -1px 0 #E8EEF5}
+.ax-row{display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); gap:clamp(40px,6vw,96px); align-items:center}
+.ax-flip{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}
+.ax-flip .ax-copy{order:2}
+.ax-copy h2{font-size:clamp(28px,2.7vw,40px); line-height:1.12; letter-spacing:-.028em; color:var(--ink); margin:0 0 18px; text-wrap:balance}
+.ax-copy p:not(.ax-eyebrow){margin:0 0 16px; font-size:16.5px; line-height:1.7; color:var(--fg); max-width:34em}
+.ax-copy .ax-link{margin-top:10px}
+.ax-vis{position:relative; margin:0; padding:20px; border-radius:32px; background:linear-gradient(160deg,#EEF5FC,#E6EFFA)}
+
+/* recover: Windows sign-in beside the recovery page */
+.ax-signin{display:grid; grid-template-columns:1.05fr 1fr; gap:14px; align-items:center; padding-bottom:64px}
+.ax-win-dark{background:#1C4599; color:#fff; box-shadow:0 30px 60px -30px rgba(16,36,71,.6)}
+/* a Windows sign-in screen: a soft bloom wallpaper, frosted fields, and the recovery options Lepide's sign-in component adds */
+.ax-lock{position:relative; isolation:isolate; display:flex; flex-direction:column; align-items:center; gap:10px; padding:34px 20px 44px; text-align:center;
+  background:radial-gradient(80% 60% at 85% 100%,rgba(166,217,245,.4),transparent 70%),linear-gradient(160deg,#2A57B0,#1C4599 60%,#183C86)}   /* the brand blue with a soft glow */
+.ax-av-lg{width:68px; height:68px; font-size:21px; background:rgba(255,255,255,.14); color:#fff; box-shadow:inset 0 0 0 1px rgba(255,255,255,.22); backdrop-filter:blur(6px)}
+.ax-lock > b{font-size:18px; font-weight:600; letter-spacing:-.01em; margin-bottom:4px}
+.ax-pw{display:flex; align-items:center; justify-content:space-between; width:100%; max-width:220px; padding:4px 4px 4px 12px; border-radius:8px; background:rgba(255,255,255,.1); box-shadow:inset 0 0 0 1px rgba(255,255,255,.18), inset 0 -2px 0 #A6D9F5; font-size:13px; letter-spacing:.12em; color:#DCE7F5}
+.ax-pw i{display:grid; place-items:center; width:28px; height:28px; border-radius:6px; background:rgba(255,255,255,.16)}
+.ax-pw svg{width:15px; height:15px; fill:none; stroke:#fff; stroke-width:2.2}
+.ax-pwerr{font-size:12px; font-weight:600; color:#FFE4E4}
+.ax-recov{display:grid; gap:2px; width:100%; max-width:220px; margin-top:10px; padding:8px; border-radius:14px; background:rgba(255,255,255,.94); color:var(--ink); text-align:left; box-shadow:0 0 0 4px rgba(255,255,255,.28), 0 18px 34px -18px rgba(10,30,80,.55)}
+.ax-recov small{display:flex; align-items:center; gap:6px; padding:2px 6px 6px; font-size:10.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+.ax-recov > span{display:flex; align-items:center; gap:9px; padding:8px 8px; border-radius:9px; font-size:13px; font-weight:700; white-space:nowrap; color:var(--brand)}
+.ax-recov > span.on{background:#EEF5FC}
+.ax-recov svg{width:15px; height:15px; flex:none; fill:none; stroke:currentColor; stroke-width:2}
+.ax-tray{position:absolute; right:14px; bottom:12px; display:flex; gap:10px; opacity:.7}
+.ax-tray svg{width:14px; height:14px; fill:none; stroke:#fff; stroke-width:1.8}
+.ax-step-in{display:flex; flex-direction:column; gap:12px; padding:22px 18px}
+.ax-step-in small{font-size:11.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--brand)}
+.ax-step-in b{font-size:15px; line-height:1.4}
+.ax-code{display:grid; grid-template-columns:repeat(6,1fr); gap:6px}
+.ax-code i{display:grid; place-items:center; height:38px; border-radius:8px; box-shadow:inset 0 0 0 1px #D7E1EE; font:700 16px var(--font); font-style:normal}
+.ax-code i:nth-child(4){box-shadow:inset 0 0 0 2px var(--brand)}
+.ax-anno{position:absolute; left:20px; bottom:18px; display:flex; align-items:center; gap:10px; font-size:14px; font-weight:700; color:var(--ink)}
+.ax-anno span{width:28px; height:2px; background:var(--brand); border-radius:2px}
+
+/* control: policy screen with a verification inset */
+.ax-pol-in{display:grid; grid-template-columns:1fr 1fr; gap:24px; padding:18px 20px 22px}
+.ax-col small,.ax-inset-in small{display:block; margin-bottom:10px; font-size:11.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+.ax-tree,.ax-tog{list-style:none; margin:0; padding:0; display:grid; gap:4px}
+.ax-tree li{display:flex; align-items:center; gap:9px; padding:7px 8px; border-radius:8px; font-size:13.5px}
+.ax-tree li.in{margin-left:20px}
+.ax-tree li.on{background:#F1F6FD; font-weight:600}
+.ax-cb{display:grid; place-items:center; width:16px; height:16px; border-radius:5px; box-shadow:inset 0 0 0 1.5px #B9C7DA}
+.ax-tree li.on .ax-cb{background:var(--brand); box-shadow:none; color:#fff}
+.ax-cb svg{width:11px; height:11px; fill:none; stroke:currentColor; stroke-width:3}
+.ax-tog li{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px solid #EEF2F7; font-size:13.5px; color:var(--muted)}
+.ax-tog li.on{color:var(--ink); font-weight:600}
+.ax-tog i{flex:none; position:relative; width:30px; height:18px; border-radius:20px; background:#D4DDE9}
+.ax-tog i::after{content:""; position:absolute; top:2px; left:2px; width:14px; height:14px; border-radius:50%; background:#fff; transition:left .3s}
+.ax-tog li.on i{background:var(--brand)}
+.ax-tog li.on i::after{left:14px}
+.ax-inset{width:min(300px,72%); margin:-34px 0 0 auto; margin-right:-6px}
+.ax-inset-in{display:grid; gap:8px; padding:16px 18px}
+.ax-inset-in > span{display:flex; align-items:center; gap:9px; font-size:13.5px; font-weight:600}
+.ax-inset-in i{display:grid; place-items:center; width:18px; height:18px; border-radius:50%; background:#E3F2EE; color:#108470}
+.ax-inset-in i svg{width:11px; height:11px; fill:none; stroke:currentColor; stroke-width:3}
+.ax-lim{justify-content:space-between; margin-top:4px; padding-top:10px; border-top:1px solid #EEF2F7; color:var(--muted); font-weight:500 !important}
+.ax-lim b{color:var(--ink)}
+
+/* enroll: enrollment summary above a readable report */
+.ax-vis > .ax-enr{margin-bottom:14px}
+.ax-enr-in{padding:16px 18px 18px}
+.ax-meter{height:10px; border-radius:10px; background:#F6DDB3; overflow:hidden}
+.ax-meter span{display:block; height:100%; border-radius:10px; background:var(--brand)}
+.ax-legend{display:flex; gap:20px; flex-wrap:wrap; margin-top:12px; font-size:13px; color:var(--muted)}
+.ax-legend span{display:inline-flex; align-items:center; gap:7px}
+.ax-legend b{color:var(--ink)}
+.ax-legend i{width:9px; height:9px; border-radius:3px}
+.ax-legend i.a{background:var(--brand)}
+.ax-legend i.b{background:#E9B45C}
+.ax-t{width:100%; border-collapse:collapse; font-size:13.5px}
+.ax-t th{padding:10px 18px; background:#F7F9FC; text-align:left; font-size:11.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--muted)}
+.ax-t td{padding:11px 18px; border-top:1px solid #EEF2F7; white-space:nowrap}
+.ax-t td:first-child{font-weight:600}
+.ax-t td:last-child{color:var(--muted)}
+.ax-tag{display:inline-block; padding:3px 9px; border-radius:20px; font-size:12px; font-weight:700}
+.ax-tag.u{background:#E3F2EE; color:#0B6E5D}
+.ax-tag.r{background:#E8EEF9; color:var(--brand)}
+.ax-tag.c{background:#F2ECFB; color:#5B3B9C}
+.ax-tag.p{background:#FFF4DC; color:#8A5300}
+
+/* ---------- 3 · supporting tasks: compact, a step down from the rows above ---------- */
+.ax-more{padding-top:clamp(56px,8vh,88px)}
+.ax-h2c{font-size:clamp(24px,2.2vw,32px); line-height:1.15; letter-spacing:-.024em; color:var(--ink); margin:0 auto 32px; text-align:center; max-width:22em; text-wrap:balance}
+.ax-cards{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; list-style:none; margin:0; padding:0}
+.ax-cards li{padding:24px; border-radius:20px; background:#fff; box-shadow:0 0 0 1px #E3EAF3}
+.ax-cards h3{margin:16px 0 8px; font-size:17px; line-height:1.3; color:var(--ink)}
+.ax-cards p{margin:0; font-size:14.5px; line-height:1.65; color:var(--fg)}
+
+/* ---------- 4 · FAQ ---------- */
+.ax-faq{display:grid; grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr); gap:clamp(32px,5vw,80px); align-items:start}
+.ax-faq > h2{font-size:clamp(28px,2.7vw,40px); line-height:1.12; letter-spacing:-.028em; color:var(--ink); margin:0; text-wrap:balance}
+.ax-qs{border-top:1px solid var(--line)}
+.ax-qs details{border-bottom:1px solid var(--line)}
+.ax-qs summary{display:flex; align-items:center; gap:18px; padding:22px 4px; cursor:pointer; list-style:none}
+.ax-qs summary::-webkit-details-marker{display:none}
+.ax-qs summary:focus-visible{outline:2px solid var(--brand); outline-offset:2px; border-radius:6px}
+.ax-qs h3{margin:0; font-size:clamp(17px,1.3vw,19px); line-height:1.35; color:var(--ink); transition:color .2s}
+.ax-qs summary:hover h3{color:var(--brand)}
+.ax-pm{position:relative; flex:none; margin-left:auto; width:32px; height:32px; border-radius:50%; background:var(--tint); transition:background .25s, transform .4s var(--ease-out)}
+.ax-pm::before,.ax-pm::after{content:""; position:absolute; left:50%; top:50%; width:12px; height:2px; margin:-1px 0 0 -6px; border-radius:2px; background:var(--brand); transition:transform .35s var(--ease-out), background .25s}
+.ax-pm::after{transform:rotate(90deg)}
+.ax-qs details[open] .ax-pm{background:var(--brand); transform:rotate(180deg)}
+.ax-qs details[open] .ax-pm::before,.ax-qs details[open] .ax-pm::after{background:#fff}
+.ax-qs details[open] .ax-pm::after{transform:rotate(0deg)}
+.ax-a{padding:0 56px 24px 4px}
+.ax-a p{margin:0 0 12px; color:var(--fg); line-height:1.7}
+.ax-links{display:flex; flex-direction:column; gap:6px}
+.ax-links a{font-weight:700; color:var(--brand); text-decoration:none}
+.ax-links a:hover{text-decoration:underline; text-underline-offset:3px}
+
+/* ---------- 5 · closing panel ---------- */
+.ax-end{padding-top:0}
+.ax-panel{position:relative; overflow:hidden; padding:clamp(44px,6vw,80px) clamp(24px,5vw,72px); border-radius:36px; background:#1C4599; color:#DCE7F5; text-align:center}
+.ax-panel::before{content:""; position:absolute; inset:auto -10% -60% 30%; height:120%; background:radial-gradient(closest-side,rgba(166,217,245,.28),transparent); pointer-events:none}
+.ax-panel > *{position:relative}
+.ax-panel h2{margin:0 auto 16px; font-size:clamp(30px,3vw,44px); line-height:1.1; letter-spacing:-.03em; color:#fff; max-width:16em}
+.ax-panel p{margin:0 auto 30px; max-width:38em; font-size:clamp(16px,1.2vw,18px); line-height:1.7}
+.ax-panel .ctas{display:flex; gap:12px; justify-content:center; flex-wrap:wrap}
+.ax-btn-w{background:#fff; color:#1C4599}
+.ax-btn-w:hover{background:#DCE7F5}
+.ax-btn-o{background:transparent; color:#fff; border-color:rgba(255,255,255,.7)}
+.ax-btn-o:hover{background:rgba(255,255,255,.1); border-color:#fff}
+.ax-panel a:focus-visible{outline:2px solid #fff; outline-offset:3px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .ax-signin{grid-template-columns:1fr; padding-bottom:58px}
+  .ax-step{max-width:340px; margin:-26px 0 0 auto}
+}
+@media (max-width:960px){
+  .au-hero > .wrap,.ax-row,.ax-faq{grid-template-columns:minmax(0,1fr)}
+  .ax-flip{grid-template-columns:minmax(0,1fr)}
+  .ax-flip .ax-copy{order:0}
+  .ax-toast{right:8px}
+  .ax1-stage{padding:8px 0 44px}
+  .ax-cards{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .ax-acts{grid-template-columns:1fr}
+  .ax-pol-in{grid-template-columns:1fr; gap:18px}
+  .ax-inset{width:auto; margin:12px 0 0}
+  .ax-step{max-width:none; margin:12px 0 0}
+  .ax-t th,.ax-t td{padding-inline:12px}
+  .ax-t td:last-child{white-space:normal}
+  .ax-vis{padding:14px; border-radius:24px}
+  .ax-a{padding-right:4px}
+  .ax-head{flex-wrap:wrap}
+  .ax-head b{white-space:nowrap}
+}
