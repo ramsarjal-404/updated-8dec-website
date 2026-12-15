@@ -514,6 +514,13 @@ html.nv-scrolled .nv-panel{--nv-toph:0px}
 html.has-ab .ab{position:absolute; top:0; left:0; right:0}
 html.has-ab main > section:first-of-type{border-top:var(--ab-h,0px) solid transparent}
 html.ab-closing main > section:first-of-type{transition:border-top-width .35s cubic-bezier(.2,0,0,1)}
+/* layers pinned inside the section (the blue band's backing layer, the moving letters) start below a border, so they
+   reach up under the bar too; while closing they move with the border, so no strip of page shows as it folds away */
+html.has-ab main > section:first-of-type > :is(.band-bg, .letter-glitch){top:calc(-1 * var(--ab-h,0px))!important}
+html.ab-closing main > section:first-of-type > :is(.band-bg, .letter-glitch){transition:top .35s cubic-bezier(.2,0,0,1)}
+/* a hero that clips its overflow would cut those layers off at the border: clip at the outer edge instead, which is the
+   same clip with the bar's space included */
+html.has-ab main > section.au-hero:first-of-type{overflow:visible; clip-path:inset(0)}
 html.ab-closing .ab{position:absolute; top:0; left:0; right:0; transform:translateY(-100%); opacity:0}   /* out of the flow at once, so the hero never drops and shows a gap; only its padding eases back */
 html.ab-closing .nv{transition:top .35s cubic-bezier(.2,0,0,1)!important}
 .ab-w{display:flex; align-items:stretch; min-width:0; max-width:100%}
