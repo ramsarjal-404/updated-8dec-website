@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="assets/site.css?v=20261215a">
 <link rel="stylesheet" href="assets/nav.css?v=20261215c">
 <link rel="stylesheet" href="assets/suite.css?v=20261213a">
-<link rel="stylesheet" href="assets/adss.css?v=20261215a">
+<link rel="stylesheet" href="assets/adss.css?v=20261215d">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -112,30 +112,29 @@
         <p>With Lepide's sign-in component deployed on supported Windows computers, users can also reach recovery options from the Windows sign-in screen. They can start the process before they can access their desktop.</p>
         <a class="ax-link" href="active-directory-self-service-password-reset-and-account-unlock.html">Password reset and account unlock <span aria-hidden="true">→</span></a>
       </div>
-      <figure class="ax-vis ax-signin au-rv" style="--i:1">
-        <div class="ax-win ax-win-dark" role="img" aria-label="A Windows sign-in screen with a Reset password or unlock account link, provided by the Lepide sign-in component">
-          <div class="ax-lock" aria-hidden="true">
-            <span class="ax-av ax-av-lg">SR</span>
-            <b>Sam Rivera</b>
-            <span class="ax-pw"><span>••••••••</span><i><svg><use href="#i-chevron-right"/></svg></i></span>
-            <span class="ax-pwerr">The password is incorrect. Try again.</span>
-            <span class="ax-recov">
-              <small><img src="assets/brand/lepide-mark.svg" alt="" width="14" height="14">Lepide Self Service</small>
-              <span class="on"><svg><use href="#i-key"/></svg>Reset password</span>
-              <span><svg><use href="#i-lock"/></svg>Unlock account</span>
-            </span>
-            <span class="ax-tray"><svg><use href="#i-globe"/></svg><svg><use href="#i-clock"/></svg></span>
-          </div>
-        </div>
-        <div class="ax-win ax-step" role="img" aria-label="The ADSS recovery page asking for a one-time code sent by email">
-          <div class="ax-step-in" aria-hidden="true">
-            <small>Step 2 of 3 · Verify it's you</small>
-            <b>Enter the code we sent to s.r•••@yourcompany.com</b>
-            <span class="ax-code"><i>4</i><i>8</i><i>1</i><i></i><i></i><i></i></span>
-            <span class="ax-btnmock">Verify</span>
-          </div>
-        </div>
-        <figcaption class="ax-anno"><span aria-hidden="true"></span>Start recovery before signing in.</figcaption>
+      <figure class="ax-vis ax-jy au-rv" style="--i:1" role="img" aria-label="Three steps of a self-service password reset: on the Windows sign-in screen the user picks Reset password, verifies with a code sent by email, then sets a new password that meets the Active Directory policy and signs in.">
+        <ol class="ax-jy-steps" aria-hidden="true">
+          <li class="ax-jy-s"><span class="ax-jy-n"><i>1</i>Windows sign-in</span>
+            <span class="ax-jy-c ax-jy-wall">
+              <span class="ax-av">SR</span><b>Sam Rivera</b>
+              <span class="ax-jy-err">Password incorrect</span>
+              <span class="ax-jy-chip"><svg><use href="#i-key"/></svg>Reset password</span>
+            </span></li>
+          <li class="ax-jy-s"><span class="ax-jy-n"><i>2</i>Verify</span>
+            <span class="ax-jy-c">
+              <b class="ax-jy-t">Code sent to your email</b>
+              <small class="ax-jy-m">s.r•••@company.com</small>
+              <span class="ax-jy-code"><i>4</i><i>8</i><i>1</i><i>2</i><i>0</i><i>7</i></span>
+              <span class="ax-jy-ok"><svg><use href="#i-check"/></svg>Identity confirmed</span>
+            </span></li>
+          <li class="ax-jy-s"><span class="ax-jy-n"><i>3</i>New password</span>
+            <span class="ax-jy-c">
+              <span class="ax-jy-field">••••••••••••</span>
+              <span class="ax-jy-meter"><i></i><i></i><i></i><i></i></span>
+              <small class="ax-jy-m">Meets your AD password policy</small>
+              <span class="ax-btnmock">Sign in</span>
+            </span></li>
+        </ol>
       </figure>
     </div>
   </section>
