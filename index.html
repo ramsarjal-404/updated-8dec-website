@@ -6,9 +6,8 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Lepide | Directory &amp; Data Security Solution</title>
 <meta name="description" content="Lepide audits and secures files and folders, and the systems that govern access to them, without complexity or high costs.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-v1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=20261215a">
 <style>
 /* Layout: lepide.com home page content, redesigned as one scroll narrative on Lepide's light surface.
    A fixed particle field sits behind the page and re-forms per section:
@@ -29,7 +28,7 @@
   --brand:#1C4599; --brand-hover:#153675; --brand-mid:#3D69B5; --accent:#2E98D4;
   --risk:#F72B2B; --risk-text:#C62828; --risk-bg:#FFEBEE; --warn:#FFA726; --warn-text:#B54700; --warn-bg:#FFF8E1; --ok-text:#2E7D32; --ok-bg:#E8F5E9;
   --ui-border:#D9E2EC;
-  --font:"Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font:"Plus Jakarta Sans", "Plus Jakarta Sans Fallback", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --mono:ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, monospace;
   --r-btn:50px; --r-input:25px; --r-card:15px; --r-badge:28px; --r-panel:10px;
   --shadow-card:0 2px 9px rgba(0,0,0,.08); --shadow-pop:0 18px 48px rgba(16,36,71,.14);
@@ -1555,10 +1554,10 @@ html.lenis, html.lenis body{height:auto}
     for (let i = 1; i < NS; i++) { L.A[i] = Math.max(L.A[i], L.B[i - 1] + 1); L.B[i] = Math.max(L.B[i], L.A[i]); }
     if (glOK()) { canvas.width = Math.round(L.vw * L.dpr); canvas.height = Math.round(L.vh * L.dpr); gl.viewport(0, 0, canvas.width, canvas.height); }
     const tr = $('#trusted').getBoundingClientRect();
-    const dh = $('#darkBgHero'); dh.style.top = L.top[0] + 'px'; dh.style.height = (tr.bottom + sy - L.top[0]) + 'px';   // hero + trusted strip
+    const dh = $('#darkBgHero'); dh.style.transform = 'translateY(' + L.top[0] + 'px)'; dh.style.height = (tr.bottom + sy - L.top[0]) + 'px';   // hero + trusted strip
     const cov = $('#coverage').getBoundingClientRect();
-    const db = $('#darkBg'); db.style.top = L.top[2] + 'px'; db.style.height = (L.top[3] - L.top[2]) + 'px';   // the journeys band (the platform diagram sits on the light page)
-    const dc = $('#darkBgCov'); dc.style.top = (cov.top + sy) + 'px'; dc.style.height = cov.height + 'px';   // the coverage band, where the dots hang as dust
+    const db = $('#darkBg'); db.style.transform = 'translateY(' + L.top[2] + 'px)'; db.style.height = (L.top[3] - L.top[2]) + 'px';   // the journeys band (the platform diagram sits on the light page)
+    const dc = $('#darkBgCov'); dc.style.transform = 'translateY(' + (cov.top + sy) + 'px)'; dc.style.height = cov.height + 'px';   // the coverage band, where the dots hang as dust
     root.classList.add('bg-ready');   // the backdrop layers take over from the bands' own dark fill
     buildTargets();
     kick();

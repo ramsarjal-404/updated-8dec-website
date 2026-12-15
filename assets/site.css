@@ -7,7 +7,7 @@
   --brand:#1C4599; --brand-hover:#153675; --brand-mid:#3D69B5; --accent:#2E98D4;
   --risk:#F72B2B; --risk-text:#C62828; --risk-bg:#FFEBEE; --warn:#FFA726; --warn-text:#B54700; --warn-bg:#FFF8E1; --ok-text:#2E7D32; --ok-bg:#E8F5E9;
   --ui-border:#D9E2EC;
-  --font:"Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font:"Plus Jakarta Sans", "Plus Jakarta Sans Fallback", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --mono:ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, monospace;
   --r-btn:50px; --r-input:25px; --r-card:15px; --r-badge:28px; --r-panel:10px;
   --shadow-card:0 2px 9px rgba(0,0,0,.08); --shadow-pop:0 18px 48px rgba(16,36,71,.14);
