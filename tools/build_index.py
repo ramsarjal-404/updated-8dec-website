@@ -14,6 +14,7 @@
 import re, sys, html, json, glob, datetime, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import topics as TP  # noqa: E402  the one topic system
+from pi_words import extra as pi_extra  # noqa: E402  only the search words a row doesn't show
 
 ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
 root = pathlib.Path(ARGS[0] if ARGS else '.')
@@ -162,8 +163,8 @@ def build(sec, listing, noun, nouns, order):
         if m['dt']: meta += f'<time datetime="{m["dt"]}">{nice_b(m["dt"])}</time>'
         else: meta += NODATE.get(sec, '')   # undated: a type icon where the day would be (same as site search)
         if m['m']: meta += f'<span>{m["m"]} min read</span>'
-        search = ' '.join([m['t'], m['d'], m['topic'], m['a']]).lower()
-        lis.append(f'<li class="pi-row" data-topic="{e(m["topic"])}" data-date="{m["dt"]}" data-t="{e(search)}"><a href="{m["u"]}">'
+        x = pi_extra(' '.join([m['t'], m['d'], m['topic'], m['a']]), m['t'], clip(m['d'], 170), m['topic'])
+        lis.append(f'<li class="pi-row" data-topic="{e(m["topic"])}" data-date="{m["dt"]}"' + (f' data-x="{e(x)}"' if x else '') + f'><a href="{m["u"]}">'
                    f'<span class="pi-meta">{meta}</span><span class="pi-t">{e(m["t"])}</span><span class="pi-d">{e(clip(m["d"], 170))}</span>{ARROW}</a></li>')
     N = len(posts)
     index = (f'<div class="pi" id="all-{nouns.replace(" ", "-")}" data-noun="{noun}" data-nouns="{nouns}" data-per="20">\n'
@@ -269,7 +270,7 @@ for name, posts in sorted(by_author.items()):
     tabs = f'<button type="button" data-f="all" aria-pressed="true">All <em>{len(posts)}</em></button>' + ''.join(
         f'<button type="button" data-f="{e(k)}" aria-pressed="false">{e(k)} <em>{kinds[k]}</em></button>' for k in WRITTEN if k in kinds)
     rows = ''.join(
-        f'<li class="pi-row" data-topic="{e(m["k"])}" data-date="{m["dt"]}" data-t="{e((m["t"] + " " + m["d"] + " " + m["k"]).lower())}"><a href="{m["u"]}">'
+        f'<li class="pi-row" data-topic="{e(m["k"])}" data-date="{m["dt"]}"' + (f' data-x="{e(x)}"' if (x := pi_extra(m["t"] + " " + m["d"] + " " + m["k"], m["t"], clip(m["d"], 170), m["k"])) else '') + f'><a href="{m["u"]}">'
         f'<span class="pi-meta"><span class="pi-tp">{e(m["k"])}</span>' + (f'<time datetime="{m["dt"]}">{nice_b(m["dt"])}</time>' if m['dt'] else '') +
         (f'<span>{m["m"]} min read</span>' if m['m'] else '') + f'</span><span class="pi-t">{e(m["t"])}</span><span class="pi-d">{e(clip(m["d"], 170))}</span>{ARROW}</a></li>'
         for m in posts)
@@ -313,7 +314,7 @@ for slug_t, name_t, blurb_t, _ in TP.TOPICS:
     tabs = f'<button type="button" data-f="all" aria-pressed="true">All <em>{len(reads)}</em></button>' + ''.join(
         f'<button type="button" data-f="{e(k)}" aria-pressed="false">{e(k)} <em>{kinds[k]}</em></button>' for k in HUB_KINDS if k in kinds)
     rows = ''.join(
-        f'<li class="pi-row" data-topic="{e(m["k"])}" data-date="{m["dt"]}" data-t="{e((m["t"] + " " + m["d"] + " " + m["k"]).lower())}"><a href="{m["u"]}">'
+        f'<li class="pi-row" data-topic="{e(m["k"])}" data-date="{m["dt"]}"' + (f' data-x="{e(x)}"' if (x := pi_extra(m["t"] + " " + m["d"] + " " + m["k"], m["t"], clip(m["d"], 170), m["k"])) else '') + f'><a href="{m["u"]}">'
         f'<span class="pi-meta"><span class="pi-tp">{e(m["k"])}</span>' + (f'<time datetime="{m["dt"]}">{nice_b(m["dt"])}</time>' if m['dt'] else '') +
         f'</span><span class="pi-t">{e(m["t"])}</span><span class="pi-d">{e(clip(m["d"], 170))}</span>{ARROW}</a></li>' for m in reads)
     card = lambda m: f'<a class="tp-card" href="{m["u"]}"><small>{e(m["k"])}</small><b>{e(m["t"])}</b><span>{e(clip(m["d"], 110))}</span></a>'

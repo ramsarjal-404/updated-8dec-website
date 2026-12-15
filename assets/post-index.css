@@ -13,7 +13,7 @@
 .pi-count{margin:16px 0 8px; font-size:13.5px; font-weight:700; color:#627188}
 .pi-count:focus{outline:none}
 .pi-list{list-style:none; margin:0; padding:0; border-top:1px solid var(--line)}
-.pi-row{border-bottom:1px solid var(--line)}
+.pi-row{border-bottom:1px solid var(--line); content-visibility:auto; contain-intrinsic-size:auto 112px}   /* rows off screen aren't laid out or drawn until scrolled to: the full list is in the page for search and for readers without JavaScript */
 .pi-row[hidden]{display:none}
 .pi-row a{display:grid; grid-template-columns:168px minmax(0,1fr) 22px; column-gap:28px; row-gap:4px; padding:20px 12px; border-radius:12px; text-decoration:none; color:inherit;
   transition:background var(--dur-fast) var(--ease-std)}

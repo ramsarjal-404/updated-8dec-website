@@ -14,9 +14,13 @@
   const words = s => norm(s).split(/[^a-z0-9#]+/).filter(Boolean);
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const rows = $$('.pi-row').map((el, i) => {
-    const t = el.querySelector('.pi-t');
-    return { el, i, t, title: t.textContent, tw: words(t.textContent), w: words(el.dataset.t || ''), topic: el.dataset.topic, date: el.dataset.date || '' };
+    const t = el.querySelector('.pi-t'), d = el.querySelector('.pi-d');
+    // search text: what the row shows, plus data-x for the words it doesn't (author, the end of a long summary).
+    // Older pages carry the whole text in data-t instead.
+    const all = el.dataset.t || [t.textContent, d ? d.textContent : '', el.dataset.topic || '', el.dataset.x || ''].join(' ');
+    return { el, i, t, title: t.textContent, tw: words(t.textContent), w: words(all), topic: el.dataset.topic, date: el.dataset.date || '' };
   });
+  let placed = rows.slice();   // the order the rows are in on the page
   const st = { q: '', topic: 'all', sort: 'new', page: 1 };
   try {
     const P = new URLSearchParams(location.search);
@@ -54,9 +58,10 @@
     const total = shown.length, last = Math.max(1, Math.ceil(total / PER));
     st.page = Math.min(st.page, last);
     const from = (st.page - 1) * PER, slice = new Set(shown.slice(from, from + PER));
-    // order the rows in the list as sorted, then show only this page
-    list.append(...shown.map(r => r.el), ...rows.filter(r => !shown.includes(r)).map(r => r.el));
-    rows.forEach(r => { r.el.hidden = !slice.has(r); if (!r.el.hidden) r.t.innerHTML = mark(r.title, terms); });
+    // order the rows in the list as sorted (moving them only when the order changed), then show only this page
+    const inShown = new Set(shown), order = shown.concat(rows.filter(r => !inShown.has(r)));
+    if (order.some((r, k) => r !== placed[k])) { list.append(...order.map(r => r.el)); placed = order; }
+    rows.forEach(r => { const hide = !slice.has(r); if (r.el.hidden !== hide) r.el.hidden = hide; if (!hide) r.t.innerHTML = mark(r.title, terms); });
 
     const where = st.topic === 'all' ? '' : ` in ${st.topic}`;
     const orderTxt = terms.length && st.sort === 'new' ? 'best match first' : { new: 'newest first', old: 'oldest first', az: 'A to Z' }[st.sort];
