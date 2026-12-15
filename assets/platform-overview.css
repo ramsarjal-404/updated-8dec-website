@@ -44,7 +44,7 @@
   .hd-wash{background:radial-gradient(ellipse 64% 42% at 50% 48%, #fff 52%, rgba(255,255,255,.9) 70%, rgba(255,255,255,0) 100%)}
 }
 @media (prefers-reduced-motion:reduce){ .hd *{animation:none} }
-.ov1-intro{text-align:center; padding-bottom:clamp(40px,6vh,64px)}
+.ov1-intro{text-align:center; padding:clamp(72px,10vh,112px) 0 clamp(40px,6vh,64px)}   /* the logo strip now sits between the hero and this heading */
 .ov1-intro h2{font-size:clamp(28px,3.2vw,46px); line-height:1.1; letter-spacing:-.03em; color:var(--ink); margin:0 auto 14px; max-width:18em}
 .ov1-intro h2 strong{color:var(--brand); font-weight:inherit}
 .ov1-intro p{max-width:40em; margin:0 auto; color:var(--fg); font-size:clamp(16px,1.3vw,18px); line-height:1.65}
@@ -120,11 +120,11 @@
 
 /* O2: product map as a bento. Four tiles of different weight: the platform leads across the top, AI Shield is the
    tall brand tile showing a prompt it stops, Lepide AI and AD Self Service sit beneath. No script. */
-.bn{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-areas:"dsp dsp sh" "ai ad sh"; gap:clamp(12px,1.4vw,18px); margin-top:clamp(36px,5vw,56px)}
-.bn-t{display:flex; flex-direction:column; min-width:0; border-radius:28px; padding:clamp(24px,2.6vw,36px)}
+.bn{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-areas:"dsp dsp sh" "ad ad sh"; gap:clamp(12px,1.4vw,18px); margin-top:clamp(36px,5vw,56px)}
+.bn-t{display:flex; flex-direction:column; min-width:0; border-radius:28px; padding:clamp(22px,2.3vw,32px)}
 .bn-lbl{display:block; font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--brand)}
 .bn-t h3{margin:12px 0 10px; font-size:clamp(23px,2.1vw,30px); line-height:1.12; letter-spacing:-.026em; font-weight:700; color:var(--ink)}
-.bn-t > p{margin:0 0 24px; font-size:15.5px; line-height:1.65; color:var(--fg); max-width:38em}
+.bn-t > p, .bn-ad-txt > p{margin:0 0 20px; font-size:15.5px; line-height:1.65; color:var(--fg); max-width:38em}
 .bn-t > .arrow-link{display:inline; margin-top:auto; align-self:flex-start; line-height:1.45}   /* inline, so the arrow stays with the last word */
 .bn-t > .arrow-link span{position:relative; left:0; margin-left:3px; transition:left var(--dur-fast) var(--ease-out)}
 .bn-t > .arrow-link:hover span{left:4px}
@@ -134,11 +134,11 @@
 .bn-src{display:flex; align-items:center; gap:6px; list-style:none; margin:0; padding:0}
 .bn-src li{display:grid; place-items:center; width:34px; height:34px; border-radius:10px; background:#F2F6FB}
 .bn-src img{display:block; width:20px; height:20px; object-fit:contain}
-.bn-mods{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); list-style:none; margin:auto 0 26px; padding:0; border-top:1px solid #E6ECF3}
+.bn-mods{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); list-style:none; margin:auto 0 20px; padding:0; border-top:1px solid #E6ECF3}
 .bn-mods li + li{border-left:1px solid #E6ECF3}
-.bn-mods a{display:flex; flex-direction:column; gap:4px; height:100%; padding:20px 16px 6px; color:inherit; text-decoration:none}
+.bn-mods a{display:flex; flex-direction:column; gap:4px; height:100%; padding:16px 14px 4px; color:inherit; text-decoration:none}
 .bn-mods li:first-child a{padding-left:0}
-.bn-mods .ov-ic{width:40px; height:40px; margin-bottom:12px; border-radius:12px; background:#EEF5FC; transition:background .3s, color .3s}
+.bn-mods .ov-ic{width:38px; height:38px; margin-bottom:8px; border-radius:12px; background:#EEF5FC; transition:background .3s, color .3s}
 .bn-mods b{font-size:15.5px; color:var(--ink); transition:color .3s}
 .bn-mods a > span:last-child{font-size:13.5px; line-height:1.45; color:var(--muted)}
 .bn-mods a:hover .ov-ic,.bn-mods a:focus-visible .ov-ic{background:var(--brand); color:#fff}
@@ -169,26 +169,25 @@
 .bn-caps a > span:last-child{font-size:13.5px; color:#C9D7EE}
 .bn-caps a:hover b,.bn-caps a:focus-visible b{text-decoration:underline; text-underline-offset:3px}
 
-.bn-ai{grid-area:ai; background:#EEF5FC}
-/* the Lepide AI orb from the design system (lepide-art.js), mounted by platform-overview.js; the icon shows if it can't load */
-.bn-orb{position:relative; width:112px; height:112px; margin:-12px 0 6px -14px}
-.bn-orb canvas{position:absolute; inset:0; display:block; width:100% !important; height:100% !important}
-.bn-mark{position:absolute; left:14px; top:12px; width:46px; height:46px; border-radius:14px; background:#fff; box-shadow:0 0 0 1px #DCE6F3}
-.bn-mark svg{width:24px; height:24px}
-.bn-orb.is-live .bn-mark{display:none}
-.bn-ai h3{font-size:clamp(20px,1.7vw,24px)}
-.bn-t > .bn-ask{margin:4px 0 22px; padding:12px 14px; border-radius:16px 16px 16px 4px; background:#fff; font-size:14px; line-height:1.5; color:var(--ink); box-shadow:0 12px 26px -20px rgba(16,36,71,.6)}
 
-.bn-ad{grid-area:ad; background:#fff; box-shadow:0 0 0 1px #E3EAF3}
-.bn-tasks{display:grid; gap:9px; list-style:none; margin:0 0 24px; padding:0}
-.bn-tasks a{display:inline-flex; align-items:center; gap:10px; font-size:14.5px; font-weight:600; color:var(--ink); text-decoration:none; transition:color .3s}
+.bn-ad{grid-area:ad; background:#fff; box-shadow:0 0 0 1px #E3EAF3; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:clamp(20px,3vw,48px); align-items:center}
+/* full width under the platform tile: the copy on the left, the three tasks as a panel on the right */
+.bn-ad-txt{display:flex; flex-direction:column; align-items:flex-start}
+.bn-ad-txt .arrow-link{display:inline; line-height:1.45}
+.bn-ad-txt .arrow-link span{position:relative; left:0; margin-left:3px; transition:left var(--dur-fast) var(--ease-out)}
+.bn-ad-txt .arrow-link:hover span{left:4px}
+.bn-tasks{display:grid; gap:4px; list-style:none; margin:0; padding:10px; border-radius:20px; background:#F4F8FC}
+.bn-tasks a{padding:8px 10px; border-radius:12px}
+.bn-tasks a:hover,.bn-tasks a:focus-visible{background:#fff}
+.bn-tasks a{display:flex; align-items:center; gap:10px; font-size:14.5px; font-weight:600; color:var(--ink); text-decoration:none; transition:color .3s}
 .bn-tasks .ov-ic{width:30px; height:30px; border-radius:9px; background:#E8F5EF; color:#108470}
 .bn-tasks .ov-ic svg{width:16px; height:16px}
 .bn-tasks a:hover,.bn-tasks a:focus-visible{color:var(--brand)}
 
-@media (max-width:1080px){ .bn{grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-areas:"dsp dsp" "sh ai" "sh ad"} }
+@media (max-width:1080px){ .bn{grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-areas:"dsp dsp" "sh ad"}
+  .bn-ad{grid-template-columns:minmax(0,1fr); align-content:start} }
 @media (max-width:720px){
-  .bn{grid-template-columns:minmax(0,1fr); grid-template-areas:"dsp" "sh" "ai" "ad"}
+  .bn{grid-template-columns:minmax(0,1fr); grid-template-areas:"dsp" "sh" "ad"}
   .bn-mods{grid-template-columns:minmax(0,1fr)}
   .bn-mods li + li{border-left:0; border-top:1px solid #E6ECF3}
   .bn-mods a,.bn-mods li:first-child a{display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:14px; row-gap:2px; padding:12px 0}
